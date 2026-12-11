@@ -1,0 +1,1125 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>Dashboard Capaian Balai KB Rantau Panjang</title>
+<script id="hatch-space-target">
+  (() => {
+    const params = new URLSearchParams(location.hash.slice(1));
+    const root = document.documentElement;
+    const target = params.get("hatch_target");
+    if (target === "tv" || target === "charm") root.dataset.hatchTarget = target;
+    const widget = params.get("hatch_view") === "widget";
+    root.dataset.hatchView = widget ? "widget" : "app";
+    if (widget) {
+      root.dataset.hatchWidget = params.get("hatch_widget") || "default";
+      root.dataset.hatchInstance = params.get("hatch_instance") || "";
+      const sizes = ["small", "medium", "large", "watch", "watch_round"];
+      root.dataset.hatchSize = sizes.includes(params.get("hatch_size")) ? params.get("hatch_size") : "small";
+      const style = document.createElement("style");
+      style.textContent = 'html[data-hatch-view="widget"], html[data-hatch-view="widget"] body { background: transparent; }';
+      document.head.prepend(style);
+    }
+  })();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#e9eff3; --surface:#ffffff; --surface2:#f3f7f9; --ink:#122631; --muted:#5b707d;
+    --line:#d5e0e7; --navy:#0f3a5c; --navy2:#0b2c47; --teal:#0b7a75; --teal-soft:#e0f2f0;
+    --amber:#b45309; --amber-soft:#fdf0dd; --green:#15803d; --green-soft:#e2f4e7;
+    --red:#b91c1c; --red-soft:#fde8e8; --grey-soft:#e8eef2; --track:#dbe6ec;
+    --shadow:0 10px 28px rgba(15,58,92,.10);
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#0c171f; --surface:#14242f; --surface2:#182b38; --ink:#eaf2f6; --muted:#a7bcc7;
+      --line:#29414f; --navy:#123a5c; --navy2:#0d2c47; --teal:#2dd4bf; --teal-soft:#123b3a;
+      --amber:#fbbf24; --amber-soft:#3d2f10; --green:#4ade80; --green-soft:#14301f;
+      --red:#f87171; --red-soft:#3d1818; --grey-soft:#20333f; --track:#29414f;
+      --shadow:0 10px 28px rgba(0,0,0,.35);
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+  }
+  a{color:inherit}
+  button{font:inherit;cursor:pointer;min-height:40px}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 18px 48px}
+
+  /* ---------- Header ---------- */
+  header.hero{
+    background:linear-gradient(135deg,var(--navy2),var(--navy) 55%,#0b5e63);
+    color:#fff; padding:30px 0 26px; margin-bottom:22px;
+  }
+  .hero .wrap{padding-bottom:0}
+  .hero .kicker{font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#9fd8d2;margin:0 0 8px}
+  .hero h1{margin:0;font-size:clamp(26px,4.6vw,40px);line-height:1.15;font-weight:800;max-width:760px}
+  .hero .sub{margin:10px 0 0;color:#cfe0ea;font-size:15px;line-height:1.55;max-width:760px}
+  .hero-meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+  .hero-meta span{
+    background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);
+    padding:7px 12px;border-radius:999px;font-size:13px;font-weight:600;
+  }
+
+  /* ---------- Summary strip ---------- */
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:26px}
+  .stat{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px;box-shadow:var(--shadow)}
+  .stat .num{font-size:30px;font-weight:800;line-height:1;color:var(--navy)}
+  @media (prefers-color-scheme: dark){.stat .num{color:#7dd3fc}}
+  .stat .lbl{margin-top:6px;font-size:13px;color:var(--muted);line-height:1.45}
+
+  section{margin-bottom:30px}
+  .sec-head{display:flex;align-items:baseline;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:14px}
+  .sec-head h2{margin:0;font-size:21px;font-weight:800}
+  .sec-head p{margin:0;color:var(--muted);font-size:13.5px;line-height:1.5;max-width:640px}
+
+  /* ---------- Highlight cards ---------- */
+  .hl-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+  .hl{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:18px;box-shadow:var(--shadow)}
+  .hl .top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+  .hl .name{font-weight:700;font-size:14.5px;line-height:1.4}
+  .hl .src{font-size:12px;color:var(--muted);margin-top:3px}
+  .hl .pct{font-size:34px;font-weight:800;line-height:1;white-space:nowrap}
+  .hl .detail{margin-top:10px;font-size:13.5px;color:var(--muted);line-height:1.55}
+  .bar{height:9px;background:var(--track);border-radius:999px;overflow:hidden;margin-top:12px}
+  .bar i{display:block;height:100%;border-radius:999px;background:var(--teal)}
+  .bar.amber i{background:#d97706}
+  .bar.red i{background:#dc2626}
+  .pill{display:inline-flex;align-items:center;gap:5px;font-size:11.5px;font-weight:700;padding:4px 9px;border-radius:999px;white-space:nowrap}
+  .pill.ok{background:var(--green-soft);color:var(--green)}
+  .pill.warn{background:var(--amber-soft);color:var(--amber)}
+  .pill.bad{background:var(--red-soft);color:var(--red)}
+  .pill.none{background:var(--grey-soft);color:var(--muted)}
+
+  /* ---------- PKB ---------- */
+  .pkb-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+  .pkb{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:18px;box-shadow:var(--shadow)}
+  .pkb .who{display:flex;align-items:center;gap:11px;margin-bottom:12px}
+  .avatar{
+    width:42px;height:42px;border-radius:50%;flex:none;display:grid;place-items:center;
+    background:var(--teal-soft);color:var(--teal);font-weight:800;font-size:16px;
+  }
+  .pkb h3{margin:0;font-size:16.5px}
+  .pkb .role{font-size:12px;color:var(--muted);margin-top:2px}
+  .pkb ul{list-style:none;margin:0;padding:0;display:grid;gap:7px}
+  .pkb li{
+    background:var(--surface2);border:1px solid var(--line);border-radius:10px;
+    padding:8px 11px;font-size:13.5px;font-weight:600;
+  }
+
+  /* ---------- Filter ---------- */
+  .toolbar{
+    position:sticky;top:0;z-index:5;background:var(--bg);
+    padding:12px 0 12px;margin-bottom:6px;
+  }
+  .toolbar-inner{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+  .search{flex:1 1 240px;position:relative}
+  .search input{
+    width:100%;min-height:44px;border:1px solid var(--line);border-radius:12px;
+    background:var(--surface);color:var(--ink);padding:10px 14px;font:inherit;font-size:14.5px;
+  }
+  .search input:focus{outline:2px solid var(--teal);outline-offset:1px}
+  .chips{display:flex;gap:8px;flex-wrap:wrap}
+  .chip{
+    border:1px solid var(--line);background:var(--surface);color:var(--muted);
+    border-radius:999px;padding:8px 15px;font-size:13.5px;font-weight:700;
+  }
+  .chip[aria-pressed="true"]{background:var(--navy);border-color:var(--navy);color:#fff}
+  .count-line{font-size:13px;color:var(--muted);margin:4px 2px 14px}
+
+  /* ---------- Portal modules ---------- */
+  .modules{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:start}
+  .module{background:var(--surface);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);overflow:hidden}
+  .module.wide{grid-column:1/-1}
+  .mod-head{padding:18px 18px 12px;border-bottom:1px solid var(--line)}
+  .mod-head .row1{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}
+  .mod-head h3{margin:0;font-size:18px;font-weight:800}
+  .mod-head .desc{margin:5px 0 0;font-size:13px;color:var(--muted);line-height:1.55}
+  .portal-link{
+    display:inline-flex;align-items:center;gap:6px;min-height:38px;padding:8px 14px;
+    border-radius:10px;background:var(--navy);color:#fff;text-decoration:none;
+    font-size:13px;font-weight:700;white-space:nowrap;
+  }
+  .portal-link:hover{background:#15507e}
+  .mod-meta{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:11px;font-size:12.5px;color:var(--muted)}
+  .mod-meta b{color:var(--ink);font-weight:700}
+  .rows{padding:6px 10px 12px}
+  .irow{
+    display:grid;grid-template-columns:minmax(0,1fr) 86px 118px;gap:10px;align-items:center;
+    padding:11px 8px;border-bottom:1px solid var(--line);
+  }
+  .irow:last-child{border-bottom:none}
+  .irow .code{
+    display:inline-block;font-size:11px;font-weight:800;letter-spacing:.04em;
+    background:var(--grey-soft);color:var(--muted);border-radius:6px;padding:2px 7px;margin-right:7px;vertical-align:2px;
+  }
+  .irow .iname{font-weight:600;font-size:14px;line-height:1.45}
+  .irow .inote{display:block;margin-top:3px;font-size:12.5px;color:var(--muted);line-height:1.5;font-weight:400}
+  .irow .target{text-align:right;font-size:13px;color:var(--muted);line-height:1.4}
+  .irow .target b{display:block;font-size:16px;color:var(--ink)}
+  .irow .ach{text-align:right}
+  .irow .ach .val{font-weight:800;font-size:15px;line-height:1.35}
+  .irow .ach .mini-bar{height:6px;background:var(--track);border-radius:999px;overflow:hidden;margin:6px 0 6px auto;width:100%}
+  .irow .ach .mini-bar i{display:block;height:100%;background:var(--teal);border-radius:999px}
+  .irow .ach .mini-bar.amber i{background:#d97706}
+  .empty-msg{display:none;padding:22px;text-align:center;color:var(--muted);font-size:14px}
+  .mod-info{margin:2px 10px 14px;background:var(--surface2);border:1px solid var(--line);border-radius:12px;padding:13px 14px}
+  .mod-info h4{margin:0 0 6px;font-size:13px;font-weight:800;line-height:1.45}
+  .mod-info p{margin:0;font-size:13px;line-height:1.6;color:var(--muted)}
+  .mod-info p b{color:var(--ink)}
+  .mod-info .clarify{margin-top:9px;font-size:12px}
+  .desa-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+  .desa-chips span{background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:5px 10px;font-size:12px;color:var(--muted);white-space:nowrap}
+  .desa-chips b{color:var(--ink);font-variant-numeric:tabular-nums}
+  .stock-list{display:grid;gap:9px;margin-top:10px}
+  .stock-row{display:grid;grid-template-columns:96px minmax(0,1fr);gap:10px;align-items:start;font-size:13px;line-height:1.55}
+  .stock-row .pill{justify-content:center;margin-top:1px}
+
+  /* ---------- Hero actions ---------- */
+  .hero-actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:18px}
+  .hero-actions a{
+    display:inline-flex;align-items:center;min-height:42px;padding:9px 16px;border-radius:999px;
+    background:#fff;color:var(--navy2);text-decoration:none;font-size:13.5px;font-weight:800;
+  }
+  .hero-actions a + a{background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.35)}
+
+  /* ---------- Grafik batang per desa ---------- */
+  .desa-summary{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
+  .desa-summary span{
+    background:var(--surface);border:1px solid var(--line);border-radius:999px;
+    padding:7px 12px;font-size:13px;font-weight:600;color:var(--muted);
+  }
+  .desa-summary b{color:var(--ink);font-weight:800}
+  .pkb-summary{padding:14px 20px 2px}
+  .pkb-summary-title{font-size:13.5px;font-weight:800;line-height:1.45}
+  .pkb-summary-title small{display:block;font-size:12.5px;font-weight:600;color:var(--muted);margin-top:2px}
+  .pkb-sum-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:9px}
+  .pkb-sum{background:var(--surface2);border:1px solid var(--line);border-radius:13px;padding:12px 14px}
+  .pkb-sum-head{display:flex;align-items:center;gap:7px;font-size:13px;font-weight:800}
+  .pkb-sum-head i{width:11px;height:11px;border-radius:3px;display:inline-block;flex:none}
+  .pkb-sum-pct{font-size:26px;font-weight:800;margin-top:6px;line-height:1.15}
+  .pkb-sum-line{font-size:12.5px;color:var(--muted);line-height:1.55;margin-top:4px}
+  .chart-card{background:var(--surface);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);overflow:hidden}
+  .chart-controls{padding:18px 20px 14px;border-bottom:1px solid var(--line);display:grid;gap:13px}
+  .mode-toggle{display:flex;background:var(--surface2);border:1px solid var(--line);border-radius:999px;padding:4px;max-width:460px}
+  .mode-toggle button{
+    flex:1;border:none;background:transparent;color:var(--muted);border-radius:999px;
+    padding:9px 12px;font-size:14px;font-weight:800;min-height:42px;
+  }
+  .mode-toggle button[aria-pressed="true"]{background:var(--navy);color:#fff}
+  .chart-selects{display:flex;gap:12px;flex-wrap:wrap}
+  .chart-selects label{display:grid;gap:5px;font-size:12px;font-weight:700;color:var(--muted);flex:1 1 220px}
+  .chart-selects select{
+    min-height:44px;border:1px solid var(--line);border-radius:10px;background:var(--surface2);
+    color:var(--ink);padding:8px 11px;font:inherit;font-size:14px;font-weight:700;width:100%;
+  }
+  .chart-selects select:disabled{opacity:.45}
+  .chart-head{padding:16px 20px 4px}
+  .chart-title{font-weight:800;font-size:17px;line-height:1.35}
+  .chart-sub{margin-top:4px;font-size:13px;color:var(--muted);line-height:1.55}
+  .chart-legend{display:flex;flex-wrap:wrap;gap:6px 16px;padding:10px 20px 2px;font-size:12.5px;font-weight:700;color:var(--muted)}
+  .chart-legend span{display:inline-flex;align-items:center;gap:6px}
+  .chart-legend i{width:12px;height:12px;border-radius:3px;display:inline-block}
+  .chart{padding:12px 20px 18px;display:grid;gap:7px}
+  .chart-row{display:grid;grid-template-columns:132px minmax(0,1fr);gap:10px;align-items:center}
+  .chart-row .dname{font-size:13px;font-weight:700;line-height:1.3;text-align:right}
+  .chart-row .dname small{display:block;font-size:11px;font-weight:600;color:var(--muted)}
+  .track{position:relative;height:26px;background:var(--surface2);border-radius:7px}
+  .track .fill{position:absolute;left:0;top:0;bottom:0;border-radius:7px;min-width:0;transition:width .45s ease}
+  .track .val{
+    position:absolute;top:50%;transform:translateY(-50%);
+    font-size:13.5px;font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap;
+  }
+  .track .val.inside{color:#fff}
+  .chart-empty{padding:26px 20px 30px;text-align:center;color:var(--muted);font-size:14.5px;line-height:1.6}
+  .chart-empty b{color:var(--ink)}
+  .yankb-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:11px;padding:14px 20px 20px}
+  .yankb-grid div{background:var(--surface2);border:1px solid var(--line);border-radius:13px;padding:15px;text-align:center}
+  .yankb-grid .y-num{display:block;font-size:28px;font-weight:800}
+  .yankb-grid .y-lbl{display:block;margin-top:4px;font-size:12.5px;font-weight:700;color:var(--muted)}
+  footer{
+    border-top:1px solid var(--line);padding-top:18px;color:var(--muted);
+    font-size:13px;line-height:1.65;
+  }
+  footer p{margin:0 0 8px}
+
+  /* ---------- Widget ---------- */
+  .widget{display:none}
+  html[data-hatch-view="widget"] .app{display:none}
+  html[data-hatch-view="widget"] .widget{
+    display:flex;flex-direction:column;justify-content:center;gap:6px;
+    height:100vh;height:100dvh;padding:16px 24px;color:var(--ink);
+  }
+  .widget .w-label{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+  .widget .w-value{font-size:30px;line-height:34px;font-weight:500}
+  .widget .w-sub{font-size:14px;line-height:20px;color:var(--muted)}
+  .widget .w-bar{height:8px;background:var(--track);border-radius:999px;overflow:hidden;margin:4px 0}
+  .widget .w-bar i{display:block;height:100%;background:var(--teal);border-radius:999px}
+  .widget .w-extra{display:none;font-size:13px;line-height:18px;color:var(--muted)}
+  html[data-hatch-size="medium"] .widget .w-extra,
+  html[data-hatch-size="large"] .widget .w-extra{display:block}
+  html[data-hatch-size="large"] .widget .w-value{font-size:48px;line-height:52px}
+  html[data-hatch-size="watch"] .widget, html[data-hatch-size="watch_round"] .widget{
+    background:#000;color:#fff;text-align:center;align-items:center;padding:24px;
+  }
+  html[data-hatch-size="watch"] .widget .w-sub,
+  html[data-hatch-size="watch_round"] .widget .w-sub,
+  html[data-hatch-size="watch"] .widget .w-label,
+  html[data-hatch-size="watch_round"] .widget .w-label{color:#b9c6ce}
+  html[data-hatch-size="watch"] .widget .w-bar,
+  html[data-hatch-size="watch_round"] .widget .w-bar{width:100%}
+
+  @media (max-width:900px){
+    .hl-grid{grid-template-columns:1fr 1fr}
+    .pkb-grid{grid-template-columns:1fr 1fr}
+    .modules{grid-template-columns:1fr}
+    .stats{grid-template-columns:1fr 1fr}
+  }
+  @media (max-width:560px){
+    .hl-grid{grid-template-columns:1fr}
+    .pkb-grid{grid-template-columns:1fr}
+    .irow{grid-template-columns:minmax(0,1fr) 74px}
+    .irow .ach{grid-column:1/-1;text-align:left;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+    .irow .ach .mini-bar{flex:1 1 90px;margin:0}
+    .portal-link{width:100%;justify-content:center}
+  }
+  @media (max-width:700px){
+    .chart-controls,.chart-head{padding-left:15px;padding-right:15px}
+    .chart{padding:12px 15px 16px}
+    .chart-legend{padding-left:15px;padding-right:15px}
+    .pkb-summary{padding-left:15px;padding-right:15px}
+    .pkb-sum-grid{grid-template-columns:1fr 1fr}
+    .chart-row{grid-template-columns:104px minmax(0,1fr);gap:8px}
+    .chart-row .dname{font-size:12px}
+    .track{height:24px}
+    .track .val{font-size:12.5px}
+    .yankb-grid{grid-template-columns:1fr;padding:14px 15px 18px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    .track .fill{transition:none}
+  }
+</style>
+</head>
+<body>
+
+<div class="widget" aria-label="Ringkasan capaian">
+  <div class="w-label">Balai KB Rantau Panjang · PB Total</div>
+  <div class="w-value">96%</div>
+  <div class="w-bar"><i style="width:96%"></i></div>
+  <div class="w-sub">214 dari 223 · proyeksi, kurang 9</div>
+  <div class="w-extra">KBPP 108% tercapai · PB MKJP 65% · GATI 138% tercapai</div>
+  <div class="w-extra">Data register SIGA 10 Des 2026</div>
+</div>
+
+<div class="app">
+<header class="hero">
+  <div class="wrap">
+    <p class="kicker">Dashboard Capaian Kinerja</p>
+    <h1>Balai Penyuluhan KB Rantau Panjang</h1>
+    <p class="sub">Kecamatan Rantau Panjang, Kabupaten Ogan Ilir · Target Rencana Kerja &amp; SKP 2026</p>
+    <div class="hero-meta">
+      <span>Korlap: Billy Betha Nagara</span>
+      <span>4 PKB</span>
+      <span>12 desa binaan</span>
+      <span>Periode SKP 2026</span>
+    </div>
+    <nav class="hero-actions" aria-label="Lompat ke bagian dashboard">
+      <a href="#sorotan">Capaian kecamatan</a>
+      <a href="#per-desa">Grafik per desa</a>
+      <a href="#portal">Portal &amp; indikator</a>
+      <a href="#pkb">PKB &amp; desa binaan</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <div class="stats">
+    <div class="stat"><div class="num">38</div><div class="lbl">indikator SKP 2026</div></div>
+    <div class="stat"><div class="num">25</div><div class="lbl">lewat portal (8 portal)</div></div>
+    <div class="stat"><div class="num">13</div><div class="lbl">laporan manual</div></div>
+    <div class="stat"><div class="num">6</div><div class="lbl">indikator kecamatan tercapai</div></div>
+  </div>
+
+  <section aria-labelledby="sorotan">
+    <div class="sec-head">
+      <h2 id="sorotan">Capaian Kecamatan Rantau Panjang</h2>
+      <p>Target Rencana Kerja 2026 (kecamatan). Pemeriksaan lansia &amp; KIE tetap target SKP.</p>
+    </div>
+    <div class="hl-grid">
+      <article class="hl">
+        <div class="top">
+          <div><div class="name">PB Total — proyeksi</div><div class="src">Register Pelayanan KB SIGA · Target Rencana Kerja 2026 (kecamatan)</div></div>
+          <div class="pct">96%</div>
+        </div>
+        <div class="bar"><i style="width:96%"></i></div>
+        <p class="detail">214 / 223 <span class="pill warn">Kurang 9</span></p>
+      </article>
+
+      <article class="hl">
+        <div class="top">
+          <div><div class="name">KBPP — proyeksi</div><div class="src">Register Pelayanan KB SIGA · Target Rencana Kerja 2026 (kecamatan)</div></div>
+          <div class="pct" style="color:var(--green)">108%</div>
+        </div>
+        <div class="bar"><i style="width:100%"></i></div>
+        <p class="detail">155 / 144 <span class="pill ok">Tercapai</span></p>
+      </article>
+
+      <article class="hl">
+        <div class="top">
+          <div><div class="name">PB MKJP — proyeksi</div><div class="src">Register Pelayanan KB SIGA · Target Rencana Kerja 2026 (kecamatan)</div></div>
+          <div class="pct">65%</div>
+        </div>
+        <div class="bar red"><i style="width:65%"></i></div>
+        <p class="detail">47 / 72 <span class="pill bad">Kurang 25</span></p>
+      </article>
+
+      <article class="hl">
+        <div class="top">
+          <div><div class="name">KB Aktif MKJP</div><div class="src">SIGA Tabel 11 · posisi Nov 2026 · Target Rencana Kerja 2026 (kecamatan)</div></div>
+          <div class="pct">97%</div>
+        </div>
+        <div class="bar"><i style="width:97%"></i></div>
+        <p class="detail">340 / 350 peserta <span class="pill warn">Kurang 10</span></p>
+      </article>
+
+      <article class="hl">
+        <div class="top">
+          <div><div class="name">KB Aktif Non-MKJP</div><div class="src">SIGA Tabel 11 · posisi Nov 2026 · Target Rencana Kerja 2026 (kecamatan)</div></div>
+          <div class="pct" style="color:var(--green)">114%</div>
+        </div>
+        <div class="bar"><i style="width:100%"></i></div>
+        <p class="detail">1.466 / 1.289 peserta <span class="pill ok">Tercapai</span></p>
+      </article>
+
+      <article class="hl">
+        <div class="top">
+          <div><div class="name">Edukasi GATI (8.2)</div><div class="src">Portal GATI · data 7 Des 2026 · Target Rencana Kerja 2026 (kecamatan)</div></div>
+          <div class="pct" style="color:var(--green)">138%</div>
+        </div>
+        <div class="bar"><i style="width:100%"></i></div>
+        <p class="detail">403 / 292 hadir · 35 kegiatan <span class="pill ok">Tercapai</span></p>
+      </article>
+
+      <article class="hl">
+        <div class="top">
+          <div><div class="name">BKB Anggota</div><div class="src">Slide keterjangkauan BKB · Target Rencana Kerja 2026 (kecamatan)</div></div>
+          <div class="pct" style="color:var(--green)">125%</div>
+        </div>
+        <div class="bar"><i style="width:100%"></i></div>
+        <p class="detail">377 / 301 keluarga anggota <span class="pill ok">Tercapai</span></p>
+      </article>
+
+      <article class="hl">
+        <div class="top">
+          <div><div class="name">BKB Hadir</div><div class="src">Target Rencana Kerja 2026 (kecamatan)</div></div>
+          <div class="pct" style="color:var(--muted)">—</div>
+        </div>
+        <div class="bar"><i style="width:0%"></i></div>
+        <p class="detail">Target 382 anggota + 8 bukan anggota <span class="pill none">Belum ada data</span></p>
+      </article>
+
+      <article class="hl">
+        <div class="top">
+          <div><div class="name">Baduta 1000 HPK</div><div class="src">SIGA Tabel 3D kol. 4 CAPAIAN · Sep–Nov 2026 · Target Rencana Kerja 2026 (kecamatan)</div></div>
+          <div class="pct">1,1%</div>
+        </div>
+        <div class="bar red"><i style="width:1.1%"></i></div>
+        <p class="detail">7 / 662 keluarga <span class="pill bad">Kurang 655</span><br>
+        Sep–Nov saja; Jan–Agu menyusul<br>
+        <span style="font-size:12px">Capaian di tabel ini sama dengan kolom BUKAN ANGGOTA BKB — hanya menghitung keluarga baduta bukan-anggota BKB.</span></p>
+      </article>
+
+      <article class="hl">
+        <div class="top">
+          <div><div class="name">BKR</div><div class="src">SIGA 12.1 · Sep–Nov 2026 · Target Rencana Kerja 2026 (kecamatan)</div></div>
+          <div class="pct">67%</div>
+        </div>
+        <div class="bar amber"><i style="width:67%"></i></div>
+        <p class="detail">2 / 3 kelompok difasilitasi · BKR Sejangko I &amp; Arisan Deras <span class="pill warn">Kurang 1</span></p>
+      </article>
+
+      <article class="hl">
+        <div class="top">
+          <div><div class="name">PIK-R</div><div class="src">SIGA 12.1 · Sep–Nov 2026 · Target Rencana Kerja 2026 (kecamatan)</div></div>
+          <div class="pct" style="color:var(--green)">100%</div>
+        </div>
+        <div class="bar"><i style="width:100%"></i></div>
+        <p class="detail">1 / 1 kelompok difasilitasi · PIK Rantau Panjang Ilir <span class="pill ok">Tercapai</span></p>
+      </article>
+
+      <article class="hl">
+        <div class="top">
+          <div><div class="name">UPPKA Melapor di SIGA</div><div class="src">Target Rencana Kerja 2026 (kecamatan)</div></div>
+          <div class="pct" style="color:var(--muted)">—</div>
+        </div>
+        <div class="bar"><i style="width:0%"></i></div>
+        <p class="detail">Target 12 UPPKA melapor <span class="pill none">Belum ada data</span></p>
+      </article>
+
+      <article class="hl">
+        <div class="top">
+          <div><div class="name">Kader BKL Terlatih PJP</div><div class="src">Target Rencana Kerja 2026 (kecamatan)</div></div>
+          <div class="pct" style="color:var(--muted)">—</div>
+        </div>
+        <div class="bar"><i style="width:0%"></i></div>
+        <p class="detail">Target 13 dari 64 kader <span class="pill none">Belum ada data</span></p>
+      </article>
+
+      <article class="hl">
+        <div class="top">
+          <div><div class="name">Satyagatra</div><div class="src">Target Rencana Kerja 2026 (kecamatan)</div></div>
+          <div class="pct" style="color:var(--muted)">—</div>
+        </div>
+        <div class="bar"><i style="width:0%"></i></div>
+        <p class="detail">Target 73 klien terlayani <span class="pill none">Belum ada data</span></p>
+      </article>
+
+      <article class="hl">
+        <div class="top">
+          <div><div class="name">Pemeriksaan Sekolah Lansia</div><div class="src">SIDAYA · 12 Jun 2026 · Target SKP</div></div>
+          <div class="pct">20%</div>
+        </div>
+        <div class="bar red"><i style="width:20%"></i></div>
+        <p class="detail">14 / 69 pemeriksaan <span class="pill none">Data parsial</span><br>
+        Sekolah Lansia 1 / 1 · Ketapang I <span class="pill ok">Tercapai</span><br>
+        Siswa Sekolah Lansia target 25 <span class="pill none">Belum ada data</span><br>
+        <span style="font-size:12px">Sekolah &amp; siswa: Target Rencana Kerja 2026 (kecamatan)</span></p>
+      </article>
+
+      <article class="hl">
+        <div class="top">
+          <div><div class="name">KIE (3.1)</div><div class="src">Manual · Folder OneDrive · Target SKP</div></div>
+          <div class="pct">71%</div>
+        </div>
+        <div class="bar amber"><i style="width:71%"></i></div>
+        <p class="detail">127 / 180 kegiatan · Jan–Agu, tanpa April <span class="pill warn">Kurang 53</span></p>
+      </article>
+    </div>
+    <p class="count-line">Tabel 2 Desember: 0/12 desa lapor (10 Des 2026).</p>
+  </section>
+
+  <section aria-labelledby="per-desa-title" id="per-desa">
+    <div class="sec-head">
+      <h2 id="per-desa-title">Grafik capaian per desa — SIGA</h2>
+      <p>Data per 1 Des 2026 · Pelayanan KB per 10 Des 2026</p>
+      <a class="portal-link" href="https://newsiga-siga.kemendukbangga.go.id/#/beranda" target="_blank" rel="noopener">Buka portal SIGA ↗</a>
+    </div>
+    <div class="chart-card">
+      <div class="chart-controls">
+        <div class="mode-toggle" role="group" aria-label="Mode tampilan grafik">
+          <button type="button" id="modeMonth" aria-pressed="true">Per bulan</button>
+          <button type="button" id="modeAccum" aria-pressed="false">Akumulasi 1 tahun</button>
+        </div>
+        <div class="mode-toggle" role="group" aria-label="Urutan batang grafik">
+          <button type="button" id="sortKode" aria-pressed="true">Urutan kode SIGA</button>
+          <button type="button" id="sortBesar" aria-pressed="false">Terbesar dulu</button>
+        </div>
+        <div class="chart-selects">
+          <label>Indikator SIGA
+            <select id="indSelect" aria-label="Pilih indikator SIGA"></select>
+          </label>
+          <label>Bulan
+            <select id="monthSelect" aria-label="Pilih bulan">
+              <option value="sep">September 2026</option>
+              <option value="okt">Oktober 2026</option>
+              <option value="nov" selected>November 2026</option>
+              <option value="des">Desember 2026</option>
+            </select>
+          </label>
+        </div>
+      </div>
+      <div class="chart-head">
+        <div class="chart-title" id="chartTitle"></div>
+        <div class="chart-sub" id="chartSub"></div>
+      </div>
+      <div class="desa-summary" id="chartSummary" style="padding:12px 20px 0;margin:0" aria-label="Total kecamatan"></div>
+      <div class="pkb-summary" id="pkbSummary" aria-label="Ringkasan capaian per PKB terhadap target SKP"></div>
+      <div class="chart-legend" aria-label="Warna batang per PKB pembina">
+        <span><i style="background:#0b7a75"></i>Billy</span>
+        <span><i style="background:#2563eb"></i>Rizki</span>
+        <span><i style="background:#d97706"></i>Jeni</span>
+        <span><i style="background:#7c3aed"></i>Ira</span>
+      </div>
+      <div id="chartBody"></div>
+    </div>
+  </section>
+
+  <section aria-labelledby="portal">
+    <div class="sec-head">
+      <h2 id="portal">Capaian per portal &amp; laporan manual</h2>
+    </div>
+
+    <div class="toolbar">
+      <div class="toolbar-inner">
+        <div class="search">
+          <input id="search" type="search" placeholder="Cari indikator, kode SKP, atau portal…" aria-label="Cari indikator">
+        </div>
+        <div class="chips" role="group" aria-label="Filter daftar">
+          <button class="chip" data-filter="all" aria-pressed="true">Semua</button>
+          <button class="chip" data-filter="data" aria-pressed="false">Ada data</button>
+          <button class="chip" data-filter="nodata" aria-pressed="false">Belum ada data</button>
+          <button class="chip" data-filter="portal" aria-pressed="false">Portal</button>
+          <button class="chip" data-filter="manual" aria-pressed="false">Manual</button>
+        </div>
+      </div>
+    </div>
+    <p class="count-line" id="countLine"></p>
+    <div class="modules" id="modules"></div>
+    <p class="empty-msg" id="emptyMsg">Tidak ada yang cocok.</p>
+  </section>
+
+  <section aria-labelledby="pkb">
+    <div class="sec-head">
+      <h2 id="pkb">PKB &amp; desa binaan</h2>
+    </div>
+    <div class="pkb-grid" id="pkbGrid"></div>
+  </section>
+
+  <footer>
+    <p>Sumber: SIGA, SIRIKA-SIGA, GATI, SIGENTING, SIDAYA, Website Kampung KB, Website Rumah Dataku, SIMONEV PENDUK, dan Manual (folder OneDrive).</p>
+  </footer>
+
+</main>
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  function esc(s){
+    return String(s).replace(/[&<>"']/g, function(c){
+      return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];
+    });
+  }
+
+  // Modul portal & laporan manual: 25 indikator SKP 2026.
+  // Indikator SIGA tidak di sini — sudah tampil di grafik per desa di atas.
+  // pct null = belum ada data capaian terverifikasi.
+  var MODULES = [
+    {id:"gati", name:"GATI", kind:"portal",
+     url:"https://gati.kemendukbangga.go.id/",
+     desc:"Gerakan Ayah Teladan Indonesia.",
+     updated:"7 Des 2026",
+     items:[
+       {code:"8.2", name:"Edukasi GATI", target:4, pct:138, tone:"ok", status:"Tercapai",
+        capaian:"403 hadir",
+        note:"403 / 292 hadir · 35 kegiatan"}
+     ]},
+    {id:"sidaya", name:"SIDAYA", kind:"portal",
+     url:"https://sidaya.kemendukbangga.go.id/",
+     desc:"Data dan pemeriksaan lansia.",
+     updated:"12 Jun 2026",
+     items:[
+       {code:"8.3", name:"Fasilitasi SIDAYA", target:100, pct:20, pctLabel:"20%*",
+        tone:"warn", status:"Data parsial", capaian:"14 pemeriksaan",
+        note:"*14 / 69 pemeriksaan Sekolah Lansia"}
+     ]},
+    {id:"sigenting", name:"SIGENTING", kind:"portal",
+     url:"https://sigenting.kemendukbangga.go.id/",
+     desc:"Gerakan Orang Tua Asuh Cegah Stunting.",
+     updated:"11 Des 2026 · data publik",
+     info:{title:"Bantuan SIGENTING — data publik, per 11 Des 2026",
+       body:"Kecamatan Rantau Panjang <b>151 sasaran / 151 tercapai = 100%</b>, semua 12 desa 100%.",
+       desa:[["Arisan Deras",19],["Sejangko I",5],["Sejangko II",19],["Ketapang I",7],
+             ["Ketapang II",13],["Jagaraja",7],["Rantau Panjang Ilir",14],
+             ["Rantau Panjang Ulu",11],["Kotadaro I",11],["Kota Daro II",22],
+             ["Jagalano",17],["Sungai Rotan",6]],
+       clarify:"Sasaran per desa di atas. Angka bantuan ini bukan capaian kegiatan edukasi 8.1."},
+     items:[
+       {code:"8.1", name:"Edukasi GENTING", target:10, pct:null,
+        }
+     ]},
+    {id:"kampungkb", name:"Website Kampung KB", kind:"portal",
+     url:"https://kampungkb.kemendukbangga.go.id/",
+     desc:"Kampung Keluarga Berkualitas.",
+     updated:"Belum ditarik",
+     items:[
+       {code:"13.1", name:"Jumlah Kampung KB", target:1, pct:null},
+       {code:"14.1", name:"Pelaporan Kampung KB di Website", target:12, pct:null}
+     ]},
+    {id:"rumahdataku", name:"Website Rumah Dataku", kind:"portal",
+     url:"https://rumahdataku.bkkbn.go.id/",
+     desc:"Rumah Data Kependudukan.",
+     updated:"Belum ditarik",
+     items:[
+       {code:"14.2", name:"Pelaporan Rumah Data Kependudukan", target:12, pct:null},
+       {code:"14.3", name:"Rumah Dataku Paripurna", target:75, pct:null},
+       {code:"14.4", name:"Lokus RDK Paripurna Aktif", target:1, pct:null}
+     ]},
+    {id:"sirika", name:"SIRIKA-SIGA", kind:"portal",
+     url:"https://siga-sirika.bkkbn.go.id/",
+     desc:"Rantai pasok alokon.",
+     updated:"Des 2026 · data publik",
+     info:{title:"Stok alokon Puskesmas Rantau Panjang — Des 2026",
+       body:"Dashboard publik SIRIKA, tanpa login.",
+       stock:[
+         {label:"Stok habis", tone:"bad", items:"Implan 1 Batang, Pil Progestin"},
+         {label:"Tersedia", tone:"ok", items:"IUD, Implan 2 Batang, Suntik Progestin, Pil Kombinasi, Kondom"},
+         {label:"Tidak aktif", tone:"none", items:"IUD Long Inserter, Suntik Kombinasi"}
+       ],
+       clarify:"Info stok ini bukan capaian 17.1 / 17.2."},
+     items:[
+       {code:"17.1", name:"Faskes Pemenuhan Alokon", target:1, pct:null},
+       {code:"17.2", name:"Laporan Pengelolaan Alokon SIRIKA", target:12, pct:null}
+     ]},
+    {id:"simonev", name:"SIMONEV PENDUK", kind:"portal",
+     url:"https://simonevpenduk.org/",
+     desc:"Pendidikan Kependudukan.",
+     updated:"Belum ditarik",
+     items:[
+       {code:"9.1", name:"Fasilitasi SSK (Sekolah Siaga Kependudukan)", target:1, pct:null},
+       {code:"14.5", name:"PESAT", target:1, pct:null}
+     ]},
+    {id:"manual", name:"Manual", kind:"manual", wide:true, url:null,
+     desc:"Sumber data: Folder OneDrive — BUKTI DUKUNG SKP TAHUN 2026.",
+     updated:"KIE: Jan–Agu 2026",
+     items:[
+       {code:"2.1", name:"Kelompok Kegiatan Lainnya", target:1, pct:null},
+       {code:"3.1", name:"KIE", target:180, pct:71, tone:"warn", status:"Kurang 53",
+        capaian:"127 kegiatan",
+        note:"Jan–Agu 2026, tanpa April"},
+       {code:"3.2", name:"Publikasi Bangga Kencana", target:40, pct:null},
+       {code:"4.1", name:"Advokasi", target:4, pct:null},
+       {code:"5.1", name:"Mekanisme Operasional", target:12, pct:null},
+       {code:"6.1", name:"Pemutakhiran Sarana Balai KB", target:2, pct:null},
+       {code:"7.1", name:"Pembinaan Kader IMP", target:12, pct:null},
+       {code:"11.1", name:"TAMASYA", target:4, pct:null},
+       {code:"15.1", name:"Pembinaan TPK", target:12, pct:null},
+       {code:"16.3", name:"Momentum Pelayanan KB", target:4, pct:null},
+       {code:"16.4", name:"Pendampingan Bumil/Pascapersalinan", target:20, pct:null},
+       {code:"18.1", name:"Pengembangan Materi Program", target:1, pct:null},
+       {code:"19.1", name:"Jam Pelatihan", target:20, pct:null}
+     ]}
+  ];
+
+  // Urutan portal: 1 SIGA (grafik per desa di atas), 2 SIRIKA-SIGA,
+  // 3 GATI, 4 SIGENTING, 5 SIDAYA, 6 Website Kampung KB,
+  // 7 Website Rumah Dataku, 8 SIMONEV PENDUK, 9 Manual.
+  var PORTAL_ORDER = {sirika:2, gati:3, sigenting:4, sidaya:5,
+                      kampungkb:6, rumahdataku:7, simonev:8, manual:9};
+  MODULES.sort(function(a,b){ return PORTAL_ORDER[a.id] - PORTAL_ORDER[b.id]; });
+
+  var PKB = [
+    {name:"Billy", role:"Korlap", desa:["Arisan Deras","Sejangko I","Ketapang II"]},
+    {name:"Rizki", role:"PKB", desa:["Rantau Panjang Ilir","Ketapang I","Jagaraja"]},
+    {name:"Jeni", role:"PKB", desa:["Kotadaro II","Sungai Rotan","Rantau Panjang Ulu"]},
+    {name:"Ira", role:"PKB", desa:["Jagalano","Sejangko II","Kotadaro I"]}
+  ];
+
+  // SIGA per desa — grafik batang.
+  // Urutan desa mengikuti kode SIGA. Data Sep–Nov 2026 dari laporan SIGA
+  // (36 PDF); Pelayanan KB Jan–Nov dari rekap register, Desember dari
+  // register yang dibaca 10 Des 2026. Angka mentah saja, tanpa % target.
+  // Urutan dan kode sama persis dengan baris laporan DALLAP SIGA,
+  // supaya angka dashboard bisa dicocokkan baris per baris.
+  var DESA = [
+    {kode:"2001", desa:"Kotadaro I", pkb:"Ira"}, {kode:"2002", desa:"Ketapang I", pkb:"Rizki"},
+    {kode:"2003", desa:"Rantau Panjang Ilir", pkb:"Rizki"}, {kode:"2004", desa:"Jagaraja", pkb:"Rizki"},
+    {kode:"2005", desa:"Jagalano", pkb:"Ira"}, {kode:"2006", desa:"Sejangko I", pkb:"Billy"},
+    {kode:"2007", desa:"Kota Daro II", pkb:"Jeni"}, {kode:"2008", desa:"Sungai Rotan", pkb:"Jeni"},
+    {kode:"2009", desa:"Rantau Panjang Ulu", pkb:"Jeni"}, {kode:"2010", desa:"Ketapang II", pkb:"Billy"},
+    {kode:"2011", desa:"Sejangko II", pkb:"Ira"}, {kode:"2012", desa:"Arisan Deras", pkb:"Billy"}
+  ];
+  var PKB_COLOR = {Billy:"#0b7a75", Rizki:"#2563eb", Jeni:"#d97706", Ira:"#7c3aed"};
+  var BINAAN = ["Arisan Deras","Sejangko I","Ketapang II"];
+  var MONTHS = {sep:"September 2026", okt:"Oktober 2026", nov:"November 2026", des:"Desember 2026"};
+
+  // months: nilai per desa per bulan (null = belum ada data per desa).
+  // accum: akumulasi; accumLabel menjelaskan cakupan waktunya apa adanya.
+  var SIGA_IND = [
+    {id:"pb", name:"Pelayanan KB — PB Total (KB Baru)", unit:"akseptor",
+     source:"Sumber: Register Pelayanan KB SIGA",
+     months:{sep:null, okt:null, nov:null, des:[0,1,2,4,2,2,3,0,0,1,0,2]},
+     monthNote:{sep:"Total kecamatan: 38 akseptor. Rincian per desa belum ada.",
+                okt:"Total kecamatan: 22 akseptor. Rincian per desa belum ada.",
+                nov:"Total kecamatan: 0 akseptor. Rincian per desa belum ada."},
+     accum:[10,9,28,11,11,31,14,14,10,28,15,25], accumLabel:"Akumulasi Jan–Des 2026",
+     accumNote:"Terpetakan 206 + 8 tak terpetakan = 214"},
+    {id:"pbmkjp", name:"Pelayanan KB — PB MKJP", unit:"akseptor",
+     source:"Sumber: Register Pelayanan KB SIGA",
+     months:{sep:null, okt:null, nov:null, des:[0,0,0,0,0,0,0,0,0,1,0,0]},
+     monthNote:{sep:"Total kecamatan: 6 akseptor MKJP. Rincian per desa belum ada.",
+                okt:"Total kecamatan: 3 akseptor MKJP. Rincian per desa belum ada.",
+                nov:"Total kecamatan: 0 akseptor MKJP. Rincian per desa belum ada."},
+     accum:[6,1,11,1,1,7,2,3,1,7,1,4], accumLabel:"Akumulasi Jan–Des 2026",
+     accumNote:"Terpetakan 45 + 2 tak terpetakan = 47"},
+    {id:"kbpp", name:"Pelayanan KB — KBPP (Pascapersalinan)", unit:"akseptor",
+     source:"Sumber: Register Pelayanan KB SIGA",
+     months:{sep:null, okt:null, nov:null, des:[0,1,2,4,2,0,2,0,0,1,0,0]},
+     monthNote:{sep:"Total kecamatan: 35 akseptor KBPP. Rincian per desa belum ada.",
+                okt:"Total kecamatan: 13 akseptor KBPP. Rincian per desa belum ada.",
+                nov:"Total kecamatan: 0 akseptor KBPP. Rincian per desa belum ada."},
+     accum:[10,6,22,11,9,20,12,13,6,14,13,13], accumLabel:"Akumulasi Jan–Des 2026",
+     accumNote:"Terpetakan 149 + 6 tak terpetakan = 155"},
+    {id:"1.1", name:"1.1 BKB Hadir", unit:"keluarga",
+     source:"Sumber: Tabel 3B kol. 7",
+     months:{sep:[60,27,22,26,29,21,34,34,43,18,25,42],
+             okt:[60,31,26,31,29,21,34,32,20,1,28,43],
+             nov:[54,23,22,26,25,17,33,42,36,20,24,43], des:null}},
+    {id:"1.2", name:"1.2 BKL Hadir", unit:"keluarga",
+     source:"Sumber: Tabel 5A kol. 16",
+     months:{sep:[43,19,15,19,24,21,36,31,36,19,20,22],
+             okt:[43,17,13,14,25,21,36,33,36,19,20,23],
+             nov:[43,21,23,28,25,21,36,33,36,21,20,23], des:null}},
+    {id:"1.3", name:"1.3 UPPKA Hadir", unit:"keluarga",
+     source:"Sumber: Tabel 6B kol. 7",
+     months:{sep:[3,9,12,10,6,4,6,9,3,5,2,5],
+             okt:[3,9,9,10,6,4,6,9,3,5,3,5],
+             nov:[3,14,15,14,6,4,6,9,3,5,2,5], des:null}},
+    {id:"12.2", name:"12.2 BKR Hadir", unit:"keluarga",
+     source:"Sumber: Tabel 4A kol. 13",
+     months:{sep:[24,15,18,16,19,20,25,29,26,21,19,19],
+             okt:[25,15,16,14,22,24,25,29,26,22,22,25],
+             nov:[14,52,39,48,19,24,25,29,26,24,19,25], des:null}},
+    {id:"12.3", name:"12.3 Pertemuan PIK Remaja", unit:"pertemuan",
+     source:"Sumber: Tabel 7A kol. 8",
+     months:{sep:[1,1,1,1,1,1,1,1,1,1,1,1], okt:[1,1,1,1,1,1,1,1,1,1,1,1],
+             nov:[1,1,1,1,1,1,1,1,1,1,1,1], des:null}},
+    {id:"12.4", name:"12.4 Remaja Hadir PIK Remaja", unit:"remaja",
+     source:"Sumber: Tabel 7A kol. 9",
+     months:{sep:[10,11,9,9,12,4,9,8,11,5,10,5],
+             okt:[8,15,14,13,10,6,10,11,9,5,10,5],
+             nov:[8,15,14,13,10,6,9,9,11,5,10,7], des:null}},
+    {id:"15.2", name:"15.2 Baduta 1000 HPK", unit:"keluarga",
+     source:"Sumber: Tabel 3D kol. 4",
+     months:{sep:[0,0,0,0,0,0,0,2,2,0,0,0], okt:[0,0,0,0,0,0,3,0,0,0,0,0],
+             nov:[0,0,0,0,0,0,0,0,0,0,0,0], des:null}},
+    {id:"16.1", name:"16.1 KB Aktif MKJP", unit:"peserta",
+     source:"Sumber: Tabel 11", stock:true,
+     months:{sep:[39,31,31,14,23,30,53,27,20,13,10,45],
+             okt:[38,30,32,14,23,30,51,27,18,14,8,44],
+             nov:[38,30,32,14,25,29,49,27,18,24,8,46], des:null}},
+    {id:"16.2", name:"16.2 KB Aktif Non-MKJP", unit:"peserta",
+     source:"Sumber: Tabel 11", stock:true,
+     months:{sep:[234,106,95,95,121,89,183,133,110,69,71,173],
+             okt:[235,106,95,95,120,90,181,132,112,71,69,168],
+             nov:[236,106,98,95,118,89,182,133,114,56,75,164], des:null}},
+    {id:"12.1", name:"12.1 PIK/BKR Difasilitasi", unit:"kelompok",
+     source:"Sumber: Tabel 4B kol. 7 + Tabel 7C kol. 7", distinct:true,
+     months:{sep:[0,0,1,0,0,1,0,0,0,0,0,1], okt:[0,0,1,0,0,1,0,0,0,0,0,1],
+             nov:[0,0,1,0,0,1,0,0,0,0,0,1], des:null},
+     accumNote:"3 kelompok berbeda"},
+    {id:"10.3", name:"10.3 Ketahanan Keluarga Lansia", unit:"capaian",
+     source:"Sumber: Tabel 5B",
+     months:{sep:[0,0,0,0,0,0,0,0,0,0,0,0], okt:[0,0,0,0,0,0,0,0,0,0,0,0],
+             nov:[0,0,0,0,0,0,0,0,0,0,0,0], des:null},
+     note:"0 di Sep–Nov"},
+    {id:"10.2", name:"10.2 Pelaporan DALLAP", unit:"% desa lapor",
+     source:"Sumber: Tabel 1", pctUnit:true,
+     months:{sep:[100,100,100,100,100,100,100,100,100,100,100,100],
+             okt:[100,100,100,100,100,100,100,100,100,100,100,100],
+             nov:[100,100,100,100,100,100,100,100,100,100,100,100], des:null},
+     },
+    {id:"10.1", name:"10.1 Pelaporan YANKB", kecamatanOnly:true}
+  ];
+
+  function accumValues(ind){
+    if(ind.accum) return ind.accum;
+    if(ind.stock || ind.distinct || ind.pctUnit) return ind.months.nov;
+    return DESA.map(function(_, i){
+      return ind.months.sep[i] + ind.months.okt[i] + ind.months.nov[i];
+    });
+  }
+  function accumLabel(ind){
+    if(ind.accumLabel) return ind.accumLabel;
+    if(ind.stock) return "Posisi Nov 2026";
+    if(ind.distinct) return "Akumulasi Sep–Nov 2026";
+    if(ind.pctUnit) return "Sep–Nov 2026";
+    return "Akumulasi Sep–Nov 2026";
+  }
+
+  // Target SKP 2026 Billy: target per PKB untuk 3 desa binaannya
+  // masing-masing (bukan sekecamatan); target tiap PKB hampir sama,
+  // jadi target Billy dipakai sebagai acuan keempat PKB.
+  // mismatch = satuan target SKP berbeda dengan angka grafik,
+  // sehingga % terhadap target tidak dihitung untuk indikator itu.
+  var SIGA_TARGET = {
+    "1.1":{v:620}, "1.2":{v:360},
+    "1.3":{v:2, unit:"kelompok UPPKA",
+           mismatch:"kelompok UPPKA"},
+    "12.2":{v:360}, "12.3":{v:12}, "12.4":{v:60},
+    "15.2":{v:12, unit:"laporan",
+            mismatch:"laporan"},
+    "16.1":{v:90}, "16.2":{v:298}, "12.1":{v:1},
+    "10.3":{v:100, unit:"%"}, "10.2":{v:95, unit:"%"}
+  };
+  // Target Pelayanan KB adalah target kecamatan Rencana Kerja 2026,
+  // bukan target per PKB. Ringkasan per PKB di atas tetap target SKP.
+  var PB_TARGET_KEC = {pb:223, pbmkjp:72, kbpp:144};
+  var PKB_ORDER = ["Billy","Rizki","Jeni","Ira"];
+
+  (function initChart(){
+    var indSelect = document.getElementById("indSelect");
+    var monthSelect = document.getElementById("monthSelect");
+    var sortKode = document.getElementById("sortKode");
+    var sortBesar = document.getElementById("sortBesar");
+    var sort = "kode";
+    var modeMonth = document.getElementById("modeMonth");
+    var modeAccum = document.getElementById("modeAccum");
+    var titleEl = document.getElementById("chartTitle");
+    var subEl = document.getElementById("chartSub");
+    var summaryEl = document.getElementById("chartSummary");
+    var pkbSummaryEl = document.getElementById("pkbSummary");
+    var bodyEl = document.getElementById("chartBody");
+    var mode = "month";
+
+    indSelect.innerHTML = SIGA_IND.map(function(ind){
+      return '<option value="'+ind.id+'">'+esc(ind.name)+"</option>";
+    }).join("");
+    indSelect.value = "1.1";
+
+    function fmt(ind, v){ return ind.pctUnit ? v + "%" : String(v); }
+
+    function render(){
+      var ind = SIGA_IND.filter(function(x){ return x.id === indSelect.value; })[0] || SIGA_IND[0];
+      sortKode.setAttribute("aria-pressed", sort === "kode" ? "true" : "false");
+      sortBesar.setAttribute("aria-pressed", sort === "besar" ? "true" : "false");
+      modeMonth.setAttribute("aria-pressed", mode === "month" ? "true" : "false");
+      modeAccum.setAttribute("aria-pressed", mode === "accum" ? "true" : "false");
+      monthSelect.disabled = mode === "accum" || !!ind.kecamatanOnly;
+
+      if(ind.kecamatanOnly){
+        titleEl.textContent = ind.name + " — angka kecamatan";
+        subEl.textContent = "Sumber: YANKB Tabel 1 · per faskes · Target 95%";
+        summaryEl.innerHTML = "";
+        pkbSummaryEl.innerHTML = "";
+        bodyEl.innerHTML = '<div class="yankb-grid">'
+          + '<div><span class="y-num">100%</span><span class="y-lbl">September 2026</span></div>'
+          + '<div><span class="y-num">100%</span><span class="y-lbl">Oktober 2026</span></div>'
+          + '<div><span class="y-num">0%</span><span class="y-lbl">November 2026 · tidak lapor</span></div>'
+          + "</div>";
+        return;
+      }
+
+      var values, period;
+      if(mode === "accum"){
+        values = accumValues(ind);
+        period = accumLabel(ind);
+      } else {
+        values = ind.months[monthSelect.value];
+        period = MONTHS[monthSelect.value];
+      }
+      titleEl.textContent = ind.name + " — " + period;
+
+      if(!values){
+        var note = (ind.monthNote && ind.monthNote[monthSelect.value])
+          || "Belum ada data " + period + ".";
+        subEl.textContent = ind.source || "";
+        summaryEl.innerHTML = "";
+        pkbSummaryEl.innerHTML = "";
+        bodyEl.innerHTML = '<div class="chart-empty">' + esc(note) + "</div>";
+        return;
+      }
+
+      var rows = DESA.map(function(d, i){ return {kode:d.kode, desa:d.desa, pkb:d.pkb, v:values[i]}; });
+      var total = rows.reduce(function(a, r){ return a + r.v; }, 0);
+      var max = Math.max.apply(null, rows.map(function(r){ return r.v; }).concat([1]));
+
+      var notes = [];
+      if(ind.source) notes.push(ind.source);
+      if(ind.note) notes.push(ind.note);
+      if(mode === "accum" && ind.accumNote) notes.push(ind.accumNote);
+      subEl.textContent = notes.join(" · ");
+
+      if(ind.pctUnit){
+        summaryEl.innerHTML = "<span>Total kecamatan <b>12 dari 12 desa lapor (100%)</b></span>";
+      } else {
+        summaryEl.innerHTML = "<span>Total kecamatan <b>" + total + " " + esc(ind.unit) + "</b></span>";
+      }
+
+      // Ringkasan per PKB: subtotal 3 desa binaan tiap PKB terhadap
+      // target SKP per PKB (target Billy sebagai acuan). % tidak
+      // dipotong di 100%. Untuk indikator hadir, subtotal adalah
+      // penjumlahan kehadiran selama periode yang dipilih.
+      var target = SIGA_TARGET[ind.id];
+      var pbTarget = PB_TARGET_KEC[ind.id];
+      var showPct = !!target && !target.mismatch;
+      var sumTitle = showPct
+        ? "Capaian per PKB terhadap target SKP 2026"
+          + "<small>Subtotal 3 desa binaan ÷ target SKP setahun.</small>"
+        : "Subtotal per PKB — 3 desa binaan";
+      pkbSummaryEl.innerHTML = '<div class="pkb-summary-title">' + sumTitle + "</div>"
+        + '<div class="pkb-sum-grid">'
+        + PKB_ORDER.map(function(pkb){
+            var mine = rows.filter(function(r){ return r.pkb === pkb; });
+            var sub = mine.reduce(function(a, r){ return a + r.v; }, 0);
+            var head = '<div class="pkb-sum-head"><i style="background:' + PKB_COLOR[pkb]
+              + '"></i>' + esc(pkb) + "</div>";
+            var big, line;
+            if(ind.pctUnit){
+              var lapor = mine.filter(function(r){ return r.v > 0; }).length;
+              var capaianPct = Math.round(sub / mine.length);
+              big = Math.round(capaianPct / target.v * 100) + "%";
+              line = lapor + " dari " + mine.length + " desa lapor (" + capaianPct
+                + "%) dari target " + target.v + "%";
+            } else if(showPct){
+              big = Math.round(sub / target.v * 100) + "%";
+              line = sub + " dari target " + target.v + " " + esc(ind.unit);
+            } else if(target && target.mismatch){
+              big = sub + " " + esc(ind.unit);
+              line = "Target SKP: " + target.v + " " + esc(target.unit);
+            } else {
+              big = sub + " " + esc(ind.unit);
+              line = "Target kecamatan: " + pbTarget + " " + esc(ind.unit);
+            }
+            return '<div class="pkb-sum">' + head
+              + '<div class="pkb-sum-pct">' + esc(big) + "</div>"
+              + '<div class="pkb-sum-line">' + esc(line) + "</div></div>";
+          }).join("")
+        + "</div>";
+
+      if(sort === "besar"){
+        rows.sort(function(a, b){ return b.v - a.v || a.kode.localeCompare(b.kode); });
+      } // sort "kode": urutan bawaan DESA = kode SIGA 2001-2012, sama seperti laporan DALLAP
+      bodyEl.innerHTML = '<div class="chart" role="img" aria-label="Grafik batang '
+        + esc(ind.name + ", " + period) + '">'
+        + rows.map(function(r){
+            var pct = Math.round(r.v / max * 1000) / 10;
+            var inside = pct > 82;
+            var valStyle = inside
+              ? "right:8px"
+              : "left:calc(" + pct + "% + 7px)";
+            return '<div class="chart-row"><div class="dname">' + esc(r.desa)
+              + "<small>" + esc(r.kode) + " · " + esc(r.pkb) + "</small></div>"
+              + '<div class="track"><div class="fill" style="width:' + pct + "%;background:"
+              + PKB_COLOR[r.pkb] + '"></div>'
+              + '<span class="val' + (inside ? " inside" : "") + '" style="' + valStyle + '">'
+              + fmt(ind, r.v) + "</span></div></div>";
+          }).join("")
+        + "</div>";
+    }
+
+    sortKode.addEventListener("click", function(){ sort = "kode"; render(); });
+    sortBesar.addEventListener("click", function(){ sort = "besar"; render(); });
+    modeMonth.addEventListener("click", function(){ mode = "month"; render(); });
+    modeAccum.addEventListener("click", function(){ mode = "accum"; render(); });
+    indSelect.addEventListener("change", render);
+    monthSelect.addEventListener("change", render);
+    render();
+  })();
+
+  // PKB cards
+  document.getElementById("pkbGrid").innerHTML = PKB.map(function(p){
+    return '<article class="pkb"><div class="who"><div class="avatar" aria-hidden="true">'
+      + esc(p.name.charAt(0)) + '</div><div><h3>' + esc(p.name) + '</h3>'
+      + '<div class="role">' + esc(p.role) + ' · 3 desa binaan</div></div></div><ul>'
+      + p.desa.map(function(d){return "<li>"+esc(d)+"</li>";}).join("")
+      + "</ul></article>";
+  }).join("");
+
+  // Modules
+  var modulesEl = document.getElementById("modules");
+  modulesEl.innerHTML = MODULES.map(function(m){
+    var link = m.url
+      ? '<a class="portal-link" href="'+esc(m.url)+'" target="_blank" rel="noopener">Buka portal ↗</a>'
+      : '<span class="pill none">Tanpa portal</span>';
+    var rows = m.items.map(function(it){
+      var has = it.pct !== null;
+      var ach;
+      if(has){
+        var barTone = it.pct >= 100 ? "" : (it.pct >= 70 ? " amber" : " amber");
+        ach = '<div class="val">' + esc(it.pctLabel || (it.pct + "%")) + '</div>'
+          + '<div class="mini-bar'+barTone+'"><i style="width:'+Math.min(it.pct,100)+'%"></i></div>'
+          + '<span class="pill '+it.tone+'">'+esc(it.status)+'</span>';
+      } else {
+        ach = '<div class="val" style="color:var(--muted)">—</div>'
+          + '<span class="pill none">Belum ada data</span>';
+      }
+      var capaianLine = it.capaian
+        ? '<span class="inote">Capaian: <b>'+esc(it.capaian)+'</b>'+(it.note ? " · "+esc(it.note) : "")+'</span>'
+        : (it.note ? '<span class="inote">'+esc(it.note)+'</span>' : "");
+      return '<div class="irow" data-kind="'+m.kind+'" data-has="'+(has?"1":"0")+'" data-search="'
+        + esc((m.name+" "+it.code+" "+it.name).toLowerCase()) + '">'
+        + '<div><span class="code">'+esc(it.code)+'</span><span class="iname">'+esc(it.name)+'</span>'
+        + capaianLine + '</div>'
+        + '<div class="target">Target<b>'+esc(it.target)+'</b></div>'
+        + '<div class="ach">'+ach+'</div></div>';
+    }).join("");
+    var info = "";
+    if(m.info){
+      info = '<div class="mod-info"><h4>'+esc(m.info.title)+'</h4>'
+        + '<p>'+m.info.body+'</p>';
+      if(m.info.desa){
+        info += '<div class="desa-chips">'
+          + m.info.desa.map(function(d){
+              return '<span>'+esc(d[0])+' <b>'+esc(d[1])+'</b></span>';
+            }).join("")
+          + '</div>';
+      }
+      if(m.info.stock){
+        info += '<div class="stock-list">'
+          + m.info.stock.map(function(s){
+              return '<div class="stock-row"><span class="pill '+s.tone+'">'
+                + esc(s.label)+'</span><span>'+esc(s.items)+'</span></div>';
+            }).join("")
+          + '</div>';
+      }
+      if(m.info.clarify){
+        info += '<p class="clarify">'+esc(m.info.clarify)+'</p>';
+      }
+      info += '</div>';
+    }
+    return '<article class="module'+(m.wide?" wide":"")+'" data-kind="'+m.kind+'">'
+      + '<div class="mod-head"><div class="row1"><div><h3>'+esc(m.name)+'</h3>'
+      + '<p class="desc">'+esc(m.desc)+'</p></div>'+link+'</div>'
+      + '<div class="mod-meta"><span>Data: <b>'+esc(m.updated)+'</b></span>'
+      + '<span><b>'+m.items.length+'</b> indikator</span></div></div>'
+      + '<div class="rows">'+rows+'</div>'
+      + info
+      + '</article>';
+  }).join("");
+
+  // Filter + search
+  var searchEl = document.getElementById("search");
+  var chips = Array.prototype.slice.call(document.querySelectorAll(".chip"));
+  var countLine = document.getElementById("countLine");
+  var emptyMsg = document.getElementById("emptyMsg");
+  var activeFilter = "all";
+
+  function applyFilter(){
+    var q = searchEl.value.trim().toLowerCase();
+    var visible = 0, total = 0;
+    Array.prototype.forEach.call(modulesEl.querySelectorAll(".module"), function(mod){
+      var modVisible = 0;
+      Array.prototype.forEach.call(mod.querySelectorAll(".irow"), function(row){
+        total++;
+        var ok = true;
+        if(activeFilter === "data" && row.dataset.has !== "1") ok = false;
+        if(activeFilter === "nodata" && row.dataset.has !== "0") ok = false;
+        if(activeFilter === "portal" && row.dataset.kind !== "portal") ok = false;
+        if(activeFilter === "manual" && row.dataset.kind !== "manual") ok = false;
+        if(q && row.dataset.search.indexOf(q) === -1) ok = false;
+        row.style.display = ok ? "" : "none";
+        if(ok){ visible++; modVisible++; }
+      });
+      mod.style.display = modVisible ? "" : "none";
+    });
+    countLine.textContent = visible + " dari " + total + " indikator";
+    emptyMsg.style.display = visible ? "none" : "block";
+  }
+
+  chips.forEach(function(chip){
+    chip.addEventListener("click", function(){
+      activeFilter = chip.dataset.filter;
+      chips.forEach(function(c){ c.setAttribute("aria-pressed", c === chip ? "true" : "false"); });
+      applyFilter();
+    });
+  });
+  searchEl.addEventListener("input", applyFilter);
+  applyFilter();
+})();
+</script>
+</body>
+</html>
