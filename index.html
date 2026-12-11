@@ -689,23 +689,6 @@
       </div>
       <div id="chartBody"></div>
     </div>
-
-    <div class="chart-card">
-      <div class="chart-head">
-        <div class="chart-title">Ketahanan Keluarga Lansia</div>
-        <div class="chart-sub">Rata-rata 4 komponen — Anggota BKL 339/344 (Tabel 10B kol. 12), Satyagatra 1/1, Klien 62/73 (Tabel 8 kol. 6), Kader PJP 26/13 (Tabel 10C kol. 12). Jan–Nov 2026, sekecamatan 121%.</div>
-      </div>
-      <div class="desa-summary" style="padding:12px 20px 0;margin:0" aria-label="Total kecamatan">
-        <span>Sekecamatan <b>121%</b></span>
-      </div>
-      <div class="chart-legend" aria-label="Warna batang per PKB pembina">
-        <span><i style="background:#0b7a75"></i></span>
-        <span><i style="background:#2563eb"></i></span>
-        <span><i style="background:#b45309"></i></span>
-        <span><i style="background:#7c3aed"></i></span>
-      </div>
-      <div id="lansiaBody"></div>
-    </div>
   </section>
 
   <section aria-labelledby="portal">
@@ -923,11 +906,47 @@
                 mei:"Mei 2026", jun:"Juni 2026", jul:"Juli 2026", agu:"Agustus 2026",
                 sep:"September 2026", okt:"Oktober 2026", nov:"November 2026", des:"Desember 2026"};
   var MONTH_KEYS = ["jan","feb","mar","apr","mei","jun","jul","agu","sep","okt","nov"];
-  // Indikator yang nilainya sama tiap bulan Jan–Nov (12.1, 10.2, 10.3,
+  // Indikator yang nilainya sama tiap bulan Jan–Nov (12.1, 10.2,
   // pertemuan PIK): satu array dipakai untuk 11 bulan.
   function sameMonths(a){
     var m = {des:null};
     MONTH_KEYS.forEach(function(k){ m[k] = a; });
+    return m;
+  }
+
+  // 10.3 Ketahanan Keluarga Lansia: capaian komposit % per desa =
+  // (Anggota BKL% + Satyagatra% + Klien% + Kader PJP%) / 4.
+  // Anggota BKL (Tabel 10B kol. 12) dan Kader PJP (Tabel 10C kol. 12)
+  // dari tabel tahunan, konstan tiap bulan; Satyagatra 1/1 = 100%
+  // sekecamatan, konstan; Klien (Tabel 8 kol. 6, target 73) akumulasi
+  // kumulatif Jan s.d. bulan itu, jadi capaian naik tiap bulan.
+  // Mode Akumulasi = nilai akhir Jan–Nov (Klien kumulatif 62).
+  // Pasangan [jumlah, target] sejajar urutan DESA (kode SIGA 2001–2012).
+  var LANSIA_ANGGOTA = [[43,51],[22,22],[25,28],[28,30],[25,29],[21,21],
+                        [39,36],[33,33],[39,37],[21,20],[20,16],[23,21]];
+  var LANSIA_KADER = [[4,1],[2,1],[2,1],[2,1],[2,1],[2,1],
+                      [2,2],[3,1],[1,1],[2,1],[2,1],[2,1]];
+  var LANSIA_KLIEN_KUM = {jan:3, feb:7, mar:11, apr:12, mei:14, jun:19,
+                          jul:36, agu:44, sep:50, okt:55, nov:62};
+  function lansiaPct(anggota, kader, klienKum){
+    return Math.round((anggota[0] / anggota[1] * 100 + 100
+      + klienKum / 73 * 100 + kader[0] / kader[1] * 100) / 4);
+  }
+  function lansiaMonths(){
+    var m = {des:null};
+    MONTH_KEYS.forEach(function(k){
+      m[k] = DESA.map(function(_, i){
+        return lansiaPct(LANSIA_ANGGOTA[i], LANSIA_KADER[i], LANSIA_KLIEN_KUM[k]);
+      });
+    });
+    return m;
+  }
+  // Sekecamatan dari total komponen: Anggota BKL 339/344, Kader PJP 26/13.
+  function lansiaKecMonths(){
+    var m = {};
+    MONTH_KEYS.forEach(function(k){
+      m[k] = lansiaPct([339,344], [26,13], LANSIA_KLIEN_KUM[k]);
+    });
     return m;
   }
 
@@ -1072,6 +1091,11 @@
      source:"Sumber: Tabel 4B kol. 7 + Tabel 7C kol. 7", distinct:true,
      months:sameMonths([0,0,1,0,0,1,0,0,0,0,0,1]),
      accumNote:"3 kelompok berbeda"},
+    {id:"10.3", name:"10.3 Ketahanan Keluarga Lansia", unit:"%",
+     pctUnit:true, composite:true,
+     source:"Sumber: rata-rata 4 komponen — Anggota BKL Tabel 10B kol. 12, Satyagatra 1/1, Klien Tabel 8 kol. 6 akumulasi, Kader PJP Tabel 10C kol. 12",
+     months:lansiaMonths(), kecMonths:lansiaKecMonths(),
+     accumLabel:"Akumulasi Jan–Nov 2026"},
     {id:"10.2", name:"10.2 Pelaporan DALLAP", unit:"% desa lapor",
      source:"Sumber: Tabel 1", pctUnit:true,
      months:sameMonths([100,100,100,100,100,100,100,100,100,100,100,100])},
@@ -1080,8 +1104,9 @@
 
   function accumValues(ind){
     if(ind.accum) return ind.accum;
-    // Stok (KB Aktif), kelompok berbeda (12.1), dan % lapor (10.2)
-    // tidak dijumlahkan antarbulan — akumulasi = posisi November.
+    // Stok (KB Aktif), kelompok berbeda (12.1), % lapor (10.2), dan
+    // komposit % (10.3, Kliennya sudah kumulatif) tidak dijumlahkan
+    // antarbulan — akumulasi = posisi November.
     if(ind.stock || ind.distinct || ind.pctUnit) return ind.months.nov;
     return DESA.map(function(_, i){
       return MONTH_KEYS.reduce(function(a, k){
@@ -1206,9 +1231,22 @@
       if(ind.source) notes.push(ind.source);
       if(ind.note) notes.push(ind.note);
       if(mode === "accum" && ind.accumNote) notes.push(ind.accumNote);
+      if(ind.composite){
+        notes.push(mode === "accum"
+          ? "Klien kumulatif Jan–Nov 2026: " + LANSIA_KLIEN_KUM.nov + "/73"
+          : "Klien kumulatif s.d. " + period + ": "
+            + LANSIA_KLIEN_KUM[monthSelect.value] + "/73");
+      }
       subEl.textContent = notes.join(" · ");
 
-      if(ind.pctUnit){
+      if(ind.composite){
+        var kecPct = mode === "accum"
+          ? ind.kecMonths.nov : ind.kecMonths[monthSelect.value];
+        var klienKum = mode === "accum"
+          ? LANSIA_KLIEN_KUM.nov : LANSIA_KLIEN_KUM[monthSelect.value];
+        summaryEl.innerHTML = "<span>Sekecamatan <b>" + kecPct + "%</b></span>"
+          + "<span>Klien kumulatif <b>" + klienKum + "/73</b></span>";
+      } else if(ind.pctUnit){
         summaryEl.innerHTML = "<span>Total kecamatan <b>12 dari 12 desa lapor (100%)</b></span>";
       } else {
         summaryEl.innerHTML = "<span>Total kecamatan <b>" + total + " " + esc(ind.unit) + "</b></span>";
@@ -1221,7 +1259,10 @@
       var target = SIGA_TARGET[ind.id];
       var pbTarget = PB_TARGET_KEC[ind.id];
       var showPct = !!target && !target.mismatch;
-      var sumTitle = showPct
+      var sumTitle = ind.composite
+        ? "Capaian per PKB terhadap target SKP 2026"
+          + "<small>Rata-rata capaian 3 desa binaan, target " + target.v + "%.</small>"
+        : showPct
         ? "Capaian per PKB terhadap target SKP 2026"
           + "<small>Subtotal 3 desa binaan ÷ target SKP setahun.</small>"
         : "Subtotal per PKB — 3 desa binaan";
@@ -1233,7 +1274,10 @@
             var head = '<div class="pkb-sum-head"><i style="background:' + PKB_COLOR[pkb]
               + '"></i></div>';
             var big, line;
-            if(ind.pctUnit){
+            if(ind.composite){
+              big = Math.round(sub / mine.length) + "%";
+              line = "Rata-rata 3 desa binaan · target " + target.v + "%";
+            } else if(ind.pctUnit){
               var lapor = mine.filter(function(r){ return r.v > 0; }).length;
               var capaianPct = Math.round(sub / mine.length);
               big = Math.round(capaianPct / target.v * 100) + "%";
@@ -1276,45 +1320,13 @@
         + "</div>";
     }
 
-    // Ketahanan Keluarga Lansia (10.3): capaian komposit % per desa,
-    // rata-rata Anggota BKL%, Satyagatra%, Klien%, Kader PJP%.
-    // Satu tampilan Jan–Nov 2026, tanpa Per bulan/Akumulasi.
-    // Nilai sejajar urutan DESA (kode SIGA 2001–2012).
-    var LANSIA = [167,121,119,120,118,121,98,146,98,122,127,124];
-    var lansiaBody = document.getElementById("lansiaBody");
-    function renderLansia(){
-      var rows = DESA.map(function(d, i){
-        return {kode:d.kode, desa:d.desa, pkb:d.pkb, v:LANSIA[i]};
-      });
-      var max = Math.max.apply(null, rows.map(function(r){ return r.v; }).concat([1]));
-      if(sort === "besar"){
-        rows.sort(function(a, b){ return b.v - a.v || a.kode.localeCompare(b.kode); });
-      }
-      lansiaBody.innerHTML = '<div class="chart" role="img" aria-label="Grafik batang Ketahanan Keluarga Lansia, Jan–Nov 2026, sekecamatan 121%">'
-        + rows.map(function(r){
-            var pct = Math.round(r.v / max * 1000) / 10;
-            var inside = pct >= 25;
-            var valStyle = inside
-              ? "left:calc(" + pct + "% - 8px)"
-              : "left:calc(" + pct + "% + 7px)";
-            return '<div class="chart-row"><div class="dname">' + esc(r.desa)
-              + "<small>" + esc(r.kode) + "</small></div>"
-              + '<div class="track"><div class="fill" style="width:' + pct + "%;background:"
-              + PKB_COLOR[r.pkb] + '"></div>'
-              + '<span class="val' + (inside ? " inside" : "") + '" style="' + valStyle + '">'
-              + r.v + "%</span></div></div>";
-          }).join("")
-        + "</div>";
-    }
-
-    sortKode.addEventListener("click", function(){ sort = "kode"; render(); renderLansia(); });
-    sortBesar.addEventListener("click", function(){ sort = "besar"; render(); renderLansia(); });
+    sortKode.addEventListener("click", function(){ sort = "kode"; render(); });
+    sortBesar.addEventListener("click", function(){ sort = "besar"; render(); });
     modeMonth.addEventListener("click", function(){ mode = "month"; render(); });
     modeAccum.addEventListener("click", function(){ mode = "accum"; render(); });
     indSelect.addEventListener("change", render);
     monthSelect.addEventListener("change", render);
     render();
-    renderLansia();
   })();
 
   // ---------- Capaian Kecamatan: klik kartu -> grafik batang per desa ----------
