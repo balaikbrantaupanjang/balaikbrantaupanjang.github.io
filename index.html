@@ -148,18 +148,41 @@
 
   /* ---------- PKB ---------- */
   .pkb-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
-  .pkb{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:18px;box-shadow:var(--shadow)}
+  /* --pkb diisi dari PKB_COLOR yang sama dengan batang grafik SIGA,
+     jadi kartu ini sekaligus kunci warnanya. */
+  .pkb{
+    position:relative;overflow:hidden;
+    background:var(--surface);
+    background:color-mix(in srgb,var(--pkb,var(--teal)) 7%,var(--surface));
+    border:1px solid var(--line);
+    border-color:color-mix(in srgb,var(--pkb,var(--teal)) 38%,var(--line));
+    border-radius:16px;padding:22px 18px 18px;box-shadow:var(--shadow);
+  }
+  .pkb::before{
+    content:"";position:absolute;inset:0 0 auto;height:6px;
+    background:var(--pkb,var(--teal));
+  }
   .pkb .who{display:flex;align-items:center;gap:11px;margin-bottom:12px}
   .avatar{
     width:42px;height:42px;border-radius:50%;flex:none;display:grid;place-items:center;
-    background:var(--teal-soft);color:var(--teal);font-weight:800;font-size:16px;
+    background:var(--pkb,var(--teal));color:#fff;font-weight:800;font-size:16px;
   }
-  .pkb h3{margin:0;font-size:16.5px}
+  .pkb h3{margin:0;font-size:16.5px;display:flex;align-items:center;gap:8px}
+  .pkb h3 i{width:13px;height:13px;border-radius:3px;background:var(--pkb,var(--teal));flex:none}
   .pkb .role{font-size:12px;color:var(--muted);margin-top:2px}
   .pkb ul{list-style:none;margin:0;padding:0;display:grid;gap:7px}
   .pkb li{
-    background:var(--surface2);border:1px solid var(--line);border-radius:10px;
+    display:flex;align-items:center;gap:9px;
+    background:var(--surface2);
+    background:color-mix(in srgb,var(--pkb,var(--teal)) 10%,var(--surface2));
+    border:1px solid var(--line);
+    border-color:color-mix(in srgb,var(--pkb,var(--teal)) 30%,var(--line));
+    border-radius:10px;
     padding:8px 11px;font-size:13.5px;font-weight:600;
+  }
+  .pkb li::before{
+    content:"";width:10px;height:10px;border-radius:3px;flex:none;
+    background:var(--pkb,var(--teal));
   }
 
   /* ---------- Filter ---------- */
@@ -1587,10 +1610,12 @@
     window.addEventListener("resize", function(){ if(openKey) positionPanel(); });
   })();
 
-  // PKB cards
+  // PKB cards — warna dari PKB_COLOR yang sama dengan batang grafik
+  // per desa SIGA, jadi bagian ini jadi kunci warnanya.
   document.getElementById("pkbGrid").innerHTML = PKB.map(function(p){
-    return '<article class="pkb"><div class="who"><div class="avatar" aria-hidden="true">'
-      + esc(p.name.charAt(0)) + '</div><div><h3>' + esc(p.name) + '</h3>'
+    return '<article class="pkb" style="--pkb:' + PKB_COLOR[p.name] + '">'
+      + '<div class="who"><div class="avatar" aria-hidden="true">'
+      + esc(p.name.charAt(0)) + '</div><div><h3><i aria-hidden="true"></i>' + esc(p.name) + '</h3>'
       + '<div class="role">' + esc(p.role) + ' · 3 desa binaan</div></div></div><ul>'
       + p.desa.map(function(d){return "<li>"+esc(d)+"</li>";}).join("")
       + "</ul></article>";
