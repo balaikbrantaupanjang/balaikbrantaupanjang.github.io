@@ -641,12 +641,12 @@
 
       <article class="hl" data-kec="bkb-anggota" tabindex="0" role="button" aria-expanded="false" aria-controls="kecPanel">
         <div class="top">
-          <div><div class="name">BKB Anggota</div><div class="src">JUKLAK: anggota ÷ sasaran · Tabel 8C tahunan kol. 9/kol. 8 · target minimal 25%</div></div>
-          <div class="pct">31,3%</div>
+          <div><div class="name">BKB Anggota</div><div class="src">JUKLAK: anggota ÷ sasaran · SIGA DALLAP Tabel 8C tahunan 2026, kol. 9 ÷ kol. 8 · target minimal 25%</div></div>
+          <div class="pct" style="color:var(--green)">41,3%</div>
         </div>
         <div class="bar"><i style="width:100%"></i></div>
-        <p class="detail">377 / 1.203 anggota/sasaran <span class="pill none">Ilustratif</span><br>
-        <span style="font-size:12px">Ilustratif dari Rencana Kerja, menunggu Tabel 8C — belum final.</span></p>
+        <p class="detail">461 / 1.117 anggota/sasaran <span class="pill ok">Tercapai</span><br>
+        <span style="font-size:12px">Target minimal 25% tercapai.</span></p>
       </article>
 
       <article class="hl" data-kec="bkb-hadir" tabindex="0" role="button" aria-expanded="false" aria-controls="kecPanel">
@@ -1085,6 +1085,12 @@
     });
     return m;
   }
+  // Sama, tapi Desember diisi terpisah (register Desember).
+  function monthsFromRowsDes(rows, des){
+    var m = monthsFromRows(rows);
+    m.des = des;
+    return m;
+  }
 
   // 10.3 Ketahanan Keluarga Lansia: capaian komposit % per desa =
   // (Anggota BKL% + Satyagatra% + Klien% + Kader PJP%) / 4.
@@ -1255,22 +1261,23 @@
 
   // 10.2 Pelaporan DALLAP (JUKLAK, target 95%): capaian =
   // entitas terdaftar yang lapor ÷ entitas terdaftar.
-  // Sekecamatan per bulan (termasuk entitas Tabel 8):
-  // Jan 72/73 = 98,6%; Feb–Agu 73/73 = 100%;
-  // Sep–Nov 61/61 = 100% (Tabel 6A UPPKA belum ditarik).
+  // Total entitas terdaftar 74: PPKBD 12, BKB 12, BKR 12, BKL 12,
+  // UPPKA 12, PIK R 12, PPKS 1, Balai 1.
+  // Sekecamatan per bulan: Jan 72/74 = 97,3% (Jagalano PPKBD
+  // belum lapor); Feb–Apr 74/74 = 100%; Mei 73/74 = 98,6%
+  // (Balai belum lapor); Jun–Nov 74/74 = 100%.
   // Batang per desa dari Tabel 2, 3A, 4A, 5A, 6A, 7A
   // (PPKBD+BKB+BKR+BKL+UPPKA+PIK R, masing-masing 1 per desa):
-  // Jan Jagalano 5/6 (PPKBD belum lapor), desa lain 6/6;
-  // Feb–Agu semua desa 6/6; Sep–Nov semua desa 5/5.
-  // Tabel 9 (Balai) dan 6A Sep–Nov menyusul.
+  // Jan Jagalano 5/6, desa lain 6/6; Feb–Nov semua desa 6/6.
+  // Balai dan PPKS entitas kecamatan, dihitung di total
+  // kecamatan saja.
   // Mode Akumulasi = rata-rata capaian bulanan Jan–Nov 2026.
-  var DALLAP_KEC = {jan:[72,73], feb:[73,73], mar:[73,73], apr:[73,73],
-                    mei:[73,73], jun:[73,73], jul:[73,73], agu:[73,73],
-                    sep:[61,61], okt:[61,61], nov:[61,61]};
+  var DALLAP_KEC = {jan:[72,74], feb:[74,74], mar:[74,74], apr:[74,74],
+                    mei:[73,74], jun:[74,74], jul:[74,74], agu:[74,74],
+                    sep:[74,74], okt:[74,74], nov:[74,74]};
   function dallapDesaFrac(month, i){
-    var den = (month === "sep" || month === "okt" || month === "nov") ? 5 : 6;
-    var num = (month === "jan" && DESA[i].desa === "Jagalano") ? 5 : den;
-    return [num, den];
+    var num = (month === "jan" && DESA[i].desa === "Jagalano") ? 5 : 6;
+    return [num, 6];
   }
   function dallapMonths(){
     var m = {des:null};
@@ -1301,33 +1308,53 @@
   // months: nilai per desa per bulan (null = belum ada data per desa).
   // accum: akumulasi; accumLabel menjelaskan cakupan waktunya apa adanya.
   var SIGA_IND = [
+    // Pelayanan KB Jan–Nov 2026 dari export register (11 Des 2026),
+    // dihitung per alamat desa, urutan DESA (kode SIGA 2001–2012),
+    // tiap baris Jan..Nov. kecMonthTotals = total kecamatan bulan
+    // itu; selisihnya dengan jumlah per desa adalah akseptor yang
+    // alamatnya tidak jelas/luar 12 desa. Desember seperti semula.
     {id:"pb", name:"Pelayanan KB — PB Total (KB Baru)", unit:"akseptor",
-     source:"Sumber: Register Pelayanan KB SIGA",
-     months:{sep:null, okt:null, nov:null, des:[0,1,2,4,2,2,3,0,0,1,0,2]},
-     monthNote:{sep:"Total kecamatan: 38 akseptor. Rincian per desa belum ada.",
-                okt:"Total kecamatan: 22 akseptor. Rincian per desa belum ada.",
-                nov:"Total kecamatan: 0 akseptor. Rincian per desa belum ada."},
+     source:"Sumber: Register Pelayanan KB SIGA (export 11 Des 2026), dihitung per alamat desa. November 0 karena PB November masuk register Desember. Total Jan–Nov 196; selisih 8 PB alamatnya tidak jelas/luar 12 desa.",
+     months:monthsFromRowsDes([
+       [0,0,0,3,7,0,0,0,0,0,0], [0,0,1,1,1,0,1,0,2,2,0],
+       [0,3,0,6,4,4,3,0,4,2,0], [0,0,0,2,2,1,0,0,2,0,0],
+       [0,2,1,2,2,0,0,1,1,0,0], [2,0,0,5,6,5,0,0,0,11,0],
+       [1,0,0,0,3,2,0,3,1,0,0], [3,0,0,0,5,2,1,0,3,0,0],
+       [0,1,1,0,0,0,2,1,5,0,0], [0,1,3,4,9,5,0,0,4,1,0],
+       [0,1,0,1,2,0,0,0,8,3,0], [0,1,1,2,3,8,0,1,4,3,0]
+     ], [0,1,2,4,2,2,3,0,0,1,0,2]),
+     kecMonthTotals:{jan:6, feb:10, mar:7, apr:26, mei:47, jun:27,
+                     jul:7, agu:6, sep:38, okt:22, nov:0},
      accum:[10,9,28,11,11,31,14,14,10,28,15,25], accumLabel:"Akumulasi Jan–Des 2026",
-     accumNote:"Terpetakan 206 + 8 tak terpetakan = 214",
-     monthNoteDefault:"Rincian per desa belum ada untuk bulan ini."},
+     accumNote:"Terpetakan 206 + 8 tak terpetakan = 214"},
     {id:"pbmkjp", name:"Pelayanan KB — PB MKJP", unit:"akseptor",
-     source:"Sumber: Register Pelayanan KB SIGA",
-     months:{sep:null, okt:null, nov:null, des:[0,0,0,0,0,0,0,0,0,1,0,0]},
-     monthNote:{sep:"Total kecamatan: 6 akseptor MKJP. Rincian per desa belum ada.",
-                okt:"Total kecamatan: 3 akseptor MKJP. Rincian per desa belum ada.",
-                nov:"Total kecamatan: 0 akseptor MKJP. Rincian per desa belum ada."},
+     source:"Sumber: Register Pelayanan KB SIGA (export 11 Des 2026), dihitung per alamat desa. November 0 karena PB November masuk register Desember.",
+     months:monthsFromRowsDes([
+       [0,0,0,2,4,0,0,0,0,0,0], [0,0,0,1,0,0,0,0,0,0,0],
+       [0,3,0,5,1,0,0,0,2,0,0], [0,0,0,1,0,0,0,0,0,0,0],
+       [0,1,0,0,0,0,0,0,0,0,0], [0,0,0,0,3,2,0,0,0,2,0],
+       [0,0,0,0,0,0,0,1,0,0,0], [0,0,0,0,1,1,0,0,1,0,0],
+       [0,0,0,0,0,0,0,0,1,0,0], [0,1,0,2,0,0,0,0,2,1,0],
+       [0,1,0,0,0,0,0,0,0,0,0], [0,0,0,1,0,3,0,0,0,0,0]
+     ], [0,0,0,0,0,0,0,0,0,1,0,0]),
+     kecMonthTotals:{jan:0, feb:7, mar:0, apr:12, mei:10, jun:6,
+                     jul:0, agu:1, sep:6, okt:3, nov:0},
      accum:[6,1,11,1,1,7,2,3,1,7,1,4], accumLabel:"Akumulasi Jan–Des 2026",
-     accumNote:"Terpetakan 45 + 2 tak terpetakan = 47",
-     monthNoteDefault:"Rincian per desa belum ada untuk bulan ini."},
+     accumNote:"Terpetakan 45 + 2 tak terpetakan = 47"},
     {id:"kbpp", name:"Pelayanan KB — KBPP (Pascapersalinan)", unit:"akseptor",
-     source:"Sumber: Register Pelayanan KB SIGA",
-     months:{sep:null, okt:null, nov:null, des:[0,1,2,4,2,0,2,0,0,1,0,0]},
-     monthNote:{sep:"Total kecamatan: 35 akseptor KBPP. Rincian per desa belum ada.",
-                okt:"Total kecamatan: 13 akseptor KBPP. Rincian per desa belum ada.",
-                nov:"Total kecamatan: 0 akseptor KBPP. Rincian per desa belum ada."},
+     source:"Sumber: Register Pelayanan KB SIGA (export 11 Des 2026), dihitung per alamat desa. November 0 karena PB November masuk register Desember.",
+     months:monthsFromRowsDes([
+       [0,0,0,3,7,0,0,0,0,0,0], [0,0,1,1,0,0,0,0,2,1,0],
+       [0,3,0,5,3,3,0,0,4,2,0], [0,0,0,2,2,1,0,0,2,0,0],
+       [0,2,0,2,2,0,0,0,1,0,0], [2,0,0,5,5,2,0,0,0,6,0],
+       [1,0,0,0,3,1,0,3,1,0,0], [3,0,0,0,5,2,0,0,3,0,0],
+       [0,1,1,0,0,0,0,0,4,0,0], [0,1,3,4,1,1,0,0,3,0,0],
+       [0,1,0,1,2,0,0,0,8,1,0], [0,1,0,2,3,1,0,0,3,3,0]
+     ], [0,1,2,4,2,0,2,0,0,1,0,0]),
+     kecMonthTotals:{jan:6, feb:10, mar:5, apr:25, mei:34, jun:11,
+                     jul:0, agu:3, sep:35, okt:13, nov:0},
      accum:[10,6,22,11,9,20,12,13,6,14,13,13], accumLabel:"Akumulasi Jan–Des 2026",
-     accumNote:"Terpetakan 149 + 6 tak terpetakan = 155",
-     monthNoteDefault:"Rincian per desa belum ada untuk bulan ini."},
+     accumNote:"Terpetakan 149 + 6 tak terpetakan = 155"},
     {id:"1.1", name:"1.1 BKB Hadir — tingkat kehadiran", unit:"%",
      attendance:true, targetPct:90, raw:BKB_KEHADIRAN, monthlyOnly:true,
      source:"Sumber: Tingkat kehadiran per bulan = hadir ÷ anggota, target 90% (JUKLAK). BKB: Tabel 3B kol.7/kol.6. Data Jan–Nov 2026",
@@ -1419,7 +1446,7 @@
      months:lansiaMonths(), kecMonths:lansiaKecMonths(),
      accumLabel:"Akumulasi Jan–Nov 2026"},
     {id:"10.2", name:"10.2 Pelaporan DALLAP", unit:"% entitas lapor",
-     source:"Entitas terdaftar yang lapor (Tabel 2, 3A, 4A, 5A, 6A, 7A, 8), target 95%. Tabel 9 (Balai) dan 6A Sep–Nov menyusul.",
+     source:"Entitas terdaftar yang lapor (Tabel 2, 3A, 4A, 5A, 6A, 7A, 8, 9), target 95%. Total entitas terdaftar 74: PPKBD 12, BKB 12, BKR 12, BKL 12, UPPKA 12, PIK R 12, PPKS 1, Balai 1.",
      pctUnit:true, dallap:true, targetPct:95,
      months:dallapMonths(),
      accum:dallapAccumDesa(),
@@ -1636,20 +1663,31 @@
         } else {
           var kecFrac = DALLAP_KEC[monthSelect.value];
           var kecDallapPct = kecFrac[0] / kecFrac[1] * 100;
-          var perDesaDen = dallapDesaFrac(monthSelect.value, 0)[1];
           summaryEl.innerHTML = "<span>Sekecamatan <b>" + fmtPctTrim(kecDallapPct)
             + "</b> (" + kecFrac[0] + "/" + kecFrac[1] + " entitas lapor)</span>"
             + "<span>Target <b>95%</b> · "
             + (kecDallapPct >= 95 ? "tercapai" : "belum tercapai") + "</span>"
-            + "<span>Per desa: <b>" + perDesaDen + " entitas</b>"
-            + (perDesaDen === 5 ? " (UPPKA Tabel 6A belum ditarik)" : "")
-            + "</span>"
+            + "<span>Per desa: <b>6 entitas</b> (Balai &amp; PPKS entitas kecamatan, dihitung di total kecamatan saja)</span>"
             + (monthSelect.value === "jan"
-                ? "<span>Jagalano <b>5/6</b> — PPKBD belum lapor</span>" : "");
+                ? "<span>Jagalano <b>5/6</b> — PPKBD belum lapor</span>"
+                : monthSelect.value === "mei"
+                ? "<span>Balai <b>belum lapor</b></span>" : "");
         }
       } else if(ind.pctUnit){
         summaryEl.innerHTML = "<span>Sekecamatan <b>" + fmt(ind, total / rows.length)
           + "</b></span><span>Target <b>95%</b></span>";
+      } else if(mode === "month" && ind.kecMonthTotals
+                && ind.kecMonthTotals[monthSelect.value] !== undefined){
+        // Total kecamatan register bisa lebih besar dari jumlah per
+        // desa: selisihnya alamat tidak jelas/luar 12 desa.
+        var kecTotal = ind.kecMonthTotals[monthSelect.value];
+        var selisih = kecTotal - total;
+        summaryEl.innerHTML = "<span>Total kecamatan <b>" + kecTotal + " "
+          + esc(ind.unit) + "</b></span>"
+          + "<span>Terpetakan per desa <b>" + total + " " + esc(ind.unit) + "</b></span>"
+          + (selisih > 0
+              ? "<span>Selisih <b>" + selisih + "</b> alamatnya tidak jelas/luar 12 desa</span>"
+              : "");
       } else {
         summaryEl.innerHTML = "<span>Total kecamatan <b>" + total + " " + esc(ind.unit) + "</b></span>";
       }
@@ -1816,24 +1854,16 @@
   // Data per desa memakai data SIGA yang sudah ada di grafik per desa di
   // atas (SIGA_IND). Kartu tanpa rincian per desa terverifikasi tampil
   // "Belum ada data" — tidak diisi angka perkiraan.
+  // BKB Anggota Tabel 8C tahunan 2026: [anggota, sasaran] per desa,
+  // urutan DESA (kode SIGA 2001–2012). Total 461/1.117 = 41,3%.
+  var BKB_ANGGOTA_FRAC = [[67,156],[28,70],[23,100],[27,88],[29,78],[44,63],
+                          [31,129],[39,77],[59,87],[18,55],[29,75],[67,139]];
   var KEC = {
-    // PB/KBPP: rincian per desa Jan–Nov dari register menyusul;
-    // Desember 2026 dan mode Tahunan seperti yang sudah ada.
-    "pb":            {title:"PB Total — capaian per desa", siga:"pb",
-                      monthNote:{sep:"Total kecamatan September 2026: 38 akseptor. Data per desa per bulan dari register menyusul.",
-                                 okt:"Total kecamatan Oktober 2026: 22 akseptor. Data per desa per bulan dari register menyusul.",
-                                 nov:"Total kecamatan November 2026: 0 akseptor. Data per desa per bulan dari register menyusul."},
-                      monthNoteDefault:"Data per desa per bulan dari register menyusul. Rincian per desa yang sudah ada: Desember 2026 dan akumulasi mode Tahunan."},
-    "kbpp":          {title:"KBPP — capaian per desa", siga:"kbpp",
-                      monthNote:{sep:"Total kecamatan September 2026: 35 akseptor KBPP. Data per desa per bulan dari register menyusul.",
-                                 okt:"Total kecamatan Oktober 2026: 13 akseptor KBPP. Data per desa per bulan dari register menyusul.",
-                                 nov:"Total kecamatan November 2026: 0 akseptor KBPP. Data per desa per bulan dari register menyusul."},
-                      monthNoteDefault:"Data per desa per bulan dari register menyusul. Rincian per desa yang sudah ada: Desember 2026 dan akumulasi mode Tahunan."},
-    "pbmkjp":        {title:"PB MKJP — capaian per desa", siga:"pbmkjp",
-                      monthNote:{sep:"Total kecamatan September 2026: 6 akseptor MKJP. Data per desa per bulan dari register menyusul.",
-                                 okt:"Total kecamatan Oktober 2026: 3 akseptor MKJP. Data per desa per bulan dari register menyusul.",
-                                 nov:"Total kecamatan November 2026: 0 akseptor MKJP. Data per desa per bulan dari register menyusul."},
-                      monthNoteDefault:"Data per desa per bulan dari register menyusul. Rincian per desa yang sudah ada: Desember 2026 dan akumulasi mode Tahunan."},
+    // PB/KBPP Bulanan Jan–Nov 2026 dari export register Pelayanan KB
+    // (data SIGA_IND di atas); Desember dan Tahunan seperti semula.
+    "pb":            {title:"PB Total — capaian per desa", siga:"pb"},
+    "kbpp":          {title:"KBPP — capaian per desa", siga:"kbpp"},
+    "pbmkjp":        {title:"PB MKJP — capaian per desa", siga:"pbmkjp"},
     "kbaktif-mkjp":  {title:"KB Aktif MKJP — capaian per desa", siga:"16.1",
                       source:"Sumber: SIGA Tabel 11 (Implan + IUD + Vasektomi + Tubektomi) · stok peserta KB aktif MKJP per desa",
                       monthNoteDefault:"Belum ada data Desember 2026. Stok peserta Jan–Nov 2026 dari SIGA Tabel 11."},
@@ -1862,13 +1892,16 @@
                       accumNote:"403 hadir · target kecamatan 292 hadir (138% tercapai)"},
     // BKB Anggota Bulanan: jumlah anggota per desa per bulan
     // (Tabel 3B kol. 6, data yang sama dengan penyebut BKB Hadir).
-    // Sasaran per desa menunggu Tabel 8C, jadi Tahunan tetap
-    // ilustratif seperti sebelumnya.
+    // Tahunan: anggota ÷ sasaran Tabel 8C tahunan 2026 per desa.
     "bkb-anggota":   {title:"BKB Anggota — capaian per desa", unit:"anggota",
-                      source:"Sumber: SIGA Tabel 3B kol. 6 · jumlah anggota BKB per desa (sasaran per desa menunggu Tabel 8C)",
+                      source:"Sumber: SIGA Tabel 3B kol. 6 · jumlah anggota BKB per desa per bulan",
+                      yearSource:"Sumber: SIGA DALLAP Tabel 8C tahunan 2026, kol. 9 ÷ kol. 8 · anggota ÷ sasaran, target minimal 25%",
                       months:monthsFromRows(BKB_KEHADIRAN.anggota),
                       monthNoteDefault:"Belum ada data Desember 2026. Jumlah anggota BKB Jan–Nov 2026 dari SIGA Tabel 3B kol. 6.",
-                      yearEmpty:"Belum ada data per desa untuk BKB Anggota. Rumus JUKLAK: anggota ÷ sasaran (Tabel 8C tahunan kol. 9/kol. 8), target minimal 25%. Angka kecamatan ilustratif dari Rencana Kerja: 377/1.203 = 31,3%, menunggu Tabel 8C. Rincian jumlah anggota per desa per bulan ada di mode Bulanan."},
+                      fracs:BKB_ANGGOTA_FRAC, targetPct:25,
+                      accum:BKB_ANGGOTA_FRAC.map(function(f){ return f[0] / f[1] * 100; }),
+                      yearLabel:"Tahunan 2026 — anggota ÷ sasaran (Tabel 8C)",
+                      accumNote:"461/1.117 anggota/sasaran = 41,3% · target minimal 25% tercapai"},
     "bkb-hadir":     {title:"BKB Hadir — tingkat kehadiran per desa", siga:"1.1", monthlyOnly:true},
     "baduta":        {title:"Baduta 1000 HPK — capaian per desa", siga:"15.2"},
     "bkr":           {title:"BKR — capaian per desa", unit:"kelompok difasilitasi",
@@ -1995,6 +2028,7 @@
               monthlyOnly:!!(entry.monthlyOnly || ind.monthlyOnly),
               months:ind.months, monthNote:entry.monthNote || ind.monthNote,
               monthNoteDefault:entry.monthNoteDefault || ind.monthNoteDefault,
+              kecMonthTotals:entry.kecMonthTotals || ind.kecMonthTotals,
               accum:accumValues(ind), accumNote:ind.accumNote,
               yearLabel: ind.accumLabel ? "Tahunan — " + ind.accumLabel.charAt(0).toLowerCase() + ind.accumLabel.slice(1)
                          : ind.stock ? "Tahunan — posisi Nov 2026 (stok peserta, bukan penjumlahan bulan)"
@@ -2048,7 +2082,8 @@
         period = "Bulanan — " + MONTHS[month];
       }
       var notes = [period];
-      if(entry.source) notes.push(entry.source);
+      var srcText = (mode === "year" && entry.yearSource) ? entry.yearSource : entry.source;
+      if(srcText) notes.push(srcText);
       subEl.textContent = notes.join(" · ");
 
       if(!values){
@@ -2073,8 +2108,10 @@
       var monthIdx = MONTH_KEYS.indexOf(month);
       var rows = DESA.map(function(d, i){
         // extra (jumlah kegiatan GATI setahun) hanya di mode Tahunan.
+        // fracs ([anggota, sasaran] BKB Anggota) juga mode Tahunan.
         var r = {kode:d.kode, desa:d.desa, pkb:d.pkb, v:values[i],
-                x:(mode === "year" && entry.extra) ? entry.extra[i] : null};
+                x:(mode === "year" && entry.extra) ? entry.extra[i] : null,
+                frac:(mode === "year" && entry.fracs) ? entry.fracs[i] : null};
         if(entry.attendance){
           r.hadir = mode === "year" ? sumArr(entry.raw.hadir[i]) : entry.raw.hadir[i][monthIdx];
           r.anggota = mode === "year" ? sumArr(entry.raw.anggota[i]) : entry.raw.anggota[i][monthIdx];
@@ -2082,7 +2119,10 @@
         return r;
       });
       var total = rows.reduce(function(a, r){ return a + (r.v || 0); }, 0);
-      var max = entry.attendance
+      // Persen (kehadiran, BKB Anggota Tahunan) diskalakan minimal
+      // 100% supaya garis targetnya tetap di posisi yang sama.
+      var pctScale = entry.attendance || (mode === "year" && entry.fracs);
+      var max = pctScale
         ? Math.max.apply(null, rows.map(function(r){ return r.v || 0; }).concat([100]))
         : Math.max.apply(null, rows.map(function(r){ return r.v; }).concat([1]));
       // Terbesar dulu: mengikuti nilai bulan yang dipilih (Bulanan)
@@ -2125,32 +2165,50 @@
       } else if(mode === "year" && entry.accumNote){
         pkbSummaryEl.innerHTML = "";
         summaryEl.innerHTML = "<span><b>" + esc(entry.accumNote) + "</b></span>";
+      } else if(mode === "month" && entry.kecMonthTotals
+                && entry.kecMonthTotals[month] !== undefined){
+        // PB/KBPP: total kecamatan register vs terpetakan per desa;
+        // selisihnya alamat tidak jelas/luar 12 desa.
+        var kecTotal = entry.kecMonthTotals[month];
+        var selisih = kecTotal - total;
+        pkbSummaryEl.innerHTML = "";
+        summaryEl.innerHTML = "<span>Total kecamatan <b>" + kecTotal + " "
+          + esc(entry.unit) + "</b></span>"
+          + "<span>Terpetakan per desa <b>" + total + " " + esc(entry.unit) + "</b></span>"
+          + (selisih > 0
+              ? "<span>Selisih <b>" + selisih + "</b> alamatnya tidak jelas/luar 12 desa</span>"
+              : "");
       } else {
         pkbSummaryEl.innerHTML = "";
         summaryEl.innerHTML = "<span>Total kecamatan <b>" + fmtRibuan(total) + " " + esc(entry.unit) + "</b></span>";
       }
 
-      var targetMark = entry.attendance
+      var showTarget = entry.attendance || (mode === "year" && entry.fracs && entry.targetPct);
+      var targetMark = showTarget
         ? '<span class="target-mark" style="left:'
           + (Math.round(entry.targetPct / max * 1000) / 10) + '%"></span>'
         : "";
       bodyEl.innerHTML = '<div class="chart" role="img" aria-label="Grafik batang '
         + esc(entry.title + ", " + period
-            + (entry.attendance ? ", target kehadiran " + entry.targetPct + "%" : "")) + '">'
-        + (entry.attendance
+            + (entry.attendance ? ", target kehadiran " + entry.targetPct + "%"
+               : showTarget ? ", target minimal " + entry.targetPct + "%" : "")) + '">'
+        + (showTarget
             ? '<div class="chart-target-note"><span class="target-swatch"></span>'
-              + "Garis putus-putus = target kehadiran " + entry.targetPct + "%</div>"
+              + "Garis putus-putus = target "
+              + (entry.attendance ? "kehadiran " : "minimal ") + entry.targetPct + "%</div>"
             : "")
         + rows.map(function(r){
             var undef = r.v === null;
             var pct = undef ? 0 : Math.round(r.v / max * 1000) / 10;
-            var inside = !undef && (r.x !== null ? pct >= 60 : pct >= 25);
+            var inside = !undef && ((r.x !== null || r.frac) ? pct >= 60 : pct >= 25);
             var valStyle = inside
               ? "left:calc(" + pct + "% - 8px)"
               : "left:calc(" + pct + "% + 7px)";
             var label = undef
               ? "— belum ada data · hadir " + r.hadir + ", anggota 0"
               : entry.attendance ? fmtPct1(r.v)
+              : r.frac
+              ? r.frac[0] + "/" + r.frac[1] + " · " + fmtPct1(r.v)
               : r.x !== null
               ? r.v + " hadir · " + r.x + " kegiatan"
               : entry.valueSuffix
@@ -2158,6 +2216,9 @@
             var trackTitle = entry.attendance
               ? ' title="' + esc(r.desa + ": " + r.hadir + " hadir dari "
                   + r.anggota + " anggota") + '"'
+              : r.frac
+              ? ' title="' + esc(r.desa + ": " + r.frac[0] + " anggota dari "
+                  + r.frac[1] + " sasaran") + '"'
               : "";
             return '<div class="chart-row"><div class="dname">' + esc(r.desa)
               + "<small>" + esc(r.kode) + (hidePkbName ? "" : " · " + esc(r.pkb)) + "</small></div>"
