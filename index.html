@@ -101,6 +101,26 @@
   .pill.bad{background:var(--red-soft);color:var(--red)}
   .pill.none{background:var(--grey-soft);color:var(--muted)}
 
+  /* ---------- Kartu kecamatan bisa diklik ---------- */
+  .hl{cursor:pointer}
+  .hl:hover{border-color:var(--teal)}
+  .hl:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+  .hl.selected{border-color:var(--teal);box-shadow:0 0 0 2px var(--teal),var(--shadow)}
+  .hl-hint{margin-top:12px;font-size:12.5px;font-weight:700;color:var(--teal)}
+  .kec-panel{
+    grid-column:1/-1;background:var(--surface);border:1px solid var(--teal);
+    border-radius:18px;box-shadow:var(--shadow);overflow:hidden;
+  }
+  .kec-panel .chart-controls{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end}
+  .kec-panel .mode-toggle{flex:1 1 260px;max-width:380px}
+  .kec-panel .chart-selects{flex:1 1 200px;max-width:280px}
+  .kec-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+  .kec-close{
+    flex:none;border:1px solid var(--line);background:var(--surface2);color:var(--muted);
+    border-radius:999px;padding:7px 14px;font-size:13px;font-weight:700;min-height:38px;
+  }
+  .kec-close:hover{color:var(--ink);border-color:var(--teal)}
+
   /* ---------- PKB ---------- */
   .pkb-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
   .pkb{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:18px;box-shadow:var(--shadow)}
@@ -355,10 +375,10 @@
   <section aria-labelledby="sorotan">
     <div class="sec-head">
       <h2 id="sorotan">Capaian Kecamatan Rantau Panjang</h2>
-      <p>Target Rencana Kerja 2026 (kecamatan). Pemeriksaan lansia &amp; KIE tetap target SKP.</p>
+      <p>Target Rencana Kerja 2026 (kecamatan). Pemeriksaan lansia &amp; KIE tetap target SKP. Klik kartu untuk melihat capaian per desa.</p>
     </div>
     <div class="hl-grid">
-      <article class="hl">
+      <article class="hl" data-kec="pb" tabindex="0" role="button" aria-expanded="false" aria-controls="kecPanel">
         <div class="top">
           <div><div class="name">PB Total — proyeksi</div><div class="src">Register Pelayanan KB SIGA · Target Rencana Kerja 2026 (kecamatan)</div></div>
           <div class="pct">96%</div>
@@ -367,7 +387,7 @@
         <p class="detail">214 / 223 <span class="pill warn">Kurang 9</span></p>
       </article>
 
-      <article class="hl">
+      <article class="hl" data-kec="kbpp" tabindex="0" role="button" aria-expanded="false" aria-controls="kecPanel">
         <div class="top">
           <div><div class="name">KBPP — proyeksi</div><div class="src">Register Pelayanan KB SIGA · Target Rencana Kerja 2026 (kecamatan)</div></div>
           <div class="pct" style="color:var(--green)">108%</div>
@@ -376,7 +396,7 @@
         <p class="detail">155 / 144 <span class="pill ok">Tercapai</span></p>
       </article>
 
-      <article class="hl">
+      <article class="hl" data-kec="pbmkjp" tabindex="0" role="button" aria-expanded="false" aria-controls="kecPanel">
         <div class="top">
           <div><div class="name">PB MKJP — proyeksi</div><div class="src">Register Pelayanan KB SIGA · Target Rencana Kerja 2026 (kecamatan)</div></div>
           <div class="pct">65%</div>
@@ -385,7 +405,7 @@
         <p class="detail">47 / 72 <span class="pill bad">Kurang 25</span></p>
       </article>
 
-      <article class="hl">
+      <article class="hl" data-kec="kbaktif-mkjp" tabindex="0" role="button" aria-expanded="false" aria-controls="kecPanel">
         <div class="top">
           <div><div class="name">KB Aktif MKJP</div><div class="src">SIGA Tabel 11 · posisi Nov 2026 · Target Rencana Kerja 2026 (kecamatan)</div></div>
           <div class="pct">97%</div>
@@ -394,7 +414,7 @@
         <p class="detail">340 / 350 peserta <span class="pill warn">Kurang 10</span></p>
       </article>
 
-      <article class="hl">
+      <article class="hl" data-kec="kbaktif-nonmkjp" tabindex="0" role="button" aria-expanded="false" aria-controls="kecPanel">
         <div class="top">
           <div><div class="name">KB Aktif Non-MKJP</div><div class="src">SIGA Tabel 11 · posisi Nov 2026 · Target Rencana Kerja 2026 (kecamatan)</div></div>
           <div class="pct" style="color:var(--green)">114%</div>
@@ -403,7 +423,7 @@
         <p class="detail">1.466 / 1.289 peserta <span class="pill ok">Tercapai</span></p>
       </article>
 
-      <article class="hl">
+      <article class="hl" data-kec="gati" tabindex="0" role="button" aria-expanded="false" aria-controls="kecPanel">
         <div class="top">
           <div><div class="name">Edukasi GATI (8.2)</div><div class="src">Portal GATI · data 7 Des 2026 · Target Rencana Kerja 2026 (kecamatan)</div></div>
           <div class="pct" style="color:var(--green)">138%</div>
@@ -412,7 +432,7 @@
         <p class="detail">403 / 292 hadir · 35 kegiatan <span class="pill ok">Tercapai</span></p>
       </article>
 
-      <article class="hl">
+      <article class="hl" data-kec="bkb-anggota" tabindex="0" role="button" aria-expanded="false" aria-controls="kecPanel">
         <div class="top">
           <div><div class="name">BKB Anggota</div><div class="src">Slide keterjangkauan BKB · Target Rencana Kerja 2026 (kecamatan)</div></div>
           <div class="pct" style="color:var(--green)">125%</div>
@@ -421,7 +441,7 @@
         <p class="detail">377 / 301 keluarga anggota <span class="pill ok">Tercapai</span></p>
       </article>
 
-      <article class="hl">
+      <article class="hl" data-kec="bkb-hadir" tabindex="0" role="button" aria-expanded="false" aria-controls="kecPanel">
         <div class="top">
           <div><div class="name">BKB Hadir</div><div class="src">SIGA Tabel 3B kol. 7 · Sep–Nov 2026 · Target Rencana Kerja 2026 (kecamatan)</div></div>
           <div class="pct">96%</div>
@@ -432,7 +452,7 @@
         <span style="font-size:12px">Kehadiran bukan anggota (target 8/bulan) tidak ada kolomnya di Tabel 3B, jadi kartu ini hanya anggota.</span></p>
       </article>
 
-      <article class="hl">
+      <article class="hl" data-kec="baduta" tabindex="0" role="button" aria-expanded="false" aria-controls="kecPanel">
         <div class="top">
           <div><div class="name">Baduta 1000 HPK</div><div class="src">SIGA Tabel 3D kol. 4 CAPAIAN · Sep–Nov 2026 · Target Rencana Kerja 2026 (kecamatan)</div></div>
           <div class="pct">1,1%</div>
@@ -443,7 +463,7 @@
         <span style="font-size:12px">Capaian di tabel ini sama dengan kolom BUKAN ANGGOTA BKB — hanya menghitung keluarga baduta bukan-anggota BKB.</span></p>
       </article>
 
-      <article class="hl">
+      <article class="hl" data-kec="bkr" tabindex="0" role="button" aria-expanded="false" aria-controls="kecPanel">
         <div class="top">
           <div><div class="name">BKR</div><div class="src">SIGA 12.1 · Sep–Nov 2026 · Target Rencana Kerja 2026 (kecamatan)</div></div>
           <div class="pct">67%</div>
@@ -452,7 +472,7 @@
         <p class="detail">2 / 3 kelompok difasilitasi · BKR Sejangko I &amp; Arisan Deras <span class="pill warn">Kurang 1</span></p>
       </article>
 
-      <article class="hl">
+      <article class="hl" data-kec="pikr" tabindex="0" role="button" aria-expanded="false" aria-controls="kecPanel">
         <div class="top">
           <div><div class="name">PIK-R</div><div class="src">SIGA 12.1 · Sep–Nov 2026 · Target Rencana Kerja 2026 (kecamatan)</div></div>
           <div class="pct" style="color:var(--green)">100%</div>
@@ -461,7 +481,7 @@
         <p class="detail">1 / 1 kelompok difasilitasi · PIK Rantau Panjang Ilir <span class="pill ok">Tercapai</span></p>
       </article>
 
-      <article class="hl">
+      <article class="hl" data-kec="uppka" tabindex="0" role="button" aria-expanded="false" aria-controls="kecPanel">
         <div class="top">
           <div><div class="name">UPPKA Melapor di SIGA</div><div class="src">SIGA Tabel 6B · Sep–Nov 2026 · Target Rencana Kerja 2026 (kecamatan)</div></div>
           <div class="pct" style="color:var(--green)">100%</div>
@@ -471,7 +491,7 @@
         12 kelompok (1 per desa) melapor tiap bulan Sep, Okt &amp; Nov 2026 · 12 pertemuan/bulan</p>
       </article>
 
-      <article class="hl">
+      <article class="hl" data-kec="kader-pjp" tabindex="0" role="button" aria-expanded="false" aria-controls="kecPanel">
         <div class="top">
           <div><div class="name">Kader BKL Terlatih PJP</div><div class="src">Target Rencana Kerja 2026 (kecamatan)</div></div>
           <div class="pct" style="color:var(--muted)">—</div>
@@ -480,7 +500,7 @@
         <p class="detail">Target 13 dari 64 kader <span class="pill none">Belum ada data</span></p>
       </article>
 
-      <article class="hl">
+      <article class="hl" data-kec="satyagatra" tabindex="0" role="button" aria-expanded="false" aria-controls="kecPanel">
         <div class="top">
           <div><div class="name">Satyagatra</div><div class="src">Target Rencana Kerja 2026 (kecamatan)</div></div>
           <div class="pct" style="color:var(--muted)">—</div>
@@ -489,7 +509,7 @@
         <p class="detail">Target 73 klien terlayani <span class="pill none">Belum ada data</span></p>
       </article>
 
-      <article class="hl">
+      <article class="hl" data-kec="sidaya" tabindex="0" role="button" aria-expanded="false" aria-controls="kecPanel">
         <div class="top">
           <div><div class="name">Pemeriksaan Sekolah Lansia</div><div class="src">SIDAYA · 12 Jun 2026 · Target SKP</div></div>
           <div class="pct">20%</div>
@@ -501,7 +521,7 @@
         <span style="font-size:12px">Sekolah &amp; siswa: Target Rencana Kerja 2026 (kecamatan)</span></p>
       </article>
 
-      <article class="hl">
+      <article class="hl" data-kec="kie" tabindex="0" role="button" aria-expanded="false" aria-controls="kecPanel">
         <div class="top">
           <div><div class="name">KIE (3.1)</div><div class="src">Manual · Folder OneDrive · Target SKP</div></div>
           <div class="pct">71%</div>
@@ -1011,6 +1031,229 @@
     indSelect.addEventListener("change", render);
     monthSelect.addEventListener("change", render);
     render();
+  })();
+
+  // ---------- Capaian Kecamatan: klik kartu -> grafik batang per desa ----------
+  // Data per desa memakai data SIGA yang sudah ada di grafik per desa di
+  // atas (SIGA_IND). Kartu tanpa rincian per desa terverifikasi tampil
+  // "Belum ada data" — tidak diisi angka perkiraan.
+  var KEC = {
+    "pb":            {title:"PB Total — capaian per desa", siga:"pb"},
+    "kbpp":          {title:"KBPP — capaian per desa", siga:"kbpp"},
+    "pbmkjp":        {title:"PB MKJP — capaian per desa", siga:"pbmkjp"},
+    "kbaktif-mkjp":  {title:"KB Aktif MKJP — capaian per desa", siga:"16.1"},
+    "kbaktif-nonmkjp":{title:"KB Aktif Non-MKJP — capaian per desa", siga:"16.2"},
+    "gati":          {title:"Edukasi GATI — capaian per desa",
+                      empty:"Belum ada data per desa untuk Edukasi GATI. Angka kecamatan: 403 hadir dari 35 kegiatan (portal GATI, data 7 Des 2026)."},
+    "bkb-anggota":   {title:"BKB Anggota — capaian per desa",
+                      empty:"Belum ada data per desa untuk BKB Anggota. Angka kecamatan: 377 keluarga anggota (slide keterjangkauan BKB)."},
+    "bkb-hadir":     {title:"BKB Hadir — capaian per desa", siga:"1.1"},
+    "baduta":        {title:"Baduta 1000 HPK — capaian per desa", siga:"15.2"},
+    "bkr":           {title:"BKR — capaian per desa", unit:"kelompok difasilitasi",
+                      source:"Sumber: Tabel 4B kol. 7",
+                      months:{sep:[0,0,0,0,0,1,0,0,0,0,0,1],
+                              okt:[0,0,0,0,0,1,0,0,0,0,0,1],
+                              nov:[0,0,0,0,0,1,0,0,0,0,0,1], des:null},
+                      accum:[0,0,0,0,0,1,0,0,0,0,0,1],
+                      accumNote:"2 kelompok berbeda: BKR Sejangko I & Arisan Deras"},
+    "pikr":          {title:"PIK-R — capaian per desa", unit:"kelompok difasilitasi",
+                      source:"Sumber: Tabel 7C kol. 7",
+                      months:{sep:[0,0,1,0,0,0,0,0,0,0,0,0],
+                              okt:[0,0,1,0,0,0,0,0,0,0,0,0],
+                              nov:[0,0,1,0,0,0,0,0,0,0,0,0], des:null},
+                      accum:[0,0,1,0,0,0,0,0,0,0,0,0],
+                      accumNote:"1 kelompok: PIK Rantau Panjang Ilir"},
+    "uppka":         {title:"UPPKA Melapor di SIGA — capaian per desa", unit:"kelompok melapor",
+                      source:"Sumber: Tabel 6B",
+                      months:{sep:[1,1,1,1,1,1,1,1,1,1,1,1],
+                              okt:[1,1,1,1,1,1,1,1,1,1,1,1],
+                              nov:[1,1,1,1,1,1,1,1,1,1,1,1], des:null},
+                      accum:[1,1,1,1,1,1,1,1,1,1,1,1],
+                      accumNote:"12 kelompok berbeda (1 per desa), melapor tiap bulan Sep–Nov"},
+    "kader-pjp":     {title:"Kader BKL Terlatih PJP — capaian per desa",
+                      empty:"Belum ada data. Target 13 dari 64 kader."},
+    "satyagatra":    {title:"Satyagatra — capaian per desa",
+                      empty:"Belum ada data. Target 73 klien terlayani."},
+    "sidaya":        {title:"Pemeriksaan Sekolah Lansia — capaian per desa",
+                      empty:"Belum ada data per desa. Pemeriksaan 14 dari 69 (SIDAYA, 12 Jun 2026); Sekolah Lansia 1 di Ketapang I; siswa Sekolah Lansia belum ada data."},
+    "kie":           {title:"KIE — capaian per desa",
+                      empty:"Belum ada data per desa untuk KIE. Angka kecamatan: 127 dari 180 kegiatan, Jan–Agu 2026 tanpa April (manual, folder OneDrive)."}
+  };
+
+  (function initKec(){
+    var grid = document.querySelector(".hl-grid");
+    var cards = Array.prototype.slice.call(grid.querySelectorAll(".hl[data-kec]"));
+    var openKey = null, mode = "year", month = "nov";
+
+    var panel = document.createElement("div");
+    panel.className = "kec-panel";
+    panel.id = "kecPanel";
+    panel.innerHTML =
+      '<div class="chart-controls">'
+      + '<div class="mode-toggle" role="group" aria-label="Pilihan bulanan atau tahunan">'
+      + '<button type="button" data-kec-mode="month" aria-pressed="false">Bulanan</button>'
+      + '<button type="button" data-kec-mode="year" aria-pressed="true">Tahunan</button>'
+      + "</div>"
+      + '<div class="chart-selects"><label>Bulan'
+      + '<select id="kecMonth" aria-label="Pilih bulan">'
+      + '<option value="sep">September 2026</option>'
+      + '<option value="okt">Oktober 2026</option>'
+      + '<option value="nov" selected>November 2026</option>'
+      + '<option value="des">Desember 2026</option>'
+      + "</select></label></div>"
+      + "</div>"
+      + '<div class="chart-head"><div class="kec-head">'
+      + '<div><div class="chart-title" id="kecTitle"></div>'
+      + '<div class="chart-sub" id="kecSub"></div></div>'
+      + '<button type="button" class="kec-close" id="kecClose">Tutup ✕</button>'
+      + "</div></div>"
+      + '<div class="desa-summary" id="kecSummary" style="padding:12px 20px 0;margin:0" aria-label="Total kecamatan"></div>'
+      + '<div class="chart-legend" id="kecLegend" aria-label="Warna batang per PKB pembina">'
+      + '<span><i style="background:#0b7a75"></i>Billy</span>'
+      + '<span><i style="background:#2563eb"></i>Rizki</span>'
+      + '<span><i style="background:#d97706"></i>Jeni</span>'
+      + '<span><i style="background:#7c3aed"></i>Ira</span>'
+      + "</div>"
+      + '<div id="kecBody"></div>';
+
+    var titleEl = panel.querySelector("#kecTitle");
+    var subEl = panel.querySelector("#kecSub");
+    var summaryEl = panel.querySelector("#kecSummary");
+    var legendEl = panel.querySelector("#kecLegend");
+    var bodyEl = panel.querySelector("#kecBody");
+    var monthEl = panel.querySelector("#kecMonth");
+    var modeBtns = Array.prototype.slice.call(panel.querySelectorAll("[data-kec-mode]"));
+
+    function resolve(entry){
+      if(!entry.siga) return entry;
+      var ind = SIGA_IND.filter(function(x){ return x.id === entry.siga; })[0];
+      return {title:entry.title, unit:ind.unit, source:ind.source,
+              months:ind.months, monthNote:ind.monthNote,
+              accum:accumValues(ind), accumNote:ind.accumNote,
+              yearLabel: ind.accumLabel ? "Tahunan — " + ind.accumLabel.charAt(0).toLowerCase() + ind.accumLabel.slice(1)
+                         : ind.stock ? "Tahunan — posisi Nov 2026 (stok peserta, bukan penjumlahan bulan)"
+                         : "Tahunan — akumulasi Sep–Nov 2026, Jan–Agu menyusul"};
+    }
+
+    function render(){
+      var entry = resolve(KEC[openKey]);
+      modeBtns.forEach(function(b){
+        b.setAttribute("aria-pressed", b.dataset.kecMode === mode ? "true" : "false");
+      });
+      monthEl.disabled = mode === "year" || !!entry.empty;
+      titleEl.textContent = entry.title;
+
+      if(entry.empty){
+        subEl.textContent = mode === "year"
+          ? "Tahunan — akumulasi Sep–Nov 2026, Jan–Agu menyusul"
+          : "Bulanan — " + MONTHS[month];
+        summaryEl.innerHTML = "";
+        legendEl.style.display = "none";
+        bodyEl.innerHTML = '<div class="chart-empty"><b>Belum ada data.</b><br>'
+          + esc(entry.empty.replace(/^Belum ada data( per desa)?[^.]*\.\s*/, "")) + "</div>";
+        return;
+      }
+
+      var values, period;
+      if(mode === "year"){
+        values = entry.accum;
+        period = entry.yearLabel || "Tahunan — akumulasi Sep–Nov 2026, Jan–Agu menyusul";
+      } else {
+        values = entry.months[month];
+        period = "Bulanan — " + MONTHS[month];
+      }
+      var notes = [period];
+      if(entry.source) notes.push(entry.source);
+      subEl.textContent = notes.join(" · ");
+
+      if(!values){
+        var note = (entry.monthNote && entry.monthNote[month])
+          || "Belum ada data " + MONTHS[month] + ".";
+        summaryEl.innerHTML = "";
+        legendEl.style.display = "none";
+        bodyEl.innerHTML = '<div class="chart-empty">' + esc(note) + "</div>";
+        return;
+      }
+
+      legendEl.style.display = "";
+      var rows = DESA.map(function(d, i){ return {kode:d.kode, desa:d.desa, pkb:d.pkb, v:values[i]}; });
+      var total = rows.reduce(function(a, r){ return a + r.v; }, 0);
+      var max = Math.max.apply(null, rows.map(function(r){ return r.v; }).concat([1]));
+
+      if(mode === "year" && entry.accumNote){
+        summaryEl.innerHTML = "<span><b>" + esc(entry.accumNote) + "</b></span>";
+      } else {
+        summaryEl.innerHTML = "<span>Total kecamatan <b>" + total + " " + esc(entry.unit) + "</b></span>";
+      }
+
+      bodyEl.innerHTML = '<div class="chart" role="img" aria-label="Grafik batang '
+        + esc(entry.title + ", " + period) + '">'
+        + rows.map(function(r){
+            var pct = Math.round(r.v / max * 1000) / 10;
+            var inside = pct > 82;
+            var valStyle = inside ? "right:8px" : "left:calc(" + pct + "% + 7px)";
+            return '<div class="chart-row"><div class="dname">' + esc(r.desa)
+              + "<small>" + esc(r.kode) + " · " + esc(r.pkb) + "</small></div>"
+              + '<div class="track"><div class="fill" style="width:' + pct + "%;background:"
+              + PKB_COLOR[r.pkb] + '"></div>'
+              + '<span class="val' + (inside ? " inside" : "") + '" style="' + valStyle + '">'
+              + r.v + "</span></div></div>";
+          }).join("")
+        + "</div>";
+    }
+
+    function positionPanel(){
+      var card = cards.filter(function(c){ return c.dataset.kec === openKey; })[0];
+      var cols = getComputedStyle(grid).gridTemplateColumns.split(" ").length || 1;
+      var idx = cards.indexOf(card);
+      var rowEnd = Math.min(Math.floor(idx / cols) * cols + cols - 1, cards.length - 1);
+      grid.insertBefore(panel, cards[rowEnd].nextSibling);
+    }
+
+    function close(){
+      openKey = null;
+      if(panel.parentNode) panel.parentNode.removeChild(panel);
+      cards.forEach(function(c){
+        c.classList.remove("selected");
+        c.setAttribute("aria-expanded", "false");
+        c.querySelector(".hl-hint").textContent = "Lihat capaian per desa ▾";
+      });
+    }
+
+    function toggle(card){
+      var key = card.dataset.kec;
+      if(openKey === key){ close(); return; }
+      openKey = key;
+      cards.forEach(function(c){
+        var sel = c === card;
+        c.classList.toggle("selected", sel);
+        c.setAttribute("aria-expanded", sel ? "true" : "false");
+        c.querySelector(".hl-hint").textContent = sel
+          ? "Tutup capaian per desa ▴" : "Lihat capaian per desa ▾";
+      });
+      positionPanel();
+      render();
+      var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      panel.scrollIntoView({behavior: reduced ? "auto" : "smooth", block: "nearest"});
+    }
+
+    cards.forEach(function(card){
+      var hint = document.createElement("div");
+      hint.className = "hl-hint";
+      hint.textContent = "Lihat capaian per desa ▾";
+      card.appendChild(hint);
+      card.addEventListener("click", function(){ toggle(card); });
+      card.addEventListener("keydown", function(e){
+        if(e.key === "Enter" || e.key === " "){ e.preventDefault(); toggle(card); }
+      });
+    });
+
+    modeBtns.forEach(function(b){
+      b.addEventListener("click", function(){ mode = b.dataset.kecMode; render(); });
+    });
+    monthEl.addEventListener("change", function(){ month = monthEl.value; render(); });
+    panel.querySelector("#kecClose").addEventListener("click", close);
+    window.addEventListener("resize", function(){ if(openKey) positionPanel(); });
   })();
 
   // PKB cards
