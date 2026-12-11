@@ -277,19 +277,19 @@
     box-shadow:0 6px 18px rgba(15,58,92,.08);
   }
   .menubar-inner{
-    max-width:1240px;margin:0 auto;padding:8px 16px;
+    max-width:1400px;margin:0 auto;padding:8px 16px;
     display:flex;align-items:center;gap:8px;
   }
   .menu-tabs{
-    position:relative;flex:1;min-width:0;display:flex;gap:4px;
+    position:relative;flex:1;min-width:0;display:flex;gap:2px;
     overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;
     padding:2px;
   }
   .menu-tabs::-webkit-scrollbar{display:none}
   .menu-tab{
     flex:none;border:1px solid transparent;background:transparent;
-    color:var(--muted);border-radius:999px;padding:7px 10px;
-    font-size:13px;font-weight:700;min-height:38px;white-space:nowrap;
+    color:var(--muted);border-radius:999px;padding:7px 8px;
+    font-size:12.5px;font-weight:700;min-height:38px;white-space:nowrap;
   }
   /* Menu di tengah saat muat; margin otomatis menyusut saat
      baris menu lebih lebar dari layar (HP) sehingga bisa digeser. */
@@ -318,6 +318,56 @@
     padding:8px 14px;font:inherit;font-size:13.5px;
   }
   .search-field input:focus{outline:2px solid var(--teal);outline-offset:1px}
+
+  /* ---------- Tombol & panel Sinkronkan Data ---------- */
+  .sync-btn{
+    flex:none;display:inline-flex;align-items:center;gap:7px;min-height:38px;
+    border:1px solid var(--teal);background:var(--teal);color:#fff;
+    border-radius:999px;padding:7px 14px;font-size:13px;font-weight:800;white-space:nowrap;
+  }
+  .sync-btn:hover{filter:brightness(1.08)}
+  .sync-btn:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+  @media (prefers-color-scheme:dark){.sync-btn{color:#06231f}}
+  .menubar.searching .sync-btn{display:none}
+  .sync-panel{
+    position:absolute;top:calc(100% + 8px);right:16px;z-index:30;
+    width:min(430px,calc(100vw - 24px));
+    background:var(--surface);border:1px solid var(--line);border-radius:18px;
+    box-shadow:var(--shadow);padding:16px;text-align:left;
+  }
+  .sync-panel[hidden]{display:none}
+  .sync-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+  .sync-head h2{margin:0;font-size:16px;font-weight:800;line-height:1.3}
+  .sync-close{
+    flex:none;width:34px;height:34px;min-height:34px;border-radius:999px;
+    border:1px solid var(--line);background:var(--surface2);color:var(--muted);
+    display:grid;place-items:center;padding:0;font-weight:800;
+  }
+  .sync-close:hover{color:var(--ink);border-color:var(--teal)}
+  .sync-close:focus-visible,.sync-copy:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+  .sync-facts{margin:10px 0 0;display:grid;gap:7px;font-size:13px;line-height:1.45;color:var(--muted)}
+  .sync-facts b{color:var(--ink);font-weight:800}
+  .sync-manual{margin-top:13px;background:var(--surface2);border:1px solid var(--line);border-radius:14px;padding:12px}
+  .sync-manual p{margin:0;font-size:13px;line-height:1.45;color:var(--muted)}
+  .sync-manual p b{color:var(--ink)}
+  .sync-text{
+    margin-top:9px;background:var(--surface);border:1px solid var(--line);border-radius:10px;
+    padding:10px 12px;font-size:13.5px;font-weight:700;line-height:1.4;color:var(--ink);
+    user-select:all;-webkit-user-select:all;
+  }
+  .sync-copy{
+    margin-top:9px;width:100%;min-height:40px;border:1px solid var(--teal);
+    background:var(--teal);color:#fff;border-radius:10px;padding:8px 14px;
+    font-size:13.5px;font-weight:800;
+  }
+  .sync-copy:hover{filter:brightness(1.08)}
+  @media (prefers-color-scheme:dark){.sync-copy{color:#06231f}}
+  .sync-feedback{margin-top:7px;font-size:12.5px;font-weight:700;color:var(--green);min-height:17px}
+  .sync-note{margin:12px 0 0;font-size:12.5px;line-height:1.5;color:var(--muted)}
+  @media (max-width:560px){
+    .sync-btn{padding:7px 11px;font-size:12.5px}
+    .sync-panel{right:12px}
+  }
   main.wrap{padding-top:14px}
   .menu-panel[hidden],#panel-search[hidden]{display:none}
   .menu-panel:focus:not(:focus-visible){outline:none}
@@ -574,6 +624,27 @@
     <button type="button" class="search-btn" id="searchBtn" aria-label="Cari indikator" aria-expanded="false">
       <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><line x1="16.5" y1="16.5" x2="21" y2="21"></line></svg>
     </button>
+    <button type="button" class="sync-btn" id="syncBtn" aria-expanded="false" aria-controls="syncPanel">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.64-6.36"></path><polyline points="21 3 21 9 15 9"></polyline></svg>
+      Sinkronkan Data
+    </button>
+  </div>
+  <div class="sync-panel" id="syncPanel" role="dialog" aria-labelledby="syncTitle" hidden>
+    <div class="sync-head">
+      <h2 id="syncTitle">Sinkronkan Data</h2>
+      <button type="button" class="sync-close" id="syncClose" aria-label="Tutup panel sinkronisasi">✕</button>
+    </div>
+    <div class="sync-facts">
+      <div>Data terakhir disinkronkan: <b>11 Desember 2026</b></div>
+      <div>Sinkron berkala otomatis <b>tiap Senin pagi</b>.</div>
+    </div>
+    <div class="sync-manual">
+      <p>Mau sinkron manual sekarang? Salin teks ini lalu kirim ke <b>Momon</b> lewat chat — penarikan data dari portal dilakukan Momon, bukan halaman ini.</p>
+      <div class="sync-text" id="syncText">Mon, sinkronkan data dashboard sekarang</div>
+      <button type="button" class="sync-copy" id="syncCopy">Salin teks</button>
+      <div class="sync-feedback" id="syncFeedback" aria-live="polite"></div>
+    </div>
+    <p class="sync-note">Catatan: tombol ini tidak menarik data langsung dari portal. Data di dashboard diperbarui setelah Momon menarik data terbaru dan mempublikasikan ulang dashboard.</p>
   </div>
 </nav>
 
@@ -2787,6 +2858,69 @@
   }
   laporMonthEl.addEventListener("change", renderLapor);
   renderLapor();
+})();
+</script>
+<script>
+(function(){
+  var syncBtn = document.getElementById("syncBtn");
+  var syncPanel = document.getElementById("syncPanel");
+  var syncClose = document.getElementById("syncClose");
+  var syncCopy = document.getElementById("syncCopy");
+  var syncText = document.getElementById("syncText");
+  var syncFeedback = document.getElementById("syncFeedback");
+  if(!syncBtn || !syncPanel) return;
+
+  function openPanel(){
+    syncPanel.hidden = false;
+    syncBtn.setAttribute("aria-expanded", "true");
+    syncFeedback.textContent = "";
+    syncCopy.textContent = "Salin teks";
+  }
+  function closePanel(refocus){
+    if(syncPanel.hidden) return;
+    syncPanel.hidden = true;
+    syncBtn.setAttribute("aria-expanded", "false");
+    if(refocus) syncBtn.focus();
+  }
+  syncBtn.addEventListener("click", function(){
+    if(syncPanel.hidden) openPanel(); else closePanel(false);
+  });
+  syncClose.addEventListener("click", function(){ closePanel(true); });
+  document.addEventListener("click", function(e){
+    if(!syncPanel.hidden && !syncPanel.contains(e.target) && !syncBtn.contains(e.target)){
+      closePanel(false);
+    }
+  });
+  document.addEventListener("keydown", function(e){
+    if(e.key === "Escape" && !syncPanel.hidden) closePanel(true);
+  });
+
+  function copied(){
+    syncCopy.textContent = "Tersalin ✓";
+    syncFeedback.textContent = "Teks tersalin — tinggal tempel dan kirim ke Momon lewat chat.";
+  }
+  function copyFallback(){
+    var ta = document.createElement("textarea");
+    ta.value = syncText.textContent.trim();
+    ta.setAttribute("readonly", "");
+    ta.style.position = "fixed";
+    ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    ta.select();
+    var ok = false;
+    try { ok = document.execCommand("copy"); } catch(err) { ok = false; }
+    document.body.removeChild(ta);
+    if(ok) copied();
+    else syncFeedback.textContent = "Belum bisa menyalin otomatis — tekan lama teks di atas lalu pilih Salin.";
+  }
+  syncCopy.addEventListener("click", function(){
+    var text = syncText.textContent.trim();
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(copied, copyFallback);
+    } else {
+      copyFallback();
+    }
+  });
 })();
 </script>
 </body>
