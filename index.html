@@ -335,6 +335,20 @@
     color:var(--ink);
   }
   .track .val.inside{color:#fff;text-shadow:0 1px 3px rgba(4,26,36,.65);transform:translate(-100%,-50%)}
+  .track .val.undef{color:var(--muted);font-weight:700}
+  /* Garis target kehadiran 80% (JUKLAK) pada grafik 1.2 & 1.3:
+     membentang melewati celah antarbaris jadi terbaca sebagai satu garis. */
+  .track .target-mark{
+    position:absolute;top:-3px;bottom:-3px;width:0;pointer-events:none;
+    border-left:2px dashed var(--red);transform:translateX(-1px);
+  }
+  .chart-target-note{
+    display:flex;align-items:center;gap:7px;
+    font-size:12px;font-weight:700;color:var(--muted);line-height:1.35;
+  }
+  .chart-target-note .target-swatch{
+    flex:none;width:0;height:15px;border-left:2px dashed var(--red);
+  }
   .chart-empty{padding:18px 16px 20px;text-align:center;color:var(--muted);font-size:13.5px;line-height:1.5}
   .chart-empty b{color:var(--ink)}
   .yankb-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:10px 16px 14px}
@@ -397,6 +411,7 @@
     .chart-row .dname{font-size:12px}
     .track{height:20px}
     .track .val{font-size:12px}
+    .track .val.undef{font-size:10.5px;letter-spacing:-.01em}
     .yankb-grid{grid-template-columns:repeat(2,1fr);padding:10px 12px 14px}
     .yankb-grid .y-num{font-size:20px}
   }
@@ -913,7 +928,8 @@
   // SIGA per desa — grafik batang.
   // Urutan desa mengikuti kode SIGA. Data Jan–Nov 2026 dari laporan SIGA
   // (107 PDF); Pelayanan KB Jan–Nov dari rekap register, Desember dari
-  // register yang dibaca 10 Des 2026. Angka mentah saja, tanpa % target.
+  // register yang dibaca 10 Des 2026. Umumnya angka mentah; khusus
+  // 1.2 & 1.3 tingkat kehadiran % target 80% (JUKLAK, lihat di bawah).
   // Urutan dan kode sama persis dengan baris laporan DALLAP SIGA,
   // supaya angka dashboard bisa dicocokkan baris per baris.
   var DESA = [
@@ -974,6 +990,104 @@
     return m;
   }
 
+  // 1.2 BKL Hadir & 1.3 UPPKA Hadir menurut JUKLAK BKL-UPPKA 2026:
+  // capaian = TINGKAT KEHADIRAN = hadir ÷ anggota × 100%, target 80%.
+  // BKL: Tabel 5A kol.16 (hadir) ÷ kol.15 (anggota).
+  // UPPKA: Tabel 6B kol.7 (hadir) ÷ kol.6 (anggota).
+  // Data mentah per desa (urutan DESA, kode SIGA 2001–2012),
+  // tiap baris bulan Jan..Nov 2026. Per bulan = persen bulan itu;
+  // akumulasi = Σhadir Jan–Nov ÷ Σanggota-bulan Jan–Nov (tertimbang).
+  // Anggota 0 tapi hadir > 0 (UPPKA Jagalano & Rantau Panjang Ulu
+  // awal tahun): persen bulan itu tidak terdefinisi (null), bukan 0%.
+  var BKL_KEHADIRAN = {
+    anggota:[
+      [5,5,5,13,13,43,43,43,43,43,43],
+      [18,18,18,18,18,18,22,22,22,22,22],
+      [22,22,22,22,22,22,25,25,25,25,25],
+      [23,23,23,23,23,23,28,28,28,28,28],
+      [7,7,7,12,12,25,25,25,25,25,25],
+      [20,20,20,20,20,21,21,21,21,21,21],
+      [22,22,22,22,22,22,39,39,39,39,39],
+      [10,10,10,10,10,19,33,33,33,33,33],
+      [23,23,23,23,23,33,39,39,39,39,39],
+      [18,18,18,18,18,19,19,21,21,21,21],
+      [7,7,7,7,7,20,20,20,20,20,20],
+      [22,22,22,22,22,23,23,23,23,23,23]
+    ],
+    hadir:[
+      [5,5,5,5,13,43,43,43,43,43,43],
+      [22,22,22,9,9,7,13,21,19,17,21],
+      [12,11,17,10,10,10,12,23,15,13,23],
+      [10,14,20,10,10,8,14,22,19,14,28],
+      [7,7,7,7,9,24,24,24,24,25,25],
+      [19,19,16,23,21,21,21,21,21,21,21],
+      [20,20,20,20,20,20,36,36,36,36,36],
+      [10,10,10,10,10,19,33,33,31,33,33],
+      [23,23,23,23,23,30,36,36,36,36,36],
+      [16,16,17,17,18,17,19,18,19,19,21],
+      [7,7,7,7,7,20,20,20,20,20,20],
+      [21,18,20,20,22,22,22,20,22,23,23]
+    ]
+  };
+  var UPPKA_KEHADIRAN = {
+    anggota:[
+      [3,3,3,3,3,3,3,3,3,3,3],
+      [25,25,25,25,25,25,25,16,16,16,16],
+      [25,25,25,25,25,25,25,15,15,15,15],
+      [24,24,24,24,24,24,24,16,16,16,16],
+      [0,0,0,6,6,6,6,6,6,6,6],
+      [4,4,4,4,4,4,4,4,4,4,4],
+      [7,7,7,7,7,7,7,7,7,7,7],
+      [9,9,9,9,9,9,9,9,9,9,9],
+      [0,0,0,0,4,4,4,4,4,4,4],
+      [5,5,5,5,5,5,5,5,5,5,5],
+      [3,3,3,3,3,3,3,3,3,3,3],
+      [5,5,5,5,5,5,5,5,5,5,5]
+    ],
+    hadir:[
+      [3,3,3,3,3,3,3,3,3,3,3],
+      [23,23,8,8,8,11,8,14,9,9,14],
+      [13,8,10,10,10,9,10,14,12,9,15],
+      [13,23,10,10,10,7,8,21,10,10,14],
+      [6,6,6,6,6,6,5,6,6,6,6],
+      [4,4,4,4,4,4,4,4,4,4,4],
+      [6,6,6,6,6,6,6,6,6,6,6],
+      [3,9,9,9,9,9,9,9,9,9,9],
+      [3,3,3,3,4,3,3,3,3,3,3],
+      [5,5,5,5,5,5,5,4,5,5,5],
+      [3,3,3,3,3,2,2,2,2,3,2],
+      [5,5,5,5,5,5,5,4,5,5,5]
+    ]
+  };
+  function sumArr(a){
+    return a.reduce(function(s, v){ return s + v; }, 0);
+  }
+  function hadirPctValue(hadir, anggota){
+    return anggota > 0 ? hadir / anggota * 100 : null;
+  }
+  function hadirPctMonths(raw){
+    var m = {des:null};
+    MONTH_KEYS.forEach(function(k, mi){
+      m[k] = DESA.map(function(_, i){
+        return hadirPctValue(raw.hadir[i][mi], raw.anggota[i][mi]);
+      });
+    });
+    return m;
+  }
+  function hadirPctAccum(raw){
+    return DESA.map(function(_, i){
+      return hadirPctValue(sumArr(raw.hadir[i]), sumArr(raw.anggota[i]));
+    });
+  }
+  // Persen 1 angka desimal koma Indonesia: 88,5%. null = tidak terdefinisi.
+  function fmtPct1(v){
+    return v === null || v === undefined
+      ? "—" : v.toFixed(1).replace(".", ",") + "%";
+  }
+  function fmtRibuan(n){
+    return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+  }
+
   // months: nilai per desa per bulan (null = belum ada data per desa).
   // accum: akumulasi; accumLabel menjelaskan cakupan waktunya apa adanya.
   var SIGA_IND = [
@@ -1017,32 +1131,16 @@
              sep:[60,27,22,26,29,21,34,34,43,18,25,42],
              okt:[60,31,26,31,29,21,34,32,20,1,28,43],
              nov:[54,23,22,26,25,17,33,42,36,20,24,43], des:null}},
-    {id:"1.2", name:"1.2 BKL Hadir", unit:"keluarga",
-     source:"Sumber: Tabel 5A kol. 16",
-     months:{jan:[5,22,12,10,7,19,20,10,23,16,7,21],
-             feb:[5,22,11,14,7,19,20,10,23,16,7,18],
-             mar:[5,22,17,20,7,16,20,10,23,17,7,20],
-             apr:[5,9,10,10,7,23,20,10,23,17,7,20],
-             mei:[13,9,10,10,9,21,20,10,23,18,7,22],
-             jun:[43,7,10,8,24,21,20,19,30,17,20,22],
-             jul:[43,13,12,14,24,21,36,33,36,19,20,22],
-             agu:[43,21,23,22,24,21,36,33,36,18,20,20],
-             sep:[43,19,15,19,24,21,36,31,36,19,20,22],
-             okt:[43,17,13,14,25,21,36,33,36,19,20,23],
-             nov:[43,21,23,28,25,21,36,33,36,21,20,23], des:null}},
-    {id:"1.3", name:"1.3 UPPKA Hadir", unit:"keluarga",
-     source:"Sumber: Tabel 6B kol. 7",
-     months:{jan:[3,23,13,13,6,4,6,3,3,5,3,5],
-             feb:[3,23,8,23,6,4,6,9,3,5,3,5],
-             mar:[3,8,10,10,6,4,6,9,3,5,3,5],
-             apr:[3,8,10,10,6,4,6,9,3,5,3,5],
-             mei:[3,8,10,10,6,4,6,9,4,5,3,5],
-             jun:[3,11,9,7,6,4,6,9,3,5,2,5],
-             jul:[3,8,10,8,5,4,6,9,3,5,2,5],
-             agu:[3,14,14,21,6,4,6,9,3,4,2,4],
-             sep:[3,9,12,10,6,4,6,9,3,5,2,5],
-             okt:[3,9,9,10,6,4,6,9,3,5,3,5],
-             nov:[3,14,15,14,6,4,6,9,3,5,2,5], des:null}},
+    {id:"1.2", name:"1.2 BKL Hadir — tingkat kehadiran", unit:"%",
+     attendance:true, targetPct:80, raw:BKL_KEHADIRAN,
+     source:"Sumber: Tingkat kehadiran = hadir ÷ anggota, target 80% (JUKLAK). BKL: Tabel 5A kol.16/kol.15. Jan–Nov 2026",
+     months:hadirPctMonths(BKL_KEHADIRAN),
+     accum:hadirPctAccum(BKL_KEHADIRAN), accumLabel:"Akumulasi Jan–Nov 2026"},
+    {id:"1.3", name:"1.3 UPPKA Hadir — tingkat kehadiran", unit:"%",
+     attendance:true, targetPct:80, raw:UPPKA_KEHADIRAN,
+     source:"Sumber: Tingkat kehadiran = hadir ÷ anggota, target 80% (JUKLAK). UPPKA: Tabel 6B kol.7/kol.6. Jan–Nov 2026",
+     months:hadirPctMonths(UPPKA_KEHADIRAN),
+     accum:hadirPctAccum(UPPKA_KEHADIRAN), accumLabel:"Akumulasi Jan–Nov 2026"},
     {id:"12.2", name:"12.2 BKR Hadir", unit:"keluarga",
      source:"Sumber: Tabel 4A kol. 13",
      months:{jan:[25,8,3,6,19,23,29,24,24,19,22,16],
@@ -1150,10 +1248,10 @@
   // jadi target Billy dipakai sebagai acuan keempat PKB.
   // mismatch = satuan target SKP berbeda dengan angka grafik,
   // sehingga % terhadap target tidak dihitung untuk indikator itu.
+  // 1.2 & 1.3 tidak di sini: targetnya tingkat kehadiran 80%
+  // (JUKLAK), bukan target SKP lama (BKL 360, UPPKA 2 kelompok).
   var SIGA_TARGET = {
-    "1.1":{v:620}, "1.2":{v:360},
-    "1.3":{v:2, unit:"kelompok UPPKA",
-           mismatch:"kelompok UPPKA"},
+    "1.1":{v:620},
     "12.2":{v:360}, "12.3":{v:12}, "12.4":{v:60},
     "15.2":{v:12, unit:"laporan",
             mismatch:"laporan"},
@@ -1185,7 +1283,30 @@
     }).join("");
     indSelect.value = "1.1";
 
-    function fmt(ind, v){ return ind.pctUnit ? v + "%" : String(v); }
+    function fmt(ind, v){
+      if(ind.attendance) return fmtPct1(v);
+      return ind.pctUnit ? v + "%" : String(v);
+    }
+
+    // Σhadir & Σanggota tingkat kehadiran untuk periode terpilih:
+    // Per bulan = bulan itu saja, Akumulasi = Jan–Nov (tertimbang).
+    // pkb null = sekecamatan; selain itu hanya 3 desa binaan PKB itu.
+    function attendanceSums(ind, pkb){
+      var mi = MONTH_KEYS.indexOf(monthSelect.value);
+      var hadir = 0, anggota = 0;
+      DESA.forEach(function(d, i){
+        if(pkb && d.pkb !== pkb) return;
+        if(mode === "accum"){
+          hadir += sumArr(ind.raw.hadir[i]);
+          anggota += sumArr(ind.raw.anggota[i]);
+        } else {
+          hadir += ind.raw.hadir[i][mi];
+          anggota += ind.raw.anggota[i][mi];
+        }
+      });
+      return {hadir:hadir, anggota:anggota,
+              pct:hadirPctValue(hadir, anggota)};
+    }
 
     function render(){
       var ind = SIGA_IND.filter(function(x){ return x.id === indSelect.value; })[0] || SIGA_IND[0];
@@ -1247,9 +1368,26 @@
         return;
       }
 
-      var rows = DESA.map(function(d, i){ return {kode:d.kode, desa:d.desa, pkb:d.pkb, v:values[i]}; });
-      var total = rows.reduce(function(a, r){ return a + r.v; }, 0);
-      var max = Math.max.apply(null, rows.map(function(r){ return r.v; }).concat([1]));
+      var monthIdx = MONTH_KEYS.indexOf(monthSelect.value);
+      var rows = DESA.map(function(d, i){
+        var r = {kode:d.kode, desa:d.desa, pkb:d.pkb, v:values[i]};
+        if(ind.attendance){
+          // Angka mentah di balik persennya, untuk label desa yang
+          // persennya tidak terdefinisi dan keterangan saat diarahkan.
+          r.hadir = mode === "accum"
+            ? sumArr(ind.raw.hadir[i]) : ind.raw.hadir[i][monthIdx];
+          r.anggota = mode === "accum"
+            ? sumArr(ind.raw.anggota[i]) : ind.raw.anggota[i][monthIdx];
+        }
+        return r;
+      });
+      var total = rows.reduce(function(a, r){ return a + (r.v || 0); }, 0);
+      // Skala tingkat kehadiran minimal 100% (garis target 80% selalu
+      // di posisi yang sama antarbulan) dan melebar mengikuti nilai
+      // di atas 100% apa adanya, tidak dipotong.
+      var max = ind.attendance
+        ? Math.max.apply(null, rows.map(function(r){ return r.v || 0; }).concat([100]))
+        : Math.max.apply(null, rows.map(function(r){ return r.v; }).concat([1]));
 
       var notes = [];
       if(ind.source) notes.push(ind.source);
@@ -1263,7 +1401,15 @@
       }
       subEl.textContent = notes.join(" · ");
 
-      if(ind.composite){
+      if(ind.attendance){
+        var kecSums = attendanceSums(ind, null);
+        summaryEl.innerHTML = "<span>Sekecamatan <b>" + fmtPct1(kecSums.pct)
+          + "</b> (" + fmtRibuan(kecSums.hadir) + "/" + fmtRibuan(kecSums.anggota)
+          + ")</span>"
+          + "<span>Target kehadiran <b>" + ind.targetPct + "%</b> · "
+          + (kecSums.pct >= ind.targetPct ? "tercapai" : "belum tercapai")
+          + "</span>";
+      } else if(ind.composite){
         var kecPct = mode === "accum"
           ? ind.kecMonths.nov : ind.kecMonths[monthSelect.value];
         var klienKum = mode === "accum"
@@ -1278,27 +1424,42 @@
 
       // Ringkasan per PKB: subtotal 3 desa binaan tiap PKB terhadap
       // target SKP per PKB (target Billy sebagai acuan). % tidak
-      // dipotong di 100%. Untuk indikator hadir, subtotal adalah
-      // penjumlahan kehadiran selama periode yang dipilih.
+      // dipotong di 100%. Khusus tingkat kehadiran (1.2 & 1.3):
+      // tertimbang Σhadir ÷ Σanggota 3 desa binaan terhadap target
+      // kehadiran 80% (JUKLAK), bukan target SKP lama.
       var target = SIGA_TARGET[ind.id];
       var pbTarget = PB_TARGET_KEC[ind.id];
       var showPct = !!target && !target.mismatch;
-      var sumTitle = ind.composite
+      var sumTitle = ind.attendance
+        ? "Tingkat kehadiran per PKB — target kehadiran " + ind.targetPct + "%"
+          + "<small>Tertimbang Σhadir ÷ Σanggota 3 desa binaan, periode yang dipilih.</small>"
+        : ind.composite
         ? "Capaian per PKB terhadap target SKP 2026"
           + "<small>Rata-rata capaian 3 desa binaan, target " + target.v + "%.</small>"
         : showPct
         ? "Capaian per PKB terhadap target SKP 2026"
           + "<small>Subtotal 3 desa binaan ÷ target SKP setahun.</small>"
         : "Subtotal per PKB — 3 desa binaan";
+      pkbSummaryEl.setAttribute("aria-label", ind.attendance
+        ? "Ringkasan tingkat kehadiran per PKB terhadap target kehadiran 80%"
+        : "Ringkasan capaian per PKB terhadap target SKP");
       pkbSummaryEl.innerHTML = '<div class="pkb-summary-title">' + sumTitle + "</div>"
         + '<div class="pkb-sum-grid">'
         + PKB_ORDER.map(function(pkb){
             var mine = rows.filter(function(r){ return r.pkb === pkb; });
-            var sub = mine.reduce(function(a, r){ return a + r.v; }, 0);
+            var sub = mine.reduce(function(a, r){ return a + (r.v || 0); }, 0);
             var head = '<div class="pkb-sum-head"><i style="background:' + PKB_COLOR[pkb]
               + '"></i></div>';
             var big, line;
-            if(ind.composite){
+            if(ind.attendance){
+              var sums = attendanceSums(ind, pkb);
+              big = fmtPct1(sums.pct);
+              line = fmtRibuan(sums.hadir) + " hadir dari "
+                + fmtRibuan(sums.anggota) + " anggota · "
+                + (sums.pct >= ind.targetPct
+                    ? "tercapai target " + ind.targetPct + "%"
+                    : "belum mencapai target " + ind.targetPct + "%");
+            } else if(ind.composite){
               big = Math.round(sub / mine.length) + "%";
               line = "Rata-rata 3 desa binaan · target " + target.v + "%";
             } else if(ind.pctUnit){
@@ -1324,22 +1485,48 @@
         + "</div>";
 
       if(sort === "besar"){
-        rows.sort(function(a, b){ return b.v - a.v || a.kode.localeCompare(b.kode); });
+        rows.sort(function(a, b){
+          // Persen tidak terdefinisi (anggota 0) selalu di bawah.
+          if(a.v === null && b.v === null) return a.kode.localeCompare(b.kode);
+          if(a.v === null) return 1;
+          if(b.v === null) return -1;
+          return b.v - a.v || a.kode.localeCompare(b.kode);
+        });
       } // sort "kode": urutan bawaan DESA = kode SIGA 2001-2012, sama seperti laporan DALLAP
+      var targetMark = ind.attendance
+        ? '<span class="target-mark" style="left:'
+          + (Math.round(ind.targetPct / max * 1000) / 10) + '%"></span>'
+        : "";
       bodyEl.innerHTML = '<div class="chart" role="img" aria-label="Grafik batang '
-        + esc(ind.name + ", " + period) + '">'
+        + esc(ind.name + ", " + period
+            + (ind.attendance ? ", target kehadiran " + ind.targetPct + "%" : ""))
+        + '">'
+        + (ind.attendance
+            ? '<div class="chart-target-note"><span class="target-swatch"></span>'
+              + "Garis putus-putus = target kehadiran " + ind.targetPct + "%</div>"
+            : "")
         + rows.map(function(r){
-            var pct = Math.round(r.v / max * 1000) / 10;
-            var inside = pct >= 25;
+            var undef = r.v === null;
+            var pct = undef ? 0 : Math.round(r.v / max * 1000) / 10;
+            var inside = !undef && pct >= 25;
             var valStyle = inside
               ? "left:calc(" + pct + "% - 8px)"
               : "left:calc(" + pct + "% + 7px)";
+            var label = undef
+              ? "— belum ada data · hadir " + r.hadir + ", anggota 0"
+              : fmt(ind, r.v);
+            var trackTitle = ind.attendance
+              ? ' title="' + esc(r.desa + ": " + r.hadir + " hadir dari "
+                  + r.anggota + " anggota") + '"'
+              : "";
             return '<div class="chart-row"><div class="dname">' + esc(r.desa)
               + "<small>" + esc(r.kode) + "</small></div>"
-              + '<div class="track"><div class="fill" style="width:' + pct + "%;background:"
-              + PKB_COLOR[r.pkb] + '"></div>'
-              + '<span class="val' + (inside ? " inside" : "") + '" style="' + valStyle + '">'
-              + fmt(ind, r.v) + "</span></div></div>";
+              + '<div class="track"' + trackTitle + '><div class="fill" style="width:'
+              + pct + "%;background:" + PKB_COLOR[r.pkb] + '"></div>'
+              + targetMark
+              + '<span class="val' + (inside ? " inside" : "") + (undef ? " undef" : "")
+              + '" style="' + valStyle + '">'
+              + esc(label) + "</span></div></div>";
           }).join("")
         + "</div>";
     }
