@@ -279,6 +279,7 @@
   .pkb-sum-pct{font-size:26px;font-weight:800;margin-top:6px;line-height:1.15}
   .pkb-sum-line{font-size:12.5px;color:var(--muted);line-height:1.55;margin-top:4px}
   .chart-card{background:var(--surface);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);overflow:hidden}
+  .chart-card + .chart-card{margin-top:14px}
   .chart-controls{padding:18px 20px 14px;border-bottom:1px solid var(--line);display:grid;gap:13px}
   .mode-toggle{display:flex;background:var(--surface2);border:1px solid var(--line);border-radius:999px;padding:4px;max-width:460px}
   .mode-toggle button{
@@ -682,12 +683,29 @@
       <div class="desa-summary" id="chartSummary" style="padding:12px 20px 0;margin:0" aria-label="Total kecamatan"></div>
       <div class="pkb-summary" id="pkbSummary" aria-label="Ringkasan capaian per PKB terhadap target SKP"></div>
       <div class="chart-legend" aria-label="Warna batang per PKB pembina">
-        <span><i style="background:#0b7a75"></i>Billy</span>
-        <span><i style="background:#2563eb"></i>Rizki</span>
-        <span><i style="background:#b45309"></i>Jeni</span>
-        <span><i style="background:#7c3aed"></i>Ira</span>
+        <span><i style="background:#0b7a75"></i></span>
+        <span><i style="background:#2563eb"></i></span>
+        <span><i style="background:#b45309"></i></span>
+        <span><i style="background:#7c3aed"></i></span>
       </div>
       <div id="chartBody"></div>
+    </div>
+
+    <div class="chart-card">
+      <div class="chart-head">
+        <div class="chart-title">Ketahanan Keluarga Lansia</div>
+        <div class="chart-sub">Rata-rata 4 komponen — Anggota BKL 339/344 (Tabel 10B kol. 12), Satyagatra 1/1, Klien 62/73 (Tabel 8 kol. 6), Kader PJP 26/13 (Tabel 10C kol. 12). Jan–Nov 2026, sekecamatan 121%.</div>
+      </div>
+      <div class="desa-summary" style="padding:12px 20px 0;margin:0" aria-label="Total kecamatan">
+        <span>Sekecamatan <b>121%</b></span>
+      </div>
+      <div class="chart-legend" aria-label="Warna batang per PKB pembina">
+        <span><i style="background:#0b7a75"></i></span>
+        <span><i style="background:#2563eb"></i></span>
+        <span><i style="background:#b45309"></i></span>
+        <span><i style="background:#7c3aed"></i></span>
+      </div>
+      <div id="lansiaBody"></div>
     </div>
   </section>
 
@@ -1055,10 +1073,6 @@
      source:"Sumber: Tabel 4B kol. 7 + Tabel 7C kol. 7", distinct:true,
      months:sameMonths([0,0,1,0,0,1,0,0,0,0,0,1]),
      accumNote:"3 kelompok berbeda"},
-    {id:"10.3", name:"10.3 Ketahanan Keluarga Lansia", unit:"capaian",
-     source:"Sumber: Tabel 5B",
-     months:sameMonths([0,0,0,0,0,0,0,0,0,0,0,0]),
-     note:"0 di Jan–Nov"},
     {id:"10.2", name:"10.2 Pelaporan DALLAP", unit:"% desa lapor",
      source:"Sumber: Tabel 1", pctUnit:true,
      months:sameMonths([100,100,100,100,100,100,100,100,100,100,100,100])},
@@ -1218,7 +1232,7 @@
             var mine = rows.filter(function(r){ return r.pkb === pkb; });
             var sub = mine.reduce(function(a, r){ return a + r.v; }, 0);
             var head = '<div class="pkb-sum-head"><i style="background:' + PKB_COLOR[pkb]
-              + '"></i>' + esc(pkb) + "</div>";
+              + '"></i></div>';
             var big, line;
             if(ind.pctUnit){
               var lapor = mine.filter(function(r){ return r.v > 0; }).length;
@@ -1254,7 +1268,7 @@
               ? "left:calc(" + pct + "% - 8px)"
               : "left:calc(" + pct + "% + 7px)";
             return '<div class="chart-row"><div class="dname">' + esc(r.desa)
-              + "<small>" + esc(r.kode) + " · " + esc(r.pkb) + "</small></div>"
+              + "<small>" + esc(r.kode) + "</small></div>"
               + '<div class="track"><div class="fill" style="width:' + pct + "%;background:"
               + PKB_COLOR[r.pkb] + '"></div>'
               + '<span class="val' + (inside ? " inside" : "") + '" style="' + valStyle + '">'
@@ -1263,13 +1277,45 @@
         + "</div>";
     }
 
-    sortKode.addEventListener("click", function(){ sort = "kode"; render(); });
-    sortBesar.addEventListener("click", function(){ sort = "besar"; render(); });
+    // Ketahanan Keluarga Lansia (10.3): capaian komposit % per desa,
+    // rata-rata Anggota BKL%, Satyagatra%, Klien%, Kader PJP%.
+    // Satu tampilan Jan–Nov 2026, tanpa Per bulan/Akumulasi.
+    // Nilai sejajar urutan DESA (kode SIGA 2001–2012).
+    var LANSIA = [167,121,119,120,118,121,98,146,98,122,127,124];
+    var lansiaBody = document.getElementById("lansiaBody");
+    function renderLansia(){
+      var rows = DESA.map(function(d, i){
+        return {kode:d.kode, desa:d.desa, pkb:d.pkb, v:LANSIA[i]};
+      });
+      var max = Math.max.apply(null, rows.map(function(r){ return r.v; }).concat([1]));
+      if(sort === "besar"){
+        rows.sort(function(a, b){ return b.v - a.v || a.kode.localeCompare(b.kode); });
+      }
+      lansiaBody.innerHTML = '<div class="chart" role="img" aria-label="Grafik batang Ketahanan Keluarga Lansia, Jan–Nov 2026, sekecamatan 121%">'
+        + rows.map(function(r){
+            var pct = Math.round(r.v / max * 1000) / 10;
+            var inside = pct >= 25;
+            var valStyle = inside
+              ? "left:calc(" + pct + "% - 8px)"
+              : "left:calc(" + pct + "% + 7px)";
+            return '<div class="chart-row"><div class="dname">' + esc(r.desa)
+              + "<small>" + esc(r.kode) + "</small></div>"
+              + '<div class="track"><div class="fill" style="width:' + pct + "%;background:"
+              + PKB_COLOR[r.pkb] + '"></div>'
+              + '<span class="val' + (inside ? " inside" : "") + '" style="' + valStyle + '">'
+              + r.v + "%</span></div></div>";
+          }).join("")
+        + "</div>";
+    }
+
+    sortKode.addEventListener("click", function(){ sort = "kode"; render(); renderLansia(); });
+    sortBesar.addEventListener("click", function(){ sort = "besar"; render(); renderLansia(); });
     modeMonth.addEventListener("click", function(){ mode = "month"; render(); });
     modeAccum.addEventListener("click", function(){ mode = "accum"; render(); });
     indSelect.addEventListener("change", render);
     monthSelect.addEventListener("change", render);
     render();
+    renderLansia();
   })();
 
   // ---------- Capaian Kecamatan: klik kartu -> grafik batang per desa ----------
