@@ -348,7 +348,8 @@
     .chart-row .dname{font-size:12px}
     .track{height:24px}
     .track .val{font-size:12.5px}
-    .yankb-grid{grid-template-columns:1fr;padding:14px 15px 18px}
+    .yankb-grid{grid-template-columns:repeat(2,1fr);padding:14px 15px 18px}
+    .yankb-grid .y-num{font-size:22px}
   }
   @media (prefers-reduced-motion:reduce){
     html{scroll-behavior:auto}
@@ -394,7 +395,7 @@
     <div class="stat"><div class="num">38</div><div class="lbl">indikator SKP 2026</div></div>
     <div class="stat"><div class="num">25</div><div class="lbl">lewat portal (8 portal)</div></div>
     <div class="stat"><div class="num">13</div><div class="lbl">laporan manual</div></div>
-    <div class="stat"><div class="num">6</div><div class="lbl">indikator kecamatan tercapai</div></div>
+    <div class="stat"><div class="num">7</div><div class="lbl">indikator kecamatan tercapai</div></div>
   </div>
 
   <section aria-labelledby="sorotan">
@@ -468,29 +469,29 @@
 
       <article class="hl" data-kec="bkb-hadir" tabindex="0" role="button" aria-expanded="false" aria-controls="kecPanel">
         <div class="top">
-          <div><div class="name">BKB Hadir</div><div class="src">SIGA Tabel 3B kol. 7 · Sep–Nov 2026 · Target Rencana Kerja 2026 (kecamatan)</div></div>
-          <div class="pct">96%</div>
+          <div><div class="name">BKB Hadir</div><div class="src">SIGA Tabel 3B kol. 7 · Jan–Nov 2026 · Target Rencana Kerja 2026 (kecamatan)</div></div>
+          <div class="pct">81%</div>
         </div>
-        <div class="bar"><i style="width:96%"></i></div>
-        <p class="detail">1.102 / 1.146 keluarga anggota hadir <span class="pill warn">Kurang 44</span><br>
-        Sep 381 · Okt 356 · Nov 365 (target 382/bulan)<br>
+        <div class="bar"><i style="width:81%"></i></div>
+        <p class="detail">3.406 / 4.202 keluarga anggota hadir <span class="pill warn">Kurang 796</span><br>
+        Target 382/bulan × 11 bulan · rata-rata hadir 310/bulan<br>
         <span style="font-size:12px">Kehadiran bukan anggota (target 8/bulan) tidak ada kolomnya di Tabel 3B, jadi kartu ini hanya anggota.</span></p>
       </article>
 
       <article class="hl" data-kec="baduta" tabindex="0" role="button" aria-expanded="false" aria-controls="kecPanel">
         <div class="top">
-          <div><div class="name">Baduta 1000 HPK</div><div class="src">SIGA Tabel 3D kol. 4 CAPAIAN · Sep–Nov 2026 · Target Rencana Kerja 2026 (kecamatan)</div></div>
-          <div class="pct">1,1%</div>
+          <div><div class="name">Baduta 1000 HPK</div><div class="src">SIGA Tabel 3D kol. 4 CAPAIAN · Jan–Nov 2026 · Target Rencana Kerja 2026 (kecamatan)</div></div>
+          <div class="pct">4,4%</div>
         </div>
-        <div class="bar red"><i style="width:1.1%"></i></div>
-        <p class="detail">7 / 662 keluarga <span class="pill bad">Kurang 655</span><br>
-        Sep–Nov saja; Jan–Agu menyusul<br>
+        <div class="bar red"><i style="width:4.4%"></i></div>
+        <p class="detail">29 / 662 keluarga <span class="pill bad">Kurang 633</span><br>
+        Kota Daro II 10 · Sungai Rotan 10 · Rantau Panjang Ulu 8 · Sejangko I 1 · 8 desa lain 0<br>
         <span style="font-size:12px">Capaian di tabel ini sama dengan kolom BUKAN ANGGOTA BKB — hanya menghitung keluarga baduta bukan-anggota BKB.</span></p>
       </article>
 
       <article class="hl" data-kec="bkr" tabindex="0" role="button" aria-expanded="false" aria-controls="kecPanel">
         <div class="top">
-          <div><div class="name">BKR</div><div class="src">SIGA 12.1 · Sep–Nov 2026 · Target Rencana Kerja 2026 (kecamatan)</div></div>
+          <div><div class="name">BKR</div><div class="src">SIGA 12.1 · Jan–Nov 2026 · Target Rencana Kerja 2026 (kecamatan)</div></div>
           <div class="pct">67%</div>
         </div>
         <div class="bar amber"><i style="width:67%"></i></div>
@@ -499,7 +500,7 @@
 
       <article class="hl" data-kec="pikr" tabindex="0" role="button" aria-expanded="false" aria-controls="kecPanel">
         <div class="top">
-          <div><div class="name">PIK-R</div><div class="src">SIGA 12.1 · Sep–Nov 2026 · Target Rencana Kerja 2026 (kecamatan)</div></div>
+          <div><div class="name">PIK-R</div><div class="src">SIGA 12.1 · Jan–Nov 2026 · Target Rencana Kerja 2026 (kecamatan)</div></div>
           <div class="pct" style="color:var(--green)">100%</div>
         </div>
         <div class="bar"><i style="width:100%"></i></div>
@@ -508,30 +509,33 @@
 
       <article class="hl" data-kec="uppka" tabindex="0" role="button" aria-expanded="false" aria-controls="kecPanel">
         <div class="top">
-          <div><div class="name">UPPKA Melapor di SIGA</div><div class="src">SIGA Tabel 6B · Sep–Nov 2026 · Target Rencana Kerja 2026 (kecamatan)</div></div>
+          <div><div class="name">UPPKA Melapor di SIGA</div><div class="src">SIGA Tabel 6B · Jan–Nov 2026 · Target Rencana Kerja 2026 (kecamatan)</div></div>
           <div class="pct" style="color:var(--green)">100%</div>
         </div>
         <div class="bar"><i style="width:100%"></i></div>
         <p class="detail">12 / 12 kelompok melapor <span class="pill ok">Tercapai</span><br>
-        12 kelompok (1 per desa) melapor tiap bulan Sep, Okt &amp; Nov 2026 · 12 pertemuan/bulan</p>
+        12 kelompok (1 per desa) melapor tiap bulan Jan–Nov 2026 · 12 pertemuan/bulan</p>
       </article>
 
       <article class="hl" data-kec="kader-pjp" tabindex="0" role="button" aria-expanded="false" aria-controls="kecPanel">
         <div class="top">
-          <div><div class="name">Kader BKL Terlatih PJP</div><div class="src">Target Rencana Kerja 2026 (kecamatan)</div></div>
-          <div class="pct" style="color:var(--muted)">—</div>
+          <div><div class="name">Kader BKL Terlatih PJP</div><div class="src">SIGA Tabel 10C Tahunan 2026 kol. 12 · Target Rencana Kerja 2026 (kecamatan)</div></div>
+          <div class="pct" style="color:var(--green)">200%</div>
         </div>
-        <div class="bar"><i style="width:0%"></i></div>
-        <p class="detail">Target 13 dari 64 kader <span class="pill none">Belum ada data</span></p>
+        <div class="bar"><i style="width:100%"></i></div>
+        <p class="detail">26 / 13 kader terlatih PJP <span class="pill ok">Tercapai</span><br>
+        Dari 64 kader BKL · 30 kader belum dilatih apa pun</p>
       </article>
 
       <article class="hl" data-kec="satyagatra" tabindex="0" role="button" aria-expanded="false" aria-controls="kecPanel">
         <div class="top">
-          <div><div class="name">Satyagatra</div><div class="src">Target Rencana Kerja 2026 (kecamatan)</div></div>
-          <div class="pct" style="color:var(--muted)">—</div>
+          <div><div class="name">Satyagatra</div><div class="src">SIGA Tabel 8 kol. 6 · Jan–Nov 2026 · Target Rencana Kerja 2026 (kecamatan)</div></div>
+          <div class="pct">85%</div>
         </div>
-        <div class="bar"><i style="width:0%"></i></div>
-        <p class="detail">Target 73 klien terlayani <span class="pill none">Belum ada data</span></p>
+        <div class="bar"><i style="width:85%"></i></div>
+        <p class="detail">62 / 73 klien terlayani <span class="pill warn">Kurang 11</span><br>
+        Semua klien dari 1 PPKS di Rantau Panjang Ilir<br>
+        <span style="font-size:12px">Per bulan: Jan 3 · Feb 4 · Mar 4 · Apr 1 · Mei 2 · Jun 5 · Jul 17 · Agu 8 · Sep 6 · Okt 5 · Nov 7</span></p>
       </article>
 
       <article class="hl" data-kec="sidaya" tabindex="0" role="button" aria-expanded="false" aria-controls="kecPanel">
@@ -561,7 +565,7 @@
   <section aria-labelledby="per-desa-title" id="per-desa">
     <div class="sec-head">
       <h2 id="per-desa-title">Grafik capaian per desa — SIGA</h2>
-      <p>Data per 1 Des 2026 · Pelayanan KB per 10 Des 2026</p>
+      <p>Data SIGA Jan–Nov 2026 · Pelayanan KB per 10 Des 2026</p>
       <a class="portal-link" href="https://newsiga-siga.kemendukbangga.go.id/#/beranda" target="_blank" rel="noopener">Buka portal SIGA ↗</a>
     </div>
     <div class="chart-card">
@@ -580,6 +584,14 @@
           </label>
           <label>Bulan
             <select id="monthSelect" aria-label="Pilih bulan">
+              <option value="jan">Januari 2026</option>
+              <option value="feb">Februari 2026</option>
+              <option value="mar">Maret 2026</option>
+              <option value="apr">April 2026</option>
+              <option value="mei">Mei 2026</option>
+              <option value="jun">Juni 2026</option>
+              <option value="jul">Juli 2026</option>
+              <option value="agu">Agustus 2026</option>
               <option value="sep">September 2026</option>
               <option value="okt">Oktober 2026</option>
               <option value="nov" selected>November 2026</option>
@@ -800,8 +812,8 @@
   ];
 
   // SIGA per desa — grafik batang.
-  // Urutan desa mengikuti kode SIGA. Data Sep–Nov 2026 dari laporan SIGA
-  // (36 PDF); Pelayanan KB Jan–Nov dari rekap register, Desember dari
+  // Urutan desa mengikuti kode SIGA. Data Jan–Nov 2026 dari laporan SIGA
+  // (107 PDF); Pelayanan KB Jan–Nov dari rekap register, Desember dari
   // register yang dibaca 10 Des 2026. Angka mentah saja, tanpa % target.
   // Urutan dan kode sama persis dengan baris laporan DALLAP SIGA,
   // supaya angka dashboard bisa dicocokkan baris per baris.
@@ -815,7 +827,17 @@
   ];
   var PKB_COLOR = {Billy:"#0b7a75", Rizki:"#2563eb", Jeni:"#b45309", Ira:"#7c3aed"};
   var BINAAN = ["Arisan Deras","Sejangko I","Ketapang II"];
-  var MONTHS = {sep:"September 2026", okt:"Oktober 2026", nov:"November 2026", des:"Desember 2026"};
+  var MONTHS = {jan:"Januari 2026", feb:"Februari 2026", mar:"Maret 2026", apr:"April 2026",
+                mei:"Mei 2026", jun:"Juni 2026", jul:"Juli 2026", agu:"Agustus 2026",
+                sep:"September 2026", okt:"Oktober 2026", nov:"November 2026", des:"Desember 2026"};
+  var MONTH_KEYS = ["jan","feb","mar","apr","mei","jun","jul","agu","sep","okt","nov"];
+  // Indikator yang nilainya sama tiap bulan Jan–Nov (12.1, 10.2, 10.3,
+  // pertemuan PIK): satu array dipakai untuk 11 bulan.
+  function sameMonths(a){
+    var m = {des:null};
+    MONTH_KEYS.forEach(function(k){ m[k] = a; });
+    return m;
+  }
 
   // months: nilai per desa per bulan (null = belum ada data per desa).
   // accum: akumulasi; accumLabel menjelaskan cakupan waktunya apa adanya.
@@ -827,7 +849,8 @@
                 okt:"Total kecamatan: 22 akseptor. Rincian per desa belum ada.",
                 nov:"Total kecamatan: 0 akseptor. Rincian per desa belum ada."},
      accum:[10,9,28,11,11,31,14,14,10,28,15,25], accumLabel:"Akumulasi Jan–Des 2026",
-     accumNote:"Terpetakan 206 + 8 tak terpetakan = 214"},
+     accumNote:"Terpetakan 206 + 8 tak terpetakan = 214",
+     monthNoteDefault:"Rincian per desa belum ada untuk bulan ini."},
     {id:"pbmkjp", name:"Pelayanan KB — PB MKJP", unit:"akseptor",
      source:"Sumber: Register Pelayanan KB SIGA",
      months:{sep:null, okt:null, nov:null, des:[0,0,0,0,0,0,0,0,0,1,0,0]},
@@ -835,7 +858,8 @@
                 okt:"Total kecamatan: 3 akseptor MKJP. Rincian per desa belum ada.",
                 nov:"Total kecamatan: 0 akseptor MKJP. Rincian per desa belum ada."},
      accum:[6,1,11,1,1,7,2,3,1,7,1,4], accumLabel:"Akumulasi Jan–Des 2026",
-     accumNote:"Terpetakan 45 + 2 tak terpetakan = 47"},
+     accumNote:"Terpetakan 45 + 2 tak terpetakan = 47",
+     monthNoteDefault:"Rincian per desa belum ada untuk bulan ini."},
     {id:"kbpp", name:"Pelayanan KB — KBPP (Pascapersalinan)", unit:"akseptor",
      source:"Sumber: Register Pelayanan KB SIGA",
      months:{sep:null, okt:null, nov:null, des:[0,1,2,4,2,0,2,0,0,1,0,0]},
@@ -843,82 +867,140 @@
                 okt:"Total kecamatan: 13 akseptor KBPP. Rincian per desa belum ada.",
                 nov:"Total kecamatan: 0 akseptor KBPP. Rincian per desa belum ada."},
      accum:[10,6,22,11,9,20,12,13,6,14,13,13], accumLabel:"Akumulasi Jan–Des 2026",
-     accumNote:"Terpetakan 149 + 6 tak terpetakan = 155"},
+     accumNote:"Terpetakan 149 + 6 tak terpetakan = 155",
+     monthNoteDefault:"Rincian per desa belum ada untuk bulan ini."},
     {id:"1.1", name:"1.1 BKB Hadir", unit:"keluarga",
      source:"Sumber: Tabel 3B kol. 7",
-     months:{sep:[60,27,22,26,29,21,34,34,43,18,25,42],
+     months:{jan:[14,21,18,17,14,20,28,27,28,18,13,23],
+             feb:[16,21,17,18,15,19,33,26,37,24,13,17],
+             mar:[17,17,14,14,14,20,34,26,38,23,13,30],
+             apr:[15,20,21,22,15,26,34,26,35,24,13,51],
+             mei:[18,19,18,19,16,21,30,26,38,21,12,39],
+             jun:[43,19,23,26,17,19,35,25,37,17,13,40],
+             jul:[43,18,23,28,17,22,33,28,38,21,13,42],
+             agu:[45,27,23,27,17,21,34,27,36,17,14,40],
+             sep:[60,27,22,26,29,21,34,34,43,18,25,42],
              okt:[60,31,26,31,29,21,34,32,20,1,28,43],
              nov:[54,23,22,26,25,17,33,42,36,20,24,43], des:null}},
     {id:"1.2", name:"1.2 BKL Hadir", unit:"keluarga",
      source:"Sumber: Tabel 5A kol. 16",
-     months:{sep:[43,19,15,19,24,21,36,31,36,19,20,22],
+     months:{jan:[5,22,12,10,7,19,20,10,23,16,7,21],
+             feb:[5,22,11,14,7,19,20,10,23,16,7,18],
+             mar:[5,22,17,20,7,16,20,10,23,17,7,20],
+             apr:[5,9,10,10,7,23,20,10,23,17,7,20],
+             mei:[13,9,10,10,9,21,20,10,23,18,7,22],
+             jun:[43,7,10,8,24,21,20,19,30,17,20,22],
+             jul:[43,13,12,14,24,21,36,33,36,19,20,22],
+             agu:[43,21,23,22,24,21,36,33,36,18,20,20],
+             sep:[43,19,15,19,24,21,36,31,36,19,20,22],
              okt:[43,17,13,14,25,21,36,33,36,19,20,23],
              nov:[43,21,23,28,25,21,36,33,36,21,20,23], des:null}},
     {id:"1.3", name:"1.3 UPPKA Hadir", unit:"keluarga",
      source:"Sumber: Tabel 6B kol. 7",
-     months:{sep:[3,9,12,10,6,4,6,9,3,5,2,5],
+     months:{jan:[3,23,13,13,6,4,6,3,3,5,3,5],
+             feb:[3,23,8,23,6,4,6,9,3,5,3,5],
+             mar:[3,8,10,10,6,4,6,9,3,5,3,5],
+             apr:[3,8,10,10,6,4,6,9,3,5,3,5],
+             mei:[3,8,10,10,6,4,6,9,4,5,3,5],
+             jun:[3,11,9,7,6,4,6,9,3,5,2,5],
+             jul:[3,8,10,8,5,4,6,9,3,5,2,5],
+             agu:[3,14,14,21,6,4,6,9,3,4,2,4],
+             sep:[3,9,12,10,6,4,6,9,3,5,2,5],
              okt:[3,9,9,10,6,4,6,9,3,5,3,5],
              nov:[3,14,15,14,6,4,6,9,3,5,2,5], des:null}},
     {id:"12.2", name:"12.2 BKR Hadir", unit:"keluarga",
      source:"Sumber: Tabel 4A kol. 13",
-     months:{sep:[24,15,18,16,19,20,25,29,26,21,19,19],
+     months:{jan:[25,8,3,6,19,23,29,24,24,19,22,16],
+             feb:[25,25,23,6,16,20,28,24,24,20,21,17],
+             mar:[17,21,19,19,17,18,28,24,24,16,22,17],
+             apr:[24,8,9,9,17,24,28,24,24,23,22,21],
+             mei:[25,8,9,9,19,24,28,24,24,23,22,25],
+             jun:[24,8,11,10,19,21,25,24,22,21,19,24],
+             jul:[22,12,15,15,19,21,25,24,22,22,19,24],
+             agu:[24,23,26,26,19,21,25,24,22,22,19,24],
+             sep:[24,15,18,16,19,20,25,29,26,21,19,19],
              okt:[25,15,16,14,22,24,25,29,26,22,22,25],
              nov:[14,52,39,48,19,24,25,29,26,24,19,25], des:null}},
     {id:"12.3", name:"12.3 Pertemuan PIK Remaja", unit:"pertemuan",
      source:"Sumber: Tabel 7A kol. 8",
-     months:{sep:[1,1,1,1,1,1,1,1,1,1,1,1], okt:[1,1,1,1,1,1,1,1,1,1,1,1],
-             nov:[1,1,1,1,1,1,1,1,1,1,1,1], des:null}},
+     months:sameMonths([1,1,1,1,1,1,1,1,1,1,1,1])},
     {id:"12.4", name:"12.4 Remaja Hadir PIK Remaja", unit:"remaja",
      source:"Sumber: Tabel 7A kol. 9",
-     months:{sep:[10,11,9,9,12,4,9,8,11,5,10,5],
+     months:{jan:[10,13,12,12,12,8,11,9,8,6,11,8],
+             feb:[9,16,14,15,10,8,11,11,11,7,12,5],
+             mar:[15,13,14,8,12,7,7,7,7,5,10,9],
+             apr:[10,8,9,9,11,8,7,8,9,7,10,7],
+             mei:[12,12,13,9,13,10,9,11,9,10,10,12],
+             jun:[11,11,11,9,12,7,10,11,8,8,10,10],
+             jul:[12,13,15,14,13,5,13,11,9,6,13,6],
+             agu:[10,14,15,13,12,4,9,10,9,6,11,7],
+             sep:[10,11,9,9,12,4,9,8,11,5,10,5],
              okt:[8,15,14,13,10,6,10,11,9,5,10,5],
              nov:[8,15,14,13,10,6,9,9,11,5,10,7], des:null}},
     {id:"15.2", name:"15.2 Baduta 1000 HPK", unit:"keluarga",
      source:"Sumber: Tabel 3D kol. 4",
-     months:{sep:[0,0,0,0,0,0,0,2,2,0,0,0], okt:[0,0,0,0,0,0,3,0,0,0,0,0],
+     months:{jan:[0,0,0,0,0,0,0,0,0,0,0,0], feb:[0,0,0,0,0,0,0,0,0,0,0,0],
+             mar:[0,0,0,0,0,1,2,1,0,0,0,0], apr:[0,0,0,0,0,0,0,2,0,0,0,0],
+             mei:[0,0,0,0,0,0,0,2,0,0,0,0], jun:[0,0,0,0,0,0,5,3,0,0,0,0],
+             jul:[0,0,0,0,0,0,0,0,6,0,0,0], agu:[0,0,0,0,0,0,0,0,0,0,0,0],
+             sep:[0,0,0,0,0,0,0,2,2,0,0,0], okt:[0,0,0,0,0,0,3,0,0,0,0,0],
              nov:[0,0,0,0,0,0,0,0,0,0,0,0], des:null}},
     {id:"16.1", name:"16.1 KB Aktif MKJP", unit:"peserta",
      source:"Sumber: Tabel 11", stock:true,
-     months:{sep:[39,31,31,14,23,30,53,27,20,13,10,45],
+     months:{jan:[43,37,34,10,34,40,46,26,17,22,8,57],
+             feb:[43,37,36,12,38,45,47,32,17,22,11,54],
+             mar:[43,35,36,12,39,44,48,32,18,22,12,54],
+             apr:[42,35,34,13,36,41,47,30,18,18,12,52],
+             mei:[45,37,37,14,37,41,47,34,19,18,11,54],
+             jun:[42,35,32,14,20,37,49,36,21,12,9,50],
+             jul:[41,32,30,13,18,35,49,29,20,12,9,46],
+             agu:[41,32,31,14,18,34,49,28,20,14,9,46],
+             sep:[39,31,31,14,23,30,53,27,20,13,10,45],
              okt:[38,30,32,14,23,30,51,27,18,14,8,44],
              nov:[38,30,32,14,25,29,49,27,18,24,8,46], des:null}},
     {id:"16.2", name:"16.2 KB Aktif Non-MKJP", unit:"peserta",
      source:"Sumber: Tabel 11", stock:true,
-     months:{sep:[234,106,95,95,121,89,183,133,110,69,71,173],
+     months:{jan:[255,102,109,104,106,91,175,129,124,72,98,147],
+             feb:[255,101,104,100,105,85,176,125,124,72,99,146],
+             mar:[255,105,108,102,103,88,175,124,120,72,96,146],
+             apr:[256,109,111,102,109,91,176,127,123,77,97,155],
+             mei:[252,108,111,103,108,96,177,126,121,81,98,159],
+             jun:[235,104,96,99,122,89,179,138,114,72,72,173],
+             jul:[235,101,84,96,121,83,180,138,112,73,68,174],
+             agu:[233,103,93,94,122,83,181,134,111,66,68,169],
+             sep:[234,106,95,95,121,89,183,133,110,69,71,173],
              okt:[235,106,95,95,120,90,181,132,112,71,69,168],
              nov:[236,106,98,95,118,89,182,133,114,56,75,164], des:null}},
     {id:"12.1", name:"12.1 PIK/BKR Difasilitasi", unit:"kelompok",
      source:"Sumber: Tabel 4B kol. 7 + Tabel 7C kol. 7", distinct:true,
-     months:{sep:[0,0,1,0,0,1,0,0,0,0,0,1], okt:[0,0,1,0,0,1,0,0,0,0,0,1],
-             nov:[0,0,1,0,0,1,0,0,0,0,0,1], des:null},
+     months:sameMonths([0,0,1,0,0,1,0,0,0,0,0,1]),
      accumNote:"3 kelompok berbeda"},
     {id:"10.3", name:"10.3 Ketahanan Keluarga Lansia", unit:"capaian",
      source:"Sumber: Tabel 5B",
-     months:{sep:[0,0,0,0,0,0,0,0,0,0,0,0], okt:[0,0,0,0,0,0,0,0,0,0,0,0],
-             nov:[0,0,0,0,0,0,0,0,0,0,0,0], des:null},
-     note:"0 di Sep–Nov"},
+     months:sameMonths([0,0,0,0,0,0,0,0,0,0,0,0]),
+     note:"0 di Jan–Nov"},
     {id:"10.2", name:"10.2 Pelaporan DALLAP", unit:"% desa lapor",
      source:"Sumber: Tabel 1", pctUnit:true,
-     months:{sep:[100,100,100,100,100,100,100,100,100,100,100,100],
-             okt:[100,100,100,100,100,100,100,100,100,100,100,100],
-             nov:[100,100,100,100,100,100,100,100,100,100,100,100], des:null},
-     },
+     months:sameMonths([100,100,100,100,100,100,100,100,100,100,100,100])},
     {id:"10.1", name:"10.1 Pelaporan YANKB", kecamatanOnly:true}
   ];
 
   function accumValues(ind){
     if(ind.accum) return ind.accum;
+    // Stok (KB Aktif), kelompok berbeda (12.1), dan % lapor (10.2)
+    // tidak dijumlahkan antarbulan — akumulasi = posisi November.
     if(ind.stock || ind.distinct || ind.pctUnit) return ind.months.nov;
     return DESA.map(function(_, i){
-      return ind.months.sep[i] + ind.months.okt[i] + ind.months.nov[i];
+      return MONTH_KEYS.reduce(function(a, k){
+        return a + (ind.months[k] ? ind.months[k][i] : 0);
+      }, 0);
     });
   }
   function accumLabel(ind){
     if(ind.accumLabel) return ind.accumLabel;
     if(ind.stock) return "Posisi Nov 2026";
-    if(ind.distinct) return "Akumulasi Sep–Nov 2026";
-    if(ind.pctUnit) return "Sep–Nov 2026";
-    return "Akumulasi Sep–Nov 2026";
+    if(ind.pctUnit) return "Jan–Nov 2026";
+    return "Akumulasi Jan–Nov 2026";
   }
 
   // Target SKP 2026 Billy: target per PKB untuk 3 desa binaannya
@@ -973,13 +1055,31 @@
 
       if(ind.kecamatanOnly){
         titleEl.textContent = ind.name + " — angka kecamatan";
-        subEl.textContent = "Sumber: YANKB Tabel 1 · per faskes · Target 95%";
+        subEl.textContent = "Sumber: YANKB Tabel 1 · per faskes · Target 95% · Jan–Nov 2026";
         summaryEl.innerHTML = "";
         pkbSummaryEl.innerHTML = "";
+        // 1 faskes: Puskesmas Rantau Panjang. Jan tidak ada data,
+        // Mar tidak ada laporan, Nov tidak lapor.
+        var yankb = [
+          ["Januari 2026", "—", "tidak ada data"],
+          ["Februari 2026", "100%", ""],
+          ["Maret 2026", "—", "tidak ada laporan"],
+          ["April 2026", "100%", ""],
+          ["Mei 2026", "100%", ""],
+          ["Juni 2026", "100%", ""],
+          ["Juli 2026", "100%", ""],
+          ["Agustus 2026", "100%", ""],
+          ["September 2026", "100%", ""],
+          ["Oktober 2026", "100%", ""],
+          ["November 2026", "0%", "tidak lapor"]
+        ];
         bodyEl.innerHTML = '<div class="yankb-grid">'
-          + '<div><span class="y-num">100%</span><span class="y-lbl">September 2026</span></div>'
-          + '<div><span class="y-num">100%</span><span class="y-lbl">Oktober 2026</span></div>'
-          + '<div><span class="y-num">0%</span><span class="y-lbl">November 2026 · tidak lapor</span></div>'
+          + yankb.map(function(y){
+              var tone = y[1] === "0%" ? ' style="color:var(--red)"'
+                : y[1] === "—" ? ' style="color:var(--muted)"' : "";
+              return '<div><span class="y-num"' + tone + ">" + y[1] + "</span>"
+                + '<span class="y-lbl">' + y[0] + (y[2] ? " · " + y[2] : "") + "</span></div>";
+            }).join("")
           + "</div>";
         return;
       }
@@ -996,6 +1096,7 @@
 
       if(!values){
         var note = (ind.monthNote && ind.monthNote[monthSelect.value])
+          || ind.monthNoteDefault
           || "Belum ada data " + period + ".";
         subEl.textContent = ind.source || "";
         summaryEl.innerHTML = "";
@@ -1104,10 +1205,7 @@
     "gati":          {title:"Edukasi GATI — capaian per desa", unit:"hadir",
                       source:"Sumber: Portal GATI, data 7 Des 2026",
                       months:{sep:null, okt:null, nov:null, des:null},
-                      monthNote:{sep:"Rincian bulanan per desa belum ada. Total 2026: 403 hadir dari 35 kegiatan disetujui.",
-                                 okt:"Rincian bulanan per desa belum ada. Total 2026: 403 hadir dari 35 kegiatan disetujui.",
-                                 nov:"Rincian bulanan per desa belum ada. Total 2026: 403 hadir dari 35 kegiatan disetujui.",
-                                 des:"Rincian bulanan per desa belum ada. Total 2026: 403 hadir dari 35 kegiatan disetujui."},
+                      monthNoteDefault:"Rincian bulanan per desa belum ada. Total 2026: 403 hadir dari 35 kegiatan disetujui.",
                       accum:[3,0,243,0,11,13,14,41,15,39,4,20],
                       extra:[1,0,8,0,1,3,4,6,3,6,1,2],
                       yearLabel:"Tahunan — hadir 2026, 35 kegiatan disetujui",
@@ -1118,29 +1216,38 @@
     "baduta":        {title:"Baduta 1000 HPK — capaian per desa", siga:"15.2"},
     "bkr":           {title:"BKR — capaian per desa", unit:"kelompok difasilitasi",
                       source:"Sumber: Tabel 4B kol. 7",
-                      months:{sep:[0,0,0,0,0,1,0,0,0,0,0,1],
-                              okt:[0,0,0,0,0,1,0,0,0,0,0,1],
-                              nov:[0,0,0,0,0,1,0,0,0,0,0,1], des:null},
+                      months:sameMonths([0,0,0,0,0,1,0,0,0,0,0,1]),
                       accum:[0,0,0,0,0,1,0,0,0,0,0,1],
                       accumNote:"2 kelompok berbeda: BKR Sejangko I & Arisan Deras"},
     "pikr":          {title:"PIK-R — capaian per desa", unit:"kelompok difasilitasi",
                       source:"Sumber: Tabel 7C kol. 7",
-                      months:{sep:[0,0,1,0,0,0,0,0,0,0,0,0],
-                              okt:[0,0,1,0,0,0,0,0,0,0,0,0],
-                              nov:[0,0,1,0,0,0,0,0,0,0,0,0], des:null},
+                      months:sameMonths([0,0,1,0,0,0,0,0,0,0,0,0]),
                       accum:[0,0,1,0,0,0,0,0,0,0,0,0],
                       accumNote:"1 kelompok: PIK Rantau Panjang Ilir"},
     "uppka":         {title:"UPPKA Melapor di SIGA — capaian per desa", unit:"kelompok melapor",
                       source:"Sumber: Tabel 6B",
-                      months:{sep:[1,1,1,1,1,1,1,1,1,1,1,1],
-                              okt:[1,1,1,1,1,1,1,1,1,1,1,1],
-                              nov:[1,1,1,1,1,1,1,1,1,1,1,1], des:null},
+                      months:sameMonths([1,1,1,1,1,1,1,1,1,1,1,1]),
                       accum:[1,1,1,1,1,1,1,1,1,1,1,1],
-                      accumNote:"12 kelompok berbeda (1 per desa), melapor tiap bulan Sep–Nov"},
-    "kader-pjp":     {title:"Kader BKL Terlatih PJP — capaian per desa",
-                      empty:"Belum ada data. Target 13 dari 64 kader."},
-    "satyagatra":    {title:"Satyagatra — capaian per desa",
-                      empty:"Belum ada data. Target 73 klien terlayani."},
+                      accumNote:"12 kelompok berbeda (1 per desa), melapor tiap bulan Jan–Nov"},
+    "kader-pjp":     {title:"Kader BKL Terlatih PJP — capaian per desa", unit:"kader terlatih PJP",
+                      source:"Sumber: Tabel 10C Tahunan 2026 kol. 12",
+                      months:{jan:null, feb:null, mar:null, apr:null, mei:null, jun:null,
+                              jul:null, agu:null, sep:null, okt:null, nov:null, des:null},
+                      monthNoteDefault:"Data tahunan 2026 dari Tabel 10C — tidak ada rincian bulanan. Lihat mode Tahunan.",
+                      accum:[4,2,2,2,2,2,2,3,1,2,2,2],
+                      yearLabel:"Tahunan 2026 — kader pernah ikut pelatihan Pendampingan PJP",
+                      accumNote:"26 kader terlatih PJP · target 13 (200% tercapai) · dari 64 kader BKL, 30 belum dilatih"},
+    "satyagatra":    {title:"Satyagatra — capaian per desa", unit:"klien",
+                      source:"Sumber: Tabel 8 kol. 6",
+                      months:{jan:[0,0,3,0,0,0,0,0,0,0,0,0], feb:[0,0,4,0,0,0,0,0,0,0,0,0],
+                              mar:[0,0,4,0,0,0,0,0,0,0,0,0], apr:[0,0,1,0,0,0,0,0,0,0,0,0],
+                              mei:[0,0,2,0,0,0,0,0,0,0,0,0], jun:[0,0,5,0,0,0,0,0,0,0,0,0],
+                              jul:[0,0,17,0,0,0,0,0,0,0,0,0], agu:[0,0,8,0,0,0,0,0,0,0,0,0],
+                              sep:[0,0,6,0,0,0,0,0,0,0,0,0], okt:[0,0,5,0,0,0,0,0,0,0,0,0],
+                              nov:[0,0,7,0,0,0,0,0,0,0,0,0], des:null},
+                      accum:[0,0,62,0,0,0,0,0,0,0,0,0],
+                      yearLabel:"Tahunan — akumulasi Jan–Nov 2026",
+                      accumNote:"62 klien · target kecamatan 73 klien (85%) · 1 PPKS di Rantau Panjang Ilir"},
     "sidaya":        {title:"Pemeriksaan Sekolah Lansia — capaian per desa",
                       empty:"Belum ada data per desa. Pemeriksaan 14 dari 69 (SIDAYA, 12 Jun 2026); Sekolah Lansia 1 di Ketapang I; siswa Sekolah Lansia belum ada data."},
     "kie":           {title:"KIE — capaian per desa",
@@ -1163,6 +1270,14 @@
       + "</div>"
       + '<div class="chart-selects"><label>Bulan'
       + '<select id="kecMonth" aria-label="Pilih bulan">'
+      + '<option value="jan">Januari 2026</option>'
+      + '<option value="feb">Februari 2026</option>'
+      + '<option value="mar">Maret 2026</option>'
+      + '<option value="apr">April 2026</option>'
+      + '<option value="mei">Mei 2026</option>'
+      + '<option value="jun">Juni 2026</option>'
+      + '<option value="jul">Juli 2026</option>'
+      + '<option value="agu">Agustus 2026</option>'
       + '<option value="sep">September 2026</option>'
       + '<option value="okt">Oktober 2026</option>'
       + '<option value="nov" selected>November 2026</option>'
@@ -1196,10 +1311,11 @@
       var ind = SIGA_IND.filter(function(x){ return x.id === entry.siga; })[0];
       return {title:entry.title, unit:ind.unit, source:ind.source,
               months:ind.months, monthNote:ind.monthNote,
+              monthNoteDefault:ind.monthNoteDefault,
               accum:accumValues(ind), accumNote:ind.accumNote,
               yearLabel: ind.accumLabel ? "Tahunan — " + ind.accumLabel.charAt(0).toLowerCase() + ind.accumLabel.slice(1)
                          : ind.stock ? "Tahunan — posisi Nov 2026 (stok peserta, bukan penjumlahan bulan)"
-                         : "Tahunan — akumulasi Sep–Nov 2026, Jan–Agu menyusul"};
+                         : "Tahunan — akumulasi Jan–Nov 2026"};
     }
 
     function render(){
@@ -1212,7 +1328,7 @@
 
       if(entry.empty){
         subEl.textContent = mode === "year"
-          ? "Tahunan — akumulasi Sep–Nov 2026, Jan–Agu menyusul"
+          ? "Tahunan"
           : "Bulanan — " + MONTHS[month];
         summaryEl.innerHTML = "";
         legendEl.style.display = "none";
@@ -1224,7 +1340,7 @@
       var values, period;
       if(mode === "year"){
         values = entry.accum;
-        period = entry.yearLabel || "Tahunan — akumulasi Sep–Nov 2026, Jan–Agu menyusul";
+        period = entry.yearLabel || "Tahunan — akumulasi Jan–Nov 2026";
       } else {
         values = entry.months[month];
         period = "Bulanan — " + MONTHS[month];
@@ -1235,6 +1351,7 @@
 
       if(!values){
         var note = (entry.monthNote && entry.monthNote[month])
+          || entry.monthNoteDefault
           || "Belum ada data " + MONTHS[month] + ".";
         summaryEl.innerHTML = "";
         legendEl.style.display = "none";
