@@ -60,7 +60,7 @@
   /* ---------- Header ---------- */
   header.hero{
     background:linear-gradient(135deg,var(--navy2),var(--navy) 55%,#0b5e63);
-    color:#fff; padding:20px 0 18px; margin-bottom:14px; text-align:center;
+    color:#fff; padding:20px 0 18px; margin-bottom:0; text-align:center;
   }
   .hero .wrap{padding-bottom:0}
   .hero .kicker{font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#9fd8d2;margin:0 0 5px}
@@ -188,16 +188,9 @@
 
   /* ---------- Filter ---------- */
   .toolbar{
-    position:sticky;top:0;z-index:5;background:var(--bg);
-    padding:8px 0;margin-bottom:2px;
+    padding:2px 0 6px;margin-bottom:2px;
   }
   .toolbar-inner{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
-  .search{flex:1 1 240px;position:relative}
-  .search input{
-    width:100%;min-height:38px;border:1px solid var(--line);border-radius:12px;
-    background:var(--surface);color:var(--ink);padding:8px 12px;font:inherit;font-size:13.5px;
-  }
-  .search input:focus{outline:2px solid var(--teal);outline-offset:1px}
   .chips{display:flex;gap:6px;flex-wrap:wrap}
   .chip{
     border:1px solid var(--line);background:var(--surface);color:var(--muted);
@@ -224,7 +217,7 @@
   .mod-meta b{color:var(--ink);font-weight:700}
   .rows{padding:4px 8px 8px}
   .irow{
-    display:grid;grid-template-columns:minmax(0,1fr) 80px 110px;gap:8px;align-items:center;
+    display:grid;grid-template-columns:minmax(0,1fr) 80px 134px;gap:8px;align-items:center;
     padding:7px 6px;border-bottom:1px solid var(--line);
   }
   .irow:last-child{border-bottom:none}
@@ -277,13 +270,59 @@
     .mod-chart .chart-row{grid-template-columns:104px minmax(0,1fr)}
   }
 
-  /* ---------- Hero actions ---------- */
-  .hero-actions{display:flex;flex-wrap:wrap;gap:7px;margin-top:10px;justify-content:center}
-  .hero-actions a{
-    display:inline-flex;align-items:center;min-height:36px;padding:7px 13px;border-radius:999px;
-    background:#fff;color:var(--navy2);text-decoration:none;font-size:12.5px;font-weight:800;
+  /* ---------- Sub menu ---------- */
+  .menubar{
+    position:sticky;top:0;z-index:20;background:var(--surface);
+    border-bottom:1px solid var(--line);
+    box-shadow:0 6px 18px rgba(15,58,92,.08);
   }
-  .hero-actions a + a{background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.35)}
+  .menubar-inner{
+    max-width:1240px;margin:0 auto;padding:8px 16px;
+    display:flex;align-items:center;gap:8px;
+  }
+  .menu-tabs{
+    position:relative;flex:1;min-width:0;display:flex;gap:4px;
+    overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;
+    padding:2px;
+  }
+  .menu-tabs::-webkit-scrollbar{display:none}
+  .menu-tab{
+    flex:none;border:1px solid transparent;background:transparent;
+    color:var(--muted);border-radius:999px;padding:7px 10px;
+    font-size:13px;font-weight:700;min-height:38px;white-space:nowrap;
+  }
+  /* Menu di tengah saat muat; margin otomatis menyusut saat
+     baris menu lebih lebar dari layar (HP) sehingga bisa digeser. */
+  .menu-tab:first-child{margin-left:auto}
+  .menu-tab:last-child{margin-right:auto}
+  .menu-tab:hover{color:var(--ink);background:var(--surface2)}
+  .menu-tab[aria-selected="true"]{background:var(--navy);border-color:var(--navy);color:#fff}
+  @media (prefers-color-scheme:dark){
+    .menu-tab[aria-selected="true"]{background:#1b5a8a;border-color:#1b5a8a}
+  }
+  .menu-tab:focus-visible,.search-btn:focus-visible,.search-close:focus-visible{
+    outline:2px solid var(--teal);outline-offset:2px;
+  }
+  .search-btn,.search-close{
+    flex:none;width:38px;height:38px;min-height:38px;border-radius:999px;
+    border:1px solid var(--line);background:var(--surface2);color:var(--muted);
+    display:grid;place-items:center;padding:0;font-weight:800;
+  }
+  .search-btn:hover,.search-close:hover{color:var(--ink);border-color:var(--teal)}
+  .search-field{display:none;flex:1;min-width:0;align-items:center;gap:8px}
+  .menubar.searching .menu-tabs,.menubar.searching .search-btn{display:none}
+  .menubar.searching .search-field{display:flex}
+  .search-field input{
+    flex:1;min-width:0;min-height:38px;border:1px solid var(--line);
+    border-radius:999px;background:var(--surface2);color:var(--ink);
+    padding:8px 14px;font:inherit;font-size:13.5px;
+  }
+  .search-field input:focus{outline:2px solid var(--teal);outline-offset:1px}
+  main.wrap{padding-top:14px}
+  .menu-panel[hidden],#panel-search[hidden]{display:none}
+  .menu-panel:focus:not(:focus-visible){outline:none}
+  .portal-slot{max-width:920px;margin:0 auto 18px}
+  #panel-search{margin-bottom:18px}
 
   /* ---------- Grafik batang per desa ---------- */
   .desa-summary{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 9px}
@@ -511,16 +550,36 @@
       <span>12 desa binaan</span>
       <span>Periode SKP 2026</span>
     </div>
-    <nav class="hero-actions" aria-label="Lompat ke bagian dashboard">
-      <a href="#sorotan">Capaian kecamatan</a>
-      <a href="#per-desa">Grafik per desa</a>
-      <a href="#portal">Portal &amp; indikator</a>
-      <a href="#pkb">PKB &amp; desa binaan</a>
-    </nav>
   </div>
 </header>
 
+<nav class="menubar" id="menubar" aria-label="Menu dashboard">
+  <div class="menubar-inner">
+    <div class="menu-tabs" id="menuTabs" role="tablist" aria-label="Pilih menu">
+      <button type="button" class="menu-tab" role="tab" id="tab-capaian" data-menu="capaian" aria-selected="true" aria-controls="panel-capaian" tabindex="0">Capaian Kecamatan</button>
+      <button type="button" class="menu-tab" role="tab" id="tab-siga" data-menu="siga" aria-selected="false" aria-controls="panel-siga" tabindex="-1">SIGA</button>
+      <button type="button" class="menu-tab" role="tab" id="tab-sirika" data-menu="sirika" aria-selected="false" aria-controls="panel-sirika" tabindex="-1">SIRIKA-SIGA</button>
+      <button type="button" class="menu-tab" role="tab" id="tab-gati" data-menu="gati" aria-selected="false" aria-controls="panel-gati" tabindex="-1">GATI</button>
+      <button type="button" class="menu-tab" role="tab" id="tab-sigenting" data-menu="sigenting" aria-selected="false" aria-controls="panel-sigenting" tabindex="-1">SIGENTING</button>
+      <button type="button" class="menu-tab" role="tab" id="tab-sidaya" data-menu="sidaya" aria-selected="false" aria-controls="panel-sidaya" tabindex="-1">SIDAYA</button>
+      <button type="button" class="menu-tab" role="tab" id="tab-kampungkb" data-menu="kampungkb" aria-selected="false" aria-controls="panel-kampungkb" tabindex="-1">Website Kampung KB</button>
+      <button type="button" class="menu-tab" role="tab" id="tab-rumahdataku" data-menu="rumahdataku" aria-selected="false" aria-controls="panel-rumahdataku" tabindex="-1">Website Rumah Dataku</button>
+      <button type="button" class="menu-tab" role="tab" id="tab-simonev" data-menu="simonev" aria-selected="false" aria-controls="panel-simonev" tabindex="-1">SIMONEV PENDUK</button>
+      <button type="button" class="menu-tab" role="tab" id="tab-manual" data-menu="manual" aria-selected="false" aria-controls="panel-manual" tabindex="-1">Manual</button>
+    </div>
+    <div class="search-field" id="searchField">
+      <input id="search" type="search" placeholder="Cari indikator, kode SKP, atau portal…" aria-label="Cari indikator">
+      <button type="button" class="search-close" id="searchClose" aria-label="Tutup pencarian">✕</button>
+    </div>
+    <button type="button" class="search-btn" id="searchBtn" aria-label="Cari indikator" aria-expanded="false">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><line x1="16.5" y1="16.5" x2="21" y2="21"></line></svg>
+    </button>
+  </div>
+</nav>
+
 <main class="wrap">
+
+  <div class="menu-panel" id="panel-capaian" role="tabpanel" aria-labelledby="tab-capaian" tabindex="0">
 
   <div class="stats">
     <div class="stat"><div class="num">38</div><div class="lbl">indikator SKP 2026</div></div>
@@ -745,6 +804,50 @@
     <p class="count-line">Tabel 2 Desember: 0/12 desa lapor (10 Des 2026).</p>
   </section>
 
+  <section aria-labelledby="status-lapor-title" id="status-lapor">
+    <div class="sec-head">
+      <h2 id="status-lapor-title">Status Lapor Desa</h2>
+      <p>Desa yang sudah/belum lapor per modul · pilih bulan untuk memantau yang belum lapor</p>
+    </div>
+    <div class="chart-card lapor-card">
+      <div class="lapor-inner">
+        <div class="lapor-controls">
+          <label>Bulan
+            <select id="laporMonth" aria-label="Pilih bulan status lapor">
+              <option value="jan">Januari 2026</option>
+              <option value="feb">Februari 2026</option>
+              <option value="mar">Maret 2026</option>
+              <option value="apr">April 2026</option>
+              <option value="mei">Mei 2026</option>
+              <option value="jun">Juni 2026</option>
+              <option value="jul">Juli 2026</option>
+              <option value="agu">Agustus 2026</option>
+              <option value="sep">September 2026</option>
+              <option value="okt">Oktober 2026</option>
+              <option value="nov">November 2026</option>
+              <option value="des" selected>Desember 2026</option>
+            </select>
+          </label>
+          <div class="lapor-legend" aria-label="Keterangan tanda status lapor">
+            <span><i class="ok" aria-hidden="true">✓</i> Sudah lapor</span>
+            <span><i class="bad" aria-hidden="true">✕</i> Belum lapor</span>
+            <span><i class="none" aria-hidden="true">–</i> Belum ada data</span>
+          </div>
+        </div>
+        <div class="lapor-summary" id="laporSummary" aria-label="Ringkasan desa lapor per modul"></div>
+        <div class="lapor-belum" id="laporBelum" aria-live="polite"></div>
+        <div class="lapor-table-wrap">
+          <table class="lapor-table" id="laporTable" aria-label="Matriks status lapor 12 desa per modul"></table>
+        </div>
+        <p class="lapor-source">Status lapor dari SIGA: PPKBD Tabel 2, BKB Tabel 3B, BKR Tabel 4A, BKL Tabel 5A, UPPKA Tabel 6B, PIK R Tabel 7A (kolom yang lapor/pertemuan). Data snapshot per 11 Des 2026; laporan bulan berjalan biasanya masuk akhir bulan s.d. tanggal 10 bulan berikutnya.</p>
+      </div>
+    </div>
+  </section>
+
+  </div>
+
+  <div class="menu-panel" id="panel-siga" role="tabpanel" aria-labelledby="tab-siga" tabindex="0" hidden>
+
   <section aria-labelledby="per-desa-title" id="per-desa">
     <div class="sec-head">
       <h2 id="per-desa-title">Grafik capaian per desa — SIGA</h2>
@@ -799,56 +902,42 @@
     </div>
   </section>
 
-  <section aria-labelledby="status-lapor-title" id="status-lapor">
-    <div class="sec-head">
-      <h2 id="status-lapor-title">Status Lapor Desa</h2>
-      <p>Desa yang sudah/belum lapor per modul · pilih bulan untuk memantau yang belum lapor</p>
-    </div>
-    <div class="chart-card lapor-card">
-      <div class="lapor-inner">
-        <div class="lapor-controls">
-          <label>Bulan
-            <select id="laporMonth" aria-label="Pilih bulan status lapor">
-              <option value="jan">Januari 2026</option>
-              <option value="feb">Februari 2026</option>
-              <option value="mar">Maret 2026</option>
-              <option value="apr">April 2026</option>
-              <option value="mei">Mei 2026</option>
-              <option value="jun">Juni 2026</option>
-              <option value="jul">Juli 2026</option>
-              <option value="agu">Agustus 2026</option>
-              <option value="sep">September 2026</option>
-              <option value="okt">Oktober 2026</option>
-              <option value="nov">November 2026</option>
-              <option value="des" selected>Desember 2026</option>
-            </select>
-          </label>
-          <div class="lapor-legend" aria-label="Keterangan tanda status lapor">
-            <span><i class="ok" aria-hidden="true">✓</i> Sudah lapor</span>
-            <span><i class="bad" aria-hidden="true">✕</i> Belum lapor</span>
-            <span><i class="none" aria-hidden="true">–</i> Belum ada data</span>
-          </div>
-        </div>
-        <div class="lapor-summary" id="laporSummary" aria-label="Ringkasan desa lapor per modul"></div>
-        <div class="lapor-belum" id="laporBelum" aria-live="polite"></div>
-        <div class="lapor-table-wrap">
-          <table class="lapor-table" id="laporTable" aria-label="Matriks status lapor 12 desa per modul"></table>
-        </div>
-        <p class="lapor-source">Status lapor dari SIGA: PPKBD Tabel 2, BKB Tabel 3B, BKR Tabel 4A, BKL Tabel 5A, UPPKA Tabel 6B, PIK R Tabel 7A (kolom yang lapor/pertemuan). Data snapshot per 11 Des 2026; laporan bulan berjalan biasanya masuk akhir bulan s.d. tanggal 10 bulan berikutnya.</p>
-      </div>
-    </div>
-  </section>
+  </div>
 
-  <section aria-labelledby="portal">
+  <div class="menu-panel" id="panel-sirika" role="tabpanel" aria-labelledby="tab-sirika" tabindex="0" hidden>
+    <div class="portal-slot" data-module="sirika"></div>
+  </div>
+  <div class="menu-panel" id="panel-gati" role="tabpanel" aria-labelledby="tab-gati" tabindex="0" hidden>
+    <div class="portal-slot" data-module="gati"></div>
+  </div>
+  <div class="menu-panel" id="panel-sigenting" role="tabpanel" aria-labelledby="tab-sigenting" tabindex="0" hidden>
+    <div class="portal-slot" data-module="sigenting"></div>
+  </div>
+  <div class="menu-panel" id="panel-sidaya" role="tabpanel" aria-labelledby="tab-sidaya" tabindex="0" hidden>
+    <div class="portal-slot" data-module="sidaya"></div>
+  </div>
+  <div class="menu-panel" id="panel-kampungkb" role="tabpanel" aria-labelledby="tab-kampungkb" tabindex="0" hidden>
+    <div class="portal-slot" data-module="kampungkb"></div>
+  </div>
+  <div class="menu-panel" id="panel-rumahdataku" role="tabpanel" aria-labelledby="tab-rumahdataku" tabindex="0" hidden>
+    <div class="portal-slot" data-module="rumahdataku"></div>
+  </div>
+  <div class="menu-panel" id="panel-simonev" role="tabpanel" aria-labelledby="tab-simonev" tabindex="0" hidden>
+    <div class="portal-slot" data-module="simonev"></div>
+  </div>
+  <div class="menu-panel" id="panel-manual" role="tabpanel" aria-labelledby="tab-manual" tabindex="0" hidden>
+    <div class="portal-slot" data-module="manual"></div>
+  </div>
+
+
+  <div id="panel-search" hidden>
     <div class="sec-head">
-      <h2 id="portal">Capaian per portal &amp; laporan manual</h2>
+      <h2>Hasil pencarian indikator</h2>
+      <p>Capaian per portal &amp; laporan manual</p>
     </div>
 
     <div class="toolbar">
       <div class="toolbar-inner">
-        <div class="search">
-          <input id="search" type="search" placeholder="Cari indikator, kode SKP, atau portal…" aria-label="Cari indikator">
-        </div>
         <div class="chips" role="group" aria-label="Filter daftar">
           <button class="chip" data-filter="all" aria-pressed="true">Semua</button>
           <button class="chip" data-filter="data" aria-pressed="false">Ada data</button>
@@ -861,9 +950,9 @@
     <p class="count-line" id="countLine"></p>
     <div class="modules" id="modules"></div>
     <p class="empty-msg" id="emptyMsg">Tidak ada yang cocok.</p>
-  </section>
+  </div>
 
-  <section aria-labelledby="pkb">
+  <section aria-labelledby="pkb" id="pkb-section">
     <div class="sec-head">
       <h2 id="pkb">PKB &amp; desa binaan</h2>
     </div>
@@ -2365,9 +2454,9 @@
       + "</div>";
   }
 
-  // Modules
-  var modulesEl = document.getElementById("modules");
-  modulesEl.innerHTML = MODULES.map(function(m){
+  // Kartu portal dirender ke panel menu portalnya masing-masing;
+  // selama pencarian kartu dipindah ke grid hasil pencarian.
+  function moduleHtml(m){
     var link = m.url
       ? '<a class="portal-link" href="'+esc(m.url)+'" target="_blank" rel="noopener">Buka portal ↗</a>'
       : '<span class="pill none">Tanpa portal</span>';
@@ -2424,10 +2513,76 @@
       + '<div class="rows">'+rows+'</div>'
       + info
       + '</article>';
-  }).join("");
+  }
 
-  // Filter + search
+  var moduleEls = {}, moduleSlots = {};
+  MODULES.forEach(function(m){
+    var slot = document.querySelector('.portal-slot[data-module="' + m.id + '"]');
+    moduleSlots[m.id] = slot;
+    slot.innerHTML = moduleHtml(m);
+    moduleEls[m.id] = slot.firstElementChild;
+  });
+
+  // ---------- Sub menu & pencarian indikator ----------
+  // Menu: Capaian Kecamatan (tampilan depan), SIGA, lalu portal
+  // sesuai urutan PORTAL_ORDER. Pencarian (ikon kaca pembesar di
+  // bar menu) menampilkan hasil dari semua portal sekaligus.
+  var MENU_IDS = ["capaian", "siga", "sirika", "gati", "sigenting",
+                  "sidaya", "kampungkb", "rumahdataku", "simonev", "manual"];
+  var menubarEl = document.getElementById("menubar");
+  var tabsEl = document.getElementById("menuTabs");
+  var tabBtns = Array.prototype.slice.call(tabsEl.querySelectorAll(".menu-tab"));
+  var searchPanel = document.getElementById("panel-search");
+  var pkbSection = document.getElementById("pkb-section");
+  var mainEl = document.querySelector("main.wrap");
+  var activeMenu = "capaian";
+  var searching = false;
+
+  function reducedMotion(){
+    return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  }
+  function scrollToContent(){
+    var target = mainEl.getBoundingClientRect().top + window.scrollY
+      - menubarEl.offsetHeight;
+    if(window.scrollY > target + 4){
+      window.scrollTo({top: target, behavior: reducedMotion() ? "auto" : "smooth"});
+    }
+  }
+  function ensureTabVisible(tab){
+    var left = tab.offsetLeft, right = left + tab.offsetWidth;
+    var behavior = reducedMotion() ? "auto" : "smooth";
+    if(left < tabsEl.scrollLeft + 8){
+      tabsEl.scrollTo({left: Math.max(left - 8, 0), behavior: behavior});
+    } else if(right > tabsEl.scrollLeft + tabsEl.clientWidth - 8){
+      tabsEl.scrollTo({left: right - tabsEl.clientWidth + 8, behavior: behavior});
+    }
+  }
+  function showMenu(id, scroll){
+    if(MENU_IDS.indexOf(id) === -1) id = "capaian";
+    activeMenu = id;
+    searching = false;
+    MENU_IDS.forEach(function(mid){
+      document.getElementById("panel-" + mid).hidden = mid !== id;
+    });
+    searchPanel.hidden = true;
+    tabBtns.forEach(function(tab){
+      var sel = tab.dataset.menu === id;
+      tab.setAttribute("aria-selected", sel ? "true" : "false");
+      tab.tabIndex = sel ? 0 : -1;
+      if(sel) ensureTabVisible(tab);
+    });
+    // Kunci warna PKB hanya di menu yang grafiknya berwarna per PKB:
+    // Capaian Kecamatan (status lapor & panel per desa) dan SIGA.
+    pkbSection.hidden = !(id === "capaian" || id === "siga");
+    if(scroll !== false) scrollToContent();
+  }
+
+  // Pencarian + filter chip: kartu portal dipindah ke grid hasil
+  // pencarian selama mencari, lalu dikembalikan ke panel menunya.
   var searchEl = document.getElementById("search");
+  var searchBtn = document.getElementById("searchBtn");
+  var searchClose = document.getElementById("searchClose");
+  var modulesEl = document.getElementById("modules");
   var chips = Array.prototype.slice.call(document.querySelectorAll(".chip"));
   var countLine = document.getElementById("countLine");
   var emptyMsg = document.getElementById("emptyMsg");
@@ -2436,8 +2591,8 @@
   function applyFilter(){
     var q = searchEl.value.trim().toLowerCase();
     var visible = 0, total = 0;
-    Array.prototype.forEach.call(modulesEl.querySelectorAll(".module"), function(mod){
-      var modVisible = 0;
+    MODULES.forEach(function(m){
+      var mod = moduleEls[m.id], modVisible = 0;
       Array.prototype.forEach.call(mod.querySelectorAll(".irow"), function(row){
         total++;
         var ok = true;
@@ -2455,15 +2610,106 @@
     emptyMsg.style.display = visible ? "none" : "block";
   }
 
+  function enterSearch(){
+    if(searching){ applyFilter(); return; }
+    searching = true;
+    MENU_IDS.forEach(function(mid){
+      document.getElementById("panel-" + mid).hidden = true;
+    });
+    searchPanel.hidden = false;
+    pkbSection.hidden = true;
+    tabBtns.forEach(function(tab){ tab.setAttribute("aria-selected", "false"); });
+    MODULES.forEach(function(m){ modulesEl.appendChild(moduleEls[m.id]); });
+    applyFilter();
+    scrollToContent();
+  }
+  function exitSearch(){
+    if(!searching) return;
+    searching = false;
+    MODULES.forEach(function(m){
+      var mod = moduleEls[m.id];
+      mod.style.display = "";
+      Array.prototype.forEach.call(mod.querySelectorAll(".irow"), function(row){
+        row.style.display = "";
+      });
+      moduleSlots[m.id].appendChild(mod);
+    });
+    activeFilter = "all";
+    chips.forEach(function(c){
+      c.setAttribute("aria-pressed", c.dataset.filter === "all" ? "true" : "false");
+    });
+  }
+  function resetSearchField(){
+    menubarEl.classList.remove("searching");
+    searchBtn.setAttribute("aria-expanded", "false");
+    searchEl.value = "";
+    exitSearch();
+  }
+  function closeSearchField(){
+    var wasSearching = searching;
+    resetSearchField();
+    if(wasSearching) showMenu(activeMenu);
+  }
+
+  searchBtn.addEventListener("click", function(){
+    menubarEl.classList.add("searching");
+    searchBtn.setAttribute("aria-expanded", "true");
+    searchEl.focus();
+  });
+  searchClose.addEventListener("click", function(){
+    closeSearchField();
+    searchBtn.focus();
+  });
+  searchEl.addEventListener("input", function(){
+    if(searchEl.value.trim()) enterSearch();
+    else if(searching){ exitSearch(); showMenu(activeMenu, false); }
+  });
+  searchEl.addEventListener("keydown", function(e){
+    if(e.key === "Escape"){ closeSearchField(); searchBtn.focus(); }
+  });
   chips.forEach(function(chip){
     chip.addEventListener("click", function(){
       activeFilter = chip.dataset.filter;
-      chips.forEach(function(c){ c.setAttribute("aria-pressed", c === chip ? "true" : "false"); });
+      chips.forEach(function(c){
+        c.setAttribute("aria-pressed", c === chip ? "true" : "false");
+      });
       applyFilter();
     });
   });
-  searchEl.addEventListener("input", applyFilter);
-  applyFilter();
+
+  tabBtns.forEach(function(tab){
+    tab.addEventListener("click", function(){
+      var id = tab.dataset.menu;
+      if(location.hash !== "#" + id) location.hash = id;
+      else showMenu(id);
+    });
+  });
+  tabsEl.addEventListener("keydown", function(e){
+    var idx = tabBtns.indexOf(document.activeElement);
+    if(idx === -1) return;
+    var next = null;
+    if(e.key === "ArrowRight") next = (idx + 1) % tabBtns.length;
+    else if(e.key === "ArrowLeft") next = (idx - 1 + tabBtns.length) % tabBtns.length;
+    else if(e.key === "Home") next = 0;
+    else if(e.key === "End") next = tabBtns.length - 1;
+    if(next !== null){
+      e.preventDefault();
+      tabBtns[next].focus();
+      tabBtns[next].click();
+    }
+  });
+  window.addEventListener("hashchange", function(){
+    var id = location.hash.slice(1);
+    if(id === "") id = "capaian";
+    if(MENU_IDS.indexOf(id) !== -1){
+      resetSearchField();
+      showMenu(id);
+    }
+  });
+
+  // Menu awal: dari hash bila ada (mis. #siga), selain itu
+  // Capaian Kecamatan sebagai tampilan depan.
+  showMenu(location.hash.slice(1), false);
 
   // ---------- Panel Status Lapor Desa ----------
   // Snapshot SIGA per 11 Des 2026. Nilai: 1 = lapor, 0 = belum lapor,
