@@ -565,8 +565,8 @@
           <button type="button" id="modeAccum" aria-pressed="false">Akumulasi 1 tahun</button>
         </div>
         <div class="mode-toggle" role="group" aria-label="Urutan batang grafik">
-          <button type="button" id="sortKode" aria-pressed="true">Urutan kode SIGA</button>
-          <button type="button" id="sortBesar" aria-pressed="false">Terbesar dulu</button>
+          <button type="button" id="sortKode" aria-pressed="false">Urutan kode SIGA</button>
+          <button type="button" id="sortBesar" aria-pressed="true">Terbesar dulu</button>
         </div>
         <div class="chart-selects">
           <label>Indikator SIGA
@@ -940,7 +940,7 @@
     var monthSelect = document.getElementById("monthSelect");
     var sortKode = document.getElementById("sortKode");
     var sortBesar = document.getElementById("sortBesar");
-    var sort = "kode";
+    var sort = "besar"; // default: batang terbesar dulu; bisa beralih ke urutan kode SIGA
     var modeMonth = document.getElementById("modeMonth");
     var modeAccum = document.getElementById("modeAccum");
     var titleEl = document.getElementById("chartTitle");
@@ -1237,9 +1237,15 @@
       }
 
       legendEl.style.display = "";
-      var rows = DESA.map(function(d, i){ return {kode:d.kode, desa:d.desa, pkb:d.pkb, v:values[i]}; });
+      var rows = DESA.map(function(d, i){
+        return {kode:d.kode, desa:d.desa, pkb:d.pkb, v:values[i],
+                x:entry.extra ? entry.extra[i] : null};
+      });
       var total = rows.reduce(function(a, r){ return a + r.v; }, 0);
       var max = Math.max.apply(null, rows.map(function(r){ return r.v; }).concat([1]));
+      // Terbesar dulu: mengikuti nilai bulan yang dipilih (Bulanan)
+      // atau nilai akumulasi (Tahunan); seri diurutkan kode SIGA.
+      rows.sort(function(a, b){ return b.v - a.v || a.kode.localeCompare(b.kode); });
 
       if(mode === "year" && entry.accumNote){
         summaryEl.innerHTML = "<span><b>" + esc(entry.accumNote) + "</b></span>";
@@ -1249,12 +1255,12 @@
 
       bodyEl.innerHTML = '<div class="chart" role="img" aria-label="Grafik batang '
         + esc(entry.title + ", " + period) + '">'
-        + rows.map(function(r, i){
+        + rows.map(function(r){
             var pct = Math.round(r.v / max * 1000) / 10;
             var inside = pct > 82;
             var valStyle = inside ? "right:8px" : "left:calc(" + pct + "% + 7px)";
             var label = entry.extra
-              ? r.v + " hadir · " + entry.extra[i] + " kegiatan" : String(r.v);
+              ? r.v + " hadir · " + r.x + " kegiatan" : String(r.v);
             return '<div class="chart-row"><div class="dname">' + esc(r.desa)
               + "<small>" + esc(r.kode) + " · " + esc(r.pkb) + "</small></div>"
               + '<div class="track"><div class="fill" style="width:' + pct + "%;background:"
@@ -1331,6 +1337,8 @@
   // Grafik di kartu portal: pie stok alokon (SIRIKA) dan batang per
   // desa (SIGENTING, GATI). Angka dari data info tiap modul di atas.
   function pieChart(slices){
+    // Potongan pie terbesar dulu (warna tetap menempel ke alokonnya).
+    slices = slices.slice().sort(function(a, b){ return b.v - a.v; });
     var total = slices.reduce(function(a, s){ return a + s.v; }, 0);
     var angle = -Math.PI / 2, paths = "", legend = "";
     slices.forEach(function(s){
@@ -1355,6 +1363,8 @@
   }
 
   function barChart(rows){
+    // Batang terbesar dulu (SIGENTING & GATI per desa).
+    rows = rows.slice().sort(function(a, b){ return b.v - a.v; });
     var max = Math.max.apply(null, rows.map(function(r){ return r.v; }).concat([1]));
     return '<div class="mod-chart">'
       + rows.map(function(r){
