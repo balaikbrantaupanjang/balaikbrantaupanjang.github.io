@@ -319,55 +319,6 @@
   }
   .search-field input:focus{outline:2px solid var(--teal);outline-offset:1px}
 
-  /* ---------- Tombol & panel Sinkronkan Data ---------- */
-  .sync-btn{
-    flex:none;display:inline-flex;align-items:center;gap:7px;min-height:38px;
-    border:1px solid var(--teal);background:var(--teal);color:#fff;
-    border-radius:999px;padding:7px 14px;font-size:13px;font-weight:800;white-space:nowrap;
-  }
-  .sync-btn:hover{filter:brightness(1.08)}
-  .sync-btn:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
-  @media (prefers-color-scheme:dark){.sync-btn{color:#06231f}}
-  .menubar.searching .sync-btn{display:none}
-  .sync-panel{
-    position:absolute;top:calc(100% + 8px);right:16px;z-index:30;
-    width:min(430px,calc(100vw - 24px));
-    background:var(--surface);border:1px solid var(--line);border-radius:18px;
-    box-shadow:var(--shadow);padding:16px;text-align:left;
-  }
-  .sync-panel[hidden]{display:none}
-  .sync-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
-  .sync-head h2{margin:0;font-size:16px;font-weight:800;line-height:1.3}
-  .sync-close{
-    flex:none;width:34px;height:34px;min-height:34px;border-radius:999px;
-    border:1px solid var(--line);background:var(--surface2);color:var(--muted);
-    display:grid;place-items:center;padding:0;font-weight:800;
-  }
-  .sync-close:hover{color:var(--ink);border-color:var(--teal)}
-  .sync-close:focus-visible,.sync-copy:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
-  .sync-facts{margin:10px 0 0;display:grid;gap:7px;font-size:13px;line-height:1.45;color:var(--muted)}
-  .sync-facts b{color:var(--ink);font-weight:800}
-  .sync-manual{margin-top:13px;background:var(--surface2);border:1px solid var(--line);border-radius:14px;padding:12px}
-  .sync-manual p{margin:0;font-size:13px;line-height:1.45;color:var(--muted)}
-  .sync-manual p b{color:var(--ink)}
-  .sync-text{
-    margin-top:9px;background:var(--surface);border:1px solid var(--line);border-radius:10px;
-    padding:10px 12px;font-size:13.5px;font-weight:700;line-height:1.4;color:var(--ink);
-    user-select:all;-webkit-user-select:all;
-  }
-  .sync-copy{
-    margin-top:9px;width:100%;min-height:40px;border:1px solid var(--teal);
-    background:var(--teal);color:#fff;border-radius:10px;padding:8px 14px;
-    font-size:13.5px;font-weight:800;
-  }
-  .sync-copy:hover{filter:brightness(1.08)}
-  @media (prefers-color-scheme:dark){.sync-copy{color:#06231f}}
-  .sync-feedback{margin-top:7px;font-size:12.5px;font-weight:700;color:var(--green);min-height:17px}
-  .sync-note{margin:12px 0 0;font-size:12.5px;line-height:1.5;color:var(--muted)}
-  @media (max-width:560px){
-    .sync-btn{padding:7px 11px;font-size:12.5px}
-    .sync-panel{right:12px}
-  }
   main.wrap{padding-top:14px}
   .menu-panel[hidden],#panel-search[hidden]{display:none}
   .menu-panel:focus:not(:focus-visible){outline:none}
@@ -581,11 +532,11 @@
 
 <div class="widget" aria-label="Ringkasan capaian">
   <div class="w-label">Balai KB Rantau Panjang · PB Total</div>
-  <div class="w-value">96%</div>
-  <div class="w-bar"><i style="width:96%"></i></div>
-  <div class="w-sub">214 dari 223 · proyeksi, kurang 9</div>
-  <div class="w-extra">KBPP 108% tercapai · PB MKJP 65% · GATI 138% tercapai</div>
-  <div class="w-extra">Data register SIGA 10 Des 2026</div>
+  <div class="w-value">98%</div>
+  <div class="w-bar"><i style="width:98%"></i></div>
+  <div class="w-sub">218 dari 223 · proyeksi, kurang 5</div>
+  <div class="w-extra">KBPP 110% tercapai · PB MKJP 64% · GATI 138% tercapai</div>
+  <div class="w-extra">Data register SIGA 12 Des 2026</div>
 </div>
 
 <div class="app">
@@ -599,6 +550,7 @@
       <span>4 PKB</span>
       <span>12 desa binaan</span>
       <span>Periode SKP 2026</span>
+      <span>Data terakhir disinkronkan: 12 Desember 2026</span>
     </div>
   </div>
 </header>
@@ -624,27 +576,6 @@
     <button type="button" class="search-btn" id="searchBtn" aria-label="Cari indikator" aria-expanded="false">
       <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><line x1="16.5" y1="16.5" x2="21" y2="21"></line></svg>
     </button>
-    <button type="button" class="sync-btn" id="syncBtn" aria-expanded="false" aria-controls="syncPanel">
-      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.64-6.36"></path><polyline points="21 3 21 9 15 9"></polyline></svg>
-      Sinkronkan Data
-    </button>
-  </div>
-  <div class="sync-panel" id="syncPanel" role="dialog" aria-labelledby="syncTitle" hidden>
-    <div class="sync-head">
-      <h2 id="syncTitle">Sinkronkan Data</h2>
-      <button type="button" class="sync-close" id="syncClose" aria-label="Tutup panel sinkronisasi">✕</button>
-    </div>
-    <div class="sync-facts">
-      <div>Data terakhir disinkronkan: <b>11 Desember 2026</b></div>
-      <div>Sinkron berkala otomatis <b>tiap Senin pagi</b>.</div>
-    </div>
-    <div class="sync-manual">
-      <p>Mau sinkron manual sekarang? Salin teks ini lalu kirim ke <b>Momon</b> lewat chat — penarikan data dari portal dilakukan Momon, bukan halaman ini.</p>
-      <div class="sync-text" id="syncText">Mon, sinkronkan data dashboard sekarang</div>
-      <button type="button" class="sync-copy" id="syncCopy">Salin teks</button>
-      <div class="sync-feedback" id="syncFeedback" aria-live="polite"></div>
-    </div>
-    <p class="sync-note">Catatan: tombol ini tidak menarik data langsung dari portal. Data di dashboard diperbarui setelah Momon menarik data terbaru dan mempublikasikan ulang dashboard.</p>
   </div>
 </nav>
 
@@ -717,29 +648,29 @@
     <div class="hl-grid">
       <article class="hl" data-kec="pb" tabindex="0" role="button" aria-expanded="false" aria-controls="kecPanel">
         <div class="top">
-          <div><div class="name">PB Total — proyeksi</div><div class="src">Register Pelayanan KB SIGA · Target Rencana Kerja 2026 (kecamatan)</div></div>
-          <div class="pct">96%</div>
+          <div><div class="name">PB Total — proyeksi</div><div class="src">Register Pelayanan KB SIGA, data 12 Des 2026 (Desember masih berjalan) · Target Rencana Kerja 2026 (kecamatan)</div></div>
+          <div class="pct">98%</div>
         </div>
-        <div class="bar"><i style="width:96%"></i></div>
-        <p class="detail">214 / 223 <span class="pill warn">Kurang 9</span><br><span style="font-size:12px">Rekonsiliasi ke YanKB Tabel 3/4 menyusul.</span></p>
+        <div class="bar"><i style="width:98%"></i></div>
+        <p class="detail">218 / 223 <span class="pill warn">Kurang 5</span><br><span style="font-size:12px">Register Desember 62 baris (KB Baru 22 · Ulangan 39 · Ganti Cara 1), termasuk 1 baris tercatat dua kali di Kota Daro II.</span></p>
       </article>
 
       <article class="hl" data-kec="kbpp" tabindex="0" role="button" aria-expanded="false" aria-controls="kecPanel">
         <div class="top">
-          <div><div class="name">KBPP — proyeksi</div><div class="src">Register Pelayanan KB SIGA · Target Rencana Kerja 2026 (kecamatan)</div></div>
-          <div class="pct" style="color:var(--green)">108%</div>
+          <div><div class="name">KBPP — proyeksi</div><div class="src">Register Pelayanan KB SIGA, data 12 Des 2026 (Desember masih berjalan) · Target Rencana Kerja 2026 (kecamatan)</div></div>
+          <div class="pct" style="color:var(--green)">110%</div>
         </div>
         <div class="bar"><i style="width:100%"></i></div>
-        <p class="detail">155 / 144 <span class="pill ok">Tercapai</span><br><span style="font-size:12px">Rekonsiliasi ke YanKB Tabel 3/4 menyusul.</span></p>
+        <p class="detail">159 / 144 <span class="pill ok">Tercapai</span><br><span style="font-size:12px">Terhadap target SKP 176 = 90%. KBPP Desember 17, termasuk 1 baris tercatat dua kali di Kota Daro II.</span></p>
       </article>
 
       <article class="hl" data-kec="pbmkjp" tabindex="0" role="button" aria-expanded="false" aria-controls="kecPanel">
         <div class="top">
-          <div><div class="name">PB MKJP — proyeksi</div><div class="src">Register Pelayanan KB SIGA · Target Rencana Kerja 2026 (kecamatan)</div></div>
-          <div class="pct">65%</div>
+          <div><div class="name">PB MKJP — proyeksi</div><div class="src">Register Pelayanan KB SIGA, data 12 Des 2026 (Desember masih berjalan) · Target Rencana Kerja 2026 (kecamatan)</div></div>
+          <div class="pct">64%</div>
         </div>
-        <div class="bar red"><i style="width:65%"></i></div>
-        <p class="detail">47 / 72 <span class="pill bad">Kurang 25</span><br><span style="font-size:12px">Rekonsiliasi ke YanKB Tabel 3/4 menyusul.</span></p>
+        <div class="bar red"><i style="width:64%"></i></div>
+        <p class="detail">46 / 72 <span class="pill bad">Kurang 26</span><br><span style="font-size:12px">PB MKJP Desember 1 (Implan Ketapang II).</span></p>
       </article>
 
       <article class="hl" data-kec="kbaktif-mkjp" tabindex="0" role="button" aria-expanded="false" aria-controls="kecPanel">
@@ -872,7 +803,7 @@
         <p class="detail">127 / 180 kegiatan · Jan–Agu, tanpa April <span class="pill warn">Kurang 53</span></p>
       </article>
     </div>
-    <p class="count-line">Tabel 2 Desember: 0/12 desa lapor (10 Des 2026).</p>
+    <p class="count-line">Status lapor Desember: 0/12 desa lapor di semua modul (12 Des 2026).</p>
   </section>
 
   <section aria-labelledby="status-lapor-title" id="status-lapor">
@@ -910,7 +841,7 @@
         <div class="lapor-table-wrap">
           <table class="lapor-table" id="laporTable" aria-label="Matriks status lapor 12 desa per modul"></table>
         </div>
-        <p class="lapor-source">Status lapor dari SIGA: PPKBD Tabel 2, BKB Tabel 3B, BKR Tabel 4A, BKL Tabel 5A, UPPKA Tabel 6B, PIK R Tabel 7A (kolom yang lapor/pertemuan). Data snapshot per 11 Des 2026; laporan bulan berjalan biasanya masuk akhir bulan s.d. tanggal 10 bulan berikutnya.</p>
+        <p class="lapor-source">Status lapor dari SIGA: PPKBD Tabel 2, BKB Tabel 3B, BKR Tabel 4A, BKL Tabel 5A, UPPKA Tabel 6B, PIK R Tabel 7A (kolom yang lapor/pertemuan). Data snapshot per 12 Des 2026; belum ada laporan Desember tercatat per 12 Des 2026, jendela entri s.d. 10 Jan 2027.</p>
       </div>
     </div>
   </section>
@@ -922,7 +853,7 @@
   <section aria-labelledby="per-desa-title" id="per-desa">
     <div class="sec-head">
       <h2 id="per-desa-title">Grafik capaian per desa — SIGA</h2>
-      <p>Data SIGA Jan–Nov 2026 · Pelayanan KB per 10 Des 2026</p>
+      <p>Data SIGA Jan–Nov 2026 · Register Pelayanan KB SIGA, data 12 Des 2026 (Desember masih berjalan)</p>
       <a class="portal-link" href="https://newsiga-siga.kemendukbangga.go.id/#/beranda" target="_blank" rel="noopener">Buka portal SIGA ↗</a>
     </div>
     <div class="chart-card">
@@ -1092,8 +1023,8 @@
     {id:"sigenting", name:"SIGENTING", kind:"portal",
      url:"https://sigenting.kemendukbangga.go.id/",
      desc:"Gerakan Orang Tua Asuh Cegah Stunting.",
-     updated:"11 Des 2026 · data publik",
-     info:{title:"Bantuan SIGENTING — data publik, per 11 Des 2026",
+     updated:"11 Des 2026 · akun Admin Kecamatan",
+     info:{title:"Bantuan SIGENTING — per 11 Des 2026",
        body:"Kecamatan Rantau Panjang <b>151 sasaran / 151 tercapai = 100%</b>, semua 12 desa 100%.",
        bars:[
          {desa:"Arisan Deras", v:19, label:"19/19 · 100%"},
@@ -1109,10 +1040,26 @@
          {desa:"Jagalano", v:17, label:"17/17 · 100%"},
          {desa:"Sungai Rotan", v:6, label:"6/6 · 100%"}
        ],
-       clarify:"Ini data sasaran/tercapai bantuan, bukan jumlah kegiatan edukasi 8.1 — indikator 8.1 (target 10 kegiatan) tetap Belum ada data."},
+       extraTitle:"Pekan Genting Teredukasi — per 11 Des 2026",
+       extraBody:"Teredukasi <b>141 dari 151 sasaran (93%)</b> · batang = teredukasi terhadap sasaran per desa, urut terbesar dulu. Kota Daro II 13/22 dan Rantau Panjang Ulu 10/11, desa lain penuh.",
+       extraBars:[
+         {desa:"Arisan Deras", v:19, max:19, label:"19/19 · 100%"},
+         {desa:"Sejangko II", v:19, max:19, label:"19/19 · 100%"},
+         {desa:"Jagalano", v:17, max:17, label:"17/17 · 100%"},
+         {desa:"Rantau Panjang Ilir", v:14, max:14, label:"14/14 · 100%"},
+         {desa:"Ketapang II", v:13, max:13, label:"13/13 · 100%"},
+         {desa:"Kota Daro II", v:13, max:22, label:"13/22 · 59%"},
+         {desa:"Kotadaro I", v:11, max:11, label:"11/11 · 100%"},
+         {desa:"Rantau Panjang Ulu", v:10, max:11, label:"10/11 · 91%"},
+         {desa:"Jagaraja", v:7, max:7, label:"7/7 · 100%"},
+         {desa:"Ketapang I", v:7, max:7, label:"7/7 · 100%"},
+         {desa:"Sungai Rotan", v:6, max:6, label:"6/6 · 100%"},
+         {desa:"Sejangko I", v:5, max:5, label:"5/5 · 100%"}
+       ],
+       clarify:"Bantuan Edukasi 151/151; Teredukasi 141/151. Jumlah kegiatan edukasi SKP 8.1 tidak tercatat di akun — capaian 8.1 belum bisa diverifikasi. Pendataan ulang akhir tahun batas 1 Jan 2027."},
      items:[
        {code:"8.1", name:"Edukasi GENTING", target:10, pct:null,
-        }
+        note:"Jumlah kegiatan edukasi tidak tercatat di akun Admin Kecamatan (data 11 Des 2026) — capaian 8.1 belum bisa diverifikasi. Bantuan Edukasi 151/151; Teredukasi 141/151 (93%)."}
      ]},
     {id:"kampungkb", name:"Website Kampung KB", kind:"portal",
      url:"https://kampungkb.kemendukbangga.go.id/",
@@ -1142,9 +1089,9 @@
     {id:"sirika", name:"SIRIKA-SIGA", kind:"portal",
      url:"https://siga-sirika.bkkbn.go.id/",
      desc:"Rantai pasok alokon.",
-     updated:"Des 2026 · data publik",
-     info:{title:"Stok alokon Puskesmas Rantau Panjang — Des 2026",
-       body:"Total stok tersedia <b>310</b> · sumber: dashboard publik SIRIKA Des 2026, tanpa login.",
+     updated:"12 Des 2026 · data publik",
+     info:{title:"Stok alokon Puskesmas Rantau Panjang — 12 Des 2026",
+       body:"Total stok tersedia <b>310</b> · sumber: dashboard publik SIRIKA per 12 Des 2026, tanpa login. Stok tidak berubah dari sinkron sebelumnya.",
        pie:[
          {name:"Pil Kombinasi", v:134, color:"#0b7a75"},
          {name:"Suntik Progestin", v:104, color:"#2563eb"},
@@ -1162,7 +1109,7 @@
        {code:"17.2", name:"Laporan Pengelolaan Alokon — Stok Opname Bulanan SIRIKA", target:12, targetLabel:"12 laporan",
         pct:75, tone:"warn", status:"Kurang 3 laporan",
         capaian:"9 dari 12 laporan (75%)",
-        note:"Puskesmas Rantau Panjang 2026 · lapor Jan–Agu & Nov; tidak lapor Sep & Okt; Des belum · Sumber: SIRIKA publik, cakupan laporan stok opname, per 11 Des 2026"}
+        note:"Puskesmas Rantau Panjang 2026 · lapor Jan–Agu & Nov; tidak lapor Sep & Okt; Des belum · Sumber: SIRIKA publik, cakupan laporan stok opname, per 12 Des 2026"}
      ]},
     {id:"simonev", name:"SIMONEV PENDUK", kind:"portal",
      url:"https://simonevpenduk.org/",
@@ -1211,7 +1158,7 @@
   // SIGA per desa — grafik batang.
   // Urutan desa mengikuti kode SIGA. Data Jan–Nov 2026 dari laporan SIGA
   // (107 PDF); Pelayanan KB Jan–Nov dari rekap register, Desember dari
-  // register yang dibaca 10 Des 2026. Umumnya angka mentah; khusus
+  // register yang dibaca 12 Des 2026. Umumnya angka mentah; khusus
   // 1.1 tingkat kehadiran % target 90% dan 1.2 & 1.3 target 80%
   // (JUKLAK, lihat di bawah).
   // Urutan dan kode sama persis dengan baris laporan DALLAP SIGA,
@@ -1472,9 +1419,12 @@
     // dihitung per alamat desa, urutan DESA (kode SIGA 2001–2012),
     // tiap baris Jan..Nov. kecMonthTotals = total kecamatan bulan
     // itu; selisihnya dengan jumlah per desa adalah akseptor yang
-    // alamatnya tidak jelas/luar 12 desa. Desember seperti semula.
+    // alamatnya tidak jelas/luar 12 desa. Desember 2026 dari register
+    // 12 Des 2026 (62 baris: KB Baru 22, Ulangan 39, Ganti Cara 1;
+    // KBPP 17; PB MKJP 1 Implan Ketapang II), termasuk 1 baris
+    // tercatat dua kali di Kota Daro II, dihitung apa adanya.
     {id:"pb", name:"Pelayanan KB — PB Total (KB Baru)", unit:"akseptor",
-     source:"Sumber: Register Pelayanan KB SIGA (export 11 Des 2026), dihitung per alamat desa. November 0 karena PB November masuk register Desember. Total Jan–Nov 196; selisih 8 PB alamatnya tidak jelas/luar 12 desa.",
+     source:"Sumber: Register Pelayanan KB SIGA, data 12 Des 2026 (Desember masih berjalan), dihitung per alamat desa. Register Desember 62 baris (KB Baru 22 · Ulangan 39 · Ganti Cara 1), termasuk 1 baris tercatat dua kali di Kota Daro II. November 0 karena PB November masuk register Desember. Total Jan–Nov 196; selisih 8 PB alamatnya tidak jelas/luar 12 desa.",
      months:monthsFromRowsDes([
        [0,0,0,3,7,0,0,0,0,0,0], [0,0,1,1,1,0,1,0,2,2,0],
        [0,3,0,6,4,4,3,0,4,2,0], [0,0,0,2,2,1,0,0,2,0,0],
@@ -1482,13 +1432,13 @@
        [1,0,0,0,3,2,0,3,1,0,0], [3,0,0,0,5,2,1,0,3,0,0],
        [0,1,1,0,0,0,2,1,5,0,0], [0,1,3,4,9,5,0,0,4,1,0],
        [0,1,0,1,2,0,0,0,8,3,0], [0,1,1,2,3,8,0,1,4,3,0]
-     ], [0,1,2,4,2,2,3,0,0,1,0,2]),
+     ], [1,1,3,4,2,2,6,0,0,1,0,2]),
      kecMonthTotals:{jan:6, feb:10, mar:7, apr:26, mei:47, jun:27,
-                     jul:7, agu:6, sep:38, okt:22, nov:0},
-     accum:[10,9,28,11,11,31,14,14,10,28,15,25], accumLabel:"Akumulasi Jan–Des 2026",
-     accumNote:"Terpetakan 206 + 8 tak terpetakan = 214"},
+                     jul:7, agu:6, sep:38, okt:22, nov:0, des:22},
+     accum:[11,9,29,11,11,31,16,14,10,28,15,25], accumLabel:"Akumulasi Jan–Des 2026",
+     accumNote:"Terpetakan 210 + 8 tak terpetakan = 218 · termasuk 1 baris tercatat dua kali di Kota Daro II"},
     {id:"pbmkjp", name:"Pelayanan KB — PB MKJP", unit:"akseptor",
-     source:"Sumber: Register Pelayanan KB SIGA (export 11 Des 2026), dihitung per alamat desa. November 0 karena PB November masuk register Desember.",
+     source:"Sumber: Register Pelayanan KB SIGA, data 12 Des 2026 (Desember masih berjalan), dihitung per alamat desa. PB MKJP Desember 1 (Implan Ketapang II). November 0 karena PB November masuk register Desember.",
      months:monthsFromRowsDes([
        [0,0,0,2,4,0,0,0,0,0,0], [0,0,0,1,0,0,0,0,0,0,0],
        [0,3,0,5,1,0,0,0,2,0,0], [0,0,0,1,0,0,0,0,0,0,0],
@@ -1498,11 +1448,11 @@
        [0,1,0,0,0,0,0,0,0,0,0], [0,0,0,1,0,3,0,0,0,0,0]
      ], [0,0,0,0,0,0,0,0,0,1,0,0]),
      kecMonthTotals:{jan:0, feb:7, mar:0, apr:12, mei:10, jun:6,
-                     jul:0, agu:1, sep:6, okt:3, nov:0},
-     accum:[6,1,11,1,1,7,2,3,1,7,1,4], accumLabel:"Akumulasi Jan–Des 2026",
-     accumNote:"Terpetakan 45 + 2 tak terpetakan = 47"},
+                     jul:0, agu:1, sep:6, okt:3, nov:0, des:1},
+     accum:[6,1,11,1,1,7,1,3,1,7,1,4], accumLabel:"Akumulasi Jan–Des 2026",
+     accumNote:"Terpetakan 44 + 2 tak terpetakan = 46"},
     {id:"kbpp", name:"Pelayanan KB — KBPP (Pascapersalinan)", unit:"akseptor",
-     source:"Sumber: Register Pelayanan KB SIGA (export 11 Des 2026), dihitung per alamat desa. November 0 karena PB November masuk register Desember.",
+     source:"Sumber: Register Pelayanan KB SIGA, data 12 Des 2026 (Desember masih berjalan), dihitung per alamat desa. KBPP Desember 17, termasuk 1 baris tercatat dua kali di Kota Daro II. November 0 karena PB November masuk register Desember.",
      months:monthsFromRowsDes([
        [0,0,0,3,7,0,0,0,0,0,0], [0,0,1,1,0,0,0,0,2,1,0],
        [0,3,0,5,3,3,0,0,4,2,0], [0,0,0,2,2,1,0,0,2,0,0],
@@ -1510,11 +1460,11 @@
        [1,0,0,0,3,1,0,3,1,0,0], [3,0,0,0,5,2,0,0,3,0,0],
        [0,1,1,0,0,0,0,0,4,0,0], [0,1,3,4,1,1,0,0,3,0,0],
        [0,1,0,1,2,0,0,0,8,1,0], [0,1,0,2,3,1,0,0,3,3,0]
-     ], [0,1,2,4,2,0,2,0,0,1,0,0]),
+     ], [1,1,3,4,2,0,5,0,0,1,0,0]),
      kecMonthTotals:{jan:6, feb:10, mar:5, apr:25, mei:34, jun:11,
-                     jul:0, agu:3, sep:35, okt:13, nov:0},
-     accum:[10,6,22,11,9,20,12,13,6,14,13,13], accumLabel:"Akumulasi Jan–Des 2026",
-     accumNote:"Terpetakan 149 + 6 tak terpetakan = 155"},
+                     jul:0, agu:3, sep:35, okt:13, nov:0, des:17},
+     accum:[11,6,23,11,9,20,14,13,6,14,13,13], accumLabel:"Akumulasi Jan–Des 2026",
+     accumNote:"Terpetakan 153 + 6 tak terpetakan = 159 · termasuk 1 baris tercatat dua kali di Kota Daro II"},
     {id:"1.1", name:"1.1 BKB Hadir — tingkat kehadiran", unit:"%",
      attendance:true, targetPct:90, raw:BKB_KEHADIRAN, monthlyOnly:true,
      source:"Sumber: Tingkat kehadiran per bulan = hadir ÷ anggota, target 90% (JUKLAK). BKB: Tabel 3B kol.7/kol.6. Data Jan–Nov 2026",
@@ -2512,7 +2462,9 @@
     var max = Math.max.apply(null, rows.map(function(r){ return r.v; }).concat([1]));
     return '<div class="mod-chart">'
       + rows.map(function(r){
-          var pct = Math.round(r.v / max * 1000) / 10;
+          // r.max = sasaran desa itu (Teredukasi SIGENTING):
+          // panjang batang = teredukasi terhadap sasarannya.
+          var pct = Math.round(r.v / (r.max || max) * 1000) / 10;
           var inside = pct >= 50;
           var valStyle = inside
             ? "left:calc(" + pct + "% - 8px)"
@@ -2562,6 +2514,11 @@
       }
       if(m.info.bars){
         info += barChart(m.info.bars);
+      }
+      if(m.info.extraBars){
+        info += '<h4 style="margin-top:12px">' + esc(m.info.extraTitle) + '</h4>'
+          + '<p>' + m.info.extraBody + '</p>'
+          + barChart(m.info.extraBars);
       }
       if(m.info.stock){
         info += '<div class="stock-list">'
@@ -2783,17 +2740,18 @@
   showMenu(location.hash.slice(1), false);
 
   // ---------- Panel Status Lapor Desa ----------
-  // Snapshot SIGA per 11 Des 2026. Nilai: 1 = lapor, 0 = belum lapor,
+  // Snapshot SIGA per 12 Des 2026. Nilai: 1 = lapor, 0 = belum lapor,
   // null = belum ada data (tabel bulan itu belum tersedia).
   // Jan–Nov 2026 semua desa lapor di semua modul, kecuali PPKBD
-  // Jagalano di Januari. Desember: PPKBD semua desa belum lapor
-  // (0/12); BKB, BKR, BKL, UPPKA, PIK R belum ada data.
+  // Jagalano di Januari. Desember: semua modul 0/12 desa lapor
+  // (PPKBD Tabel 2, BKB Tabel 3B, BKR Tabel 4A, BKL Tabel 5A,
+  // UPPKA Tabel 6B, PIK R Tabel 7A).
   var LAPOR_MODULES = [
     {id:"ppkbd", name:"PPKBD"}, {id:"bkb", name:"BKB"}, {id:"bkr", name:"BKR"},
     {id:"bkl", name:"BKL"}, {id:"uppka", name:"UPPKA"}, {id:"pikr", name:"PIK R"}
   ];
   function laporStatus(month, moduleId, desa){
-    if(month === "des") return moduleId === "ppkbd" ? 0 : null;
+    if(month === "des") return 0;
     if(moduleId === "ppkbd" && month === "jan" && desa === "Jagalano") return 0;
     return 1;
   }
@@ -2826,7 +2784,9 @@
       return '<span class="lapor-chip ' + tone + '"><b>' + esc(mod.name) + "</b> "
         + lapor + "/" + DESA.length + " desa lapor</span>";
     }).join("");
-    var belumHtml = belumLines.length
+    var belumHtml = month === "des"
+      ? '<p><span class="belum-head">Desember 2026:</span> belum ada laporan Desember tercatat per 12 Des 2026; jendela entri s.d. 10 Jan 2027.</p>'
+      : belumLines.length
       ? belumLines.join("")
       : '<p class="all-ok">Semua desa sudah lapor</p>';
     if(nodataModules.length){
@@ -2858,69 +2818,6 @@
   }
   laporMonthEl.addEventListener("change", renderLapor);
   renderLapor();
-})();
-</script>
-<script>
-(function(){
-  var syncBtn = document.getElementById("syncBtn");
-  var syncPanel = document.getElementById("syncPanel");
-  var syncClose = document.getElementById("syncClose");
-  var syncCopy = document.getElementById("syncCopy");
-  var syncText = document.getElementById("syncText");
-  var syncFeedback = document.getElementById("syncFeedback");
-  if(!syncBtn || !syncPanel) return;
-
-  function openPanel(){
-    syncPanel.hidden = false;
-    syncBtn.setAttribute("aria-expanded", "true");
-    syncFeedback.textContent = "";
-    syncCopy.textContent = "Salin teks";
-  }
-  function closePanel(refocus){
-    if(syncPanel.hidden) return;
-    syncPanel.hidden = true;
-    syncBtn.setAttribute("aria-expanded", "false");
-    if(refocus) syncBtn.focus();
-  }
-  syncBtn.addEventListener("click", function(){
-    if(syncPanel.hidden) openPanel(); else closePanel(false);
-  });
-  syncClose.addEventListener("click", function(){ closePanel(true); });
-  document.addEventListener("click", function(e){
-    if(!syncPanel.hidden && !syncPanel.contains(e.target) && !syncBtn.contains(e.target)){
-      closePanel(false);
-    }
-  });
-  document.addEventListener("keydown", function(e){
-    if(e.key === "Escape" && !syncPanel.hidden) closePanel(true);
-  });
-
-  function copied(){
-    syncCopy.textContent = "Tersalin ✓";
-    syncFeedback.textContent = "Teks tersalin — tinggal tempel dan kirim ke Momon lewat chat.";
-  }
-  function copyFallback(){
-    var ta = document.createElement("textarea");
-    ta.value = syncText.textContent.trim();
-    ta.setAttribute("readonly", "");
-    ta.style.position = "fixed";
-    ta.style.opacity = "0";
-    document.body.appendChild(ta);
-    ta.select();
-    var ok = false;
-    try { ok = document.execCommand("copy"); } catch(err) { ok = false; }
-    document.body.removeChild(ta);
-    if(ok) copied();
-    else syncFeedback.textContent = "Belum bisa menyalin otomatis — tekan lama teks di atas lalu pilih Salin.";
-  }
-  syncCopy.addEventListener("click", function(){
-    var text = syncText.textContent.trim();
-    if(navigator.clipboard && navigator.clipboard.writeText){
-      navigator.clipboard.writeText(text).then(copied, copyFallback);
-    } else {
-      copyFallback();
-    }
-  });
 })();
 </script>
 </body>
