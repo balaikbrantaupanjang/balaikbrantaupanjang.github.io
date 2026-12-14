@@ -66,11 +66,19 @@
   .hero .kicker{font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#9fd8d2;margin:0 0 5px}
   .hero h1{margin:0 auto;font-size:clamp(22px,3.4vw,30px);line-height:1.15;font-weight:800;max-width:760px}
   .hero .sub{margin:6px auto 0;color:#cfe0ea;font-size:13.5px;line-height:1.4;max-width:760px}
-  .hero-meta{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;justify-content:center}
+  .hero-meta{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;justify-content:center;align-items:center}
   .hero-meta span{
     background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);
     padding:5px 10px;border-radius:999px;font-size:12px;font-weight:600;
   }
+  .hero-meta a{
+    display:inline-flex;align-items:center;min-height:32px;
+    background:#0b7a75;border:1px solid rgba(255,255,255,.38);
+    padding:6px 12px;border-radius:999px;font-size:12px;font-weight:700;
+    color:#fff;text-decoration:none;
+  }
+  .hero-meta a:hover{background:#0a6a66}
+  .hero-meta a:focus-visible{outline:2px solid #fff;outline-offset:2px}
 
   /* ---------- Summary strip ---------- */
   .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:16px}
@@ -551,6 +559,7 @@
       <span>12 desa binaan</span>
       <span>Periode SKP 2026</span>
       <span>Data terakhir disinkronkan: 12 Desember 2026</span>
+      <a href="https://kepegawaiansumsel.vercel.app/" target="_blank" rel="noopener">Informasi Kepegawaian ↗</a>
     </div>
   </div>
 </header>
