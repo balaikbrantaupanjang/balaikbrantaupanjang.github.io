@@ -812,7 +812,7 @@
         <p class="detail">127 / 180 kegiatan · Jan–Agu, tanpa April <span class="pill warn">Kurang 53</span></p>
       </article>
     </div>
-    <p class="count-line">Status lapor Desember: BKB, BKR, BKL &amp; UPPKA 3/12 desa lapor; PPKBD &amp; PIK R 0/12 (15 Des 2026).</p>
+    <p class="count-line">Status lapor Desember: BKB, BKR &amp; BKL 4/12 desa lapor; UPPKA 3/12; PPKBD &amp; PIK R 0/12 (15 Des 2026).</p>
   </section>
 
   <section aria-labelledby="status-lapor-title" id="status-lapor">
@@ -850,7 +850,7 @@
         <div class="lapor-table-wrap">
           <table class="lapor-table" id="laporTable" aria-label="Matriks status lapor 12 desa per modul"></table>
         </div>
-        <p class="lapor-source">Status lapor dari SIGA: PPKBD Tabel 2, BKB Tabel 3B, BKR Tabel 4A, BKL Tabel 5A, UPPKA Tabel 6B, PIK R Tabel 7A (kolom yang lapor/pertemuan). Data snapshot per 15 Des 2026; laporan Desember mulai tercatat per 15 Des 2026 (BKB, BKR, BKL &amp; UPPKA di Arisan Deras, Sejangko I &amp; Ketapang II), jendela entri s.d. 10 Jan 2027.</p>
+        <p class="lapor-source">Status lapor dari SIGA: PPKBD Tabel 2, BKB Tabel 3B, BKR Tabel 4A, BKL Tabel 5A, UPPKA Tabel 6B, PIK R Tabel 7A (kolom yang lapor/pertemuan). Data snapshot per 15 Des 2026; laporan Desember mulai tercatat per 15 Des 2026 (BKB, BKR &amp; BKL di Arisan Deras, Sejangko I, Ketapang II &amp; Sungai Rotan; UPPKA di Arisan Deras, Sejangko I &amp; Ketapang II), jendela entri s.d. 10 Jan 2027.</p>
       </div>
     </div>
   </section>
@@ -862,7 +862,7 @@
   <section aria-labelledby="per-desa-title" id="per-desa">
     <div class="sec-head">
       <h2 id="per-desa-title">Grafik capaian per desa — SIGA</h2>
-      <p>Data SIGA Jan–Nov 2026, ditambah kegiatan Desember 2026 (BKB, BKR, BKL &amp; UPPKA di 3 desa binaan) · Register Pelayanan KB SIGA, data 12 Des 2026 (Desember masih berjalan)</p>
+      <p>Data SIGA Jan–Nov 2026, ditambah kegiatan Desember 2026 (BKB, BKR &amp; BKL di 4 desa, UPPKA di 3 desa) · Register Pelayanan KB SIGA, data 12 Des 2026 (Desember masih berjalan)</p>
       <a class="portal-link" href="https://newsiga-siga.kemendukbangga.go.id/#/beranda" target="_blank" rel="noopener">Buka portal SIGA ↗</a>
     </div>
     <div class="chart-card">
@@ -1260,7 +1260,8 @@
   // tiap baris bulan Jan..Nov 2026. Per bulan = persen bulan itu.
   // Ketiganya (1.1, 1.2 & 1.3) murni per bulan — tidak ada mode
   // akumulasi; pilihan bulan Jan–Des 2026, default November
-  // (Desember baru 3 desa binaan yang lapor, lihat DES_KEHADIRAN).
+  // (Desember BKB/BKL baru 4 desa yang lapor, UPPKA 3 desa,
+  // lihat DES_KEHADIRAN).
   // Anggota 0 tapi hadir > 0 (UPPKA Jagalano & Rantau Panjang Ulu
   // awal tahun): persen bulan itu tidak terdefinisi (null), bukan 0%.
   var BKB_KEHADIRAN = {
@@ -1359,14 +1360,17 @@
   function hadirPctValue(hadir, anggota){
     return anggota > 0 ? hadir / anggota * 100 : null;
   }
-  // Kegiatan Desember 2026 (register kegiatan SIGA, entry 15 Des
-  // 2026): BKB/BKL/UPPKA di 3 desa binaan sudah lapor, desa lain
-  // belum lapor. Pasangan [hadir, anggota] per indeks DESA:
-  // 5 = Sejangko I (14 Des), 9 = Ketapang II (3 Des),
-  // 11 = Arisan Deras (15 Des). BKR Desember ada di 12.2.
+  // Kegiatan Desember 2026 (SIGA, cek 15 Des 2026): BKB/BKL lapor
+  // di 4 desa, UPPKA di 3 desa, desa lain belum lapor. Pasangan
+  // [hadir, anggota] per indeks DESA: 5 = Sejangko I, 7 = Sungai
+  // Rotan, 9 = Ketapang II, 11 = Arisan Deras. Tanggal BKB:
+  // Ketapang II 3 Des, Sungai Rotan 4 Des, Sejangko I 14 Des,
+  // Arisan Deras 15 Des. Anggota Sungai Rotan belum ada data
+  // (null), jadi persen kehadirannya belum dihitung. BKR
+  // Desember ada di 12.2.
   var DES_KEHADIRAN = {
-    "1.1":{5:[24,24], 9:[21,21], 11:[42,43]},
-    "1.2":{5:[19,21], 9:[20,22], 11:[22,23]},
+    "1.1":{5:[24,24], 7:[46,null], 9:[21,21], 11:[42,43]},
+    "1.2":{5:[19,21], 7:[35,null], 9:[20,22], 11:[22,23]},
     "1.3":{5:[4,4], 9:[5,5], 11:[5,5]}
   };
   function hadirPctMonths(raw, desRaw){
@@ -1499,13 +1503,13 @@
      attendance:true, targetPct:90, raw:BKB_KEHADIRAN, monthlyOnly:true,
      desRaw:DES_KEHADIRAN["1.1"],
      source:"Sumber: Tingkat kehadiran per bulan = hadir ÷ anggota, target 90% (JUKLAK). BKB: Tabel 3B kol.7/kol.6. Data Jan–Nov 2026",
-     sourceDes:"Sumber: register kegiatan SIGA, data 15 Des 2026 (Desember masih berjalan) · tingkat kehadiran = hadir ÷ anggota, target 90% (JUKLAK) · 3/12 desa lapor, desa lain belum lapor",
+     sourceDes:"Sumber: SIGA, data 15 Des 2026 (Desember masih berjalan) · tingkat kehadiran = hadir ÷ anggota, target 90% (JUKLAK) · 4/12 desa lapor, desa lain belum lapor · Sungai Rotan 46 hadir (4 Des), anggota belum ada data sehingga persennya belum dihitung",
      months:hadirPctMonths(BKB_KEHADIRAN, DES_KEHADIRAN["1.1"])},
     {id:"1.2", name:"1.2 BKL Hadir — tingkat kehadiran", unit:"%",
      attendance:true, targetPct:80, raw:BKL_KEHADIRAN, monthlyOnly:true,
      desRaw:DES_KEHADIRAN["1.2"],
      source:"Sumber: Tingkat kehadiran per bulan = hadir ÷ anggota, target 80% (JUKLAK). BKL: Tabel 5A kol.16/kol.15. Data Jan–Nov 2026",
-     sourceDes:"Sumber: register kegiatan SIGA, data 15 Des 2026 (Desember masih berjalan) · tingkat kehadiran = hadir ÷ anggota, target 80% (JUKLAK) · 3/12 desa lapor, desa lain belum lapor",
+     sourceDes:"Sumber: SIGA, data 15 Des 2026 (Desember masih berjalan) · tingkat kehadiran = hadir ÷ anggota, target 80% (JUKLAK) · 4/12 desa lapor, desa lain belum lapor · Sungai Rotan 35 hadir, anggota belum ada data sehingga persennya belum dihitung",
      months:hadirPctMonths(BKL_KEHADIRAN, DES_KEHADIRAN["1.2"])},
     {id:"1.3", name:"1.3 UPPKA Hadir — tingkat kehadiran", unit:"%",
      attendance:true, targetPct:80, raw:UPPKA_KEHADIRAN, monthlyOnly:true,
@@ -1515,9 +1519,9 @@
      months:hadirPctMonths(UPPKA_KEHADIRAN, DES_KEHADIRAN["1.3"])},
     {id:"12.2", name:"12.2 BKR Hadir", unit:"keluarga",
      source:"Sumber: Tabel 4A kol. 13",
-     sourceDes:"Sumber: register kegiatan SIGA, data 15 Des 2026 (Desember masih berjalan) · hadir dari anggota: Sejangko I 21/24 = 87,5%, Ketapang II 22/24 = 91,7%, Arisan Deras 24/25 = 96% · 3/12 desa lapor, desa lain belum lapor",
-     monthLabels:{des:[null,null,null,null,null,"21 · 87,5%",null,null,null,"22 · 91,7%",null,"24 · 96%"]},
-     monthTitles:{des:[null,null,null,null,null,"Sejangko I: 21 hadir dari 24 anggota",null,null,null,"Ketapang II: 22 hadir dari 24 anggota",null,"Arisan Deras: 24 hadir dari 25 anggota"]},
+     sourceDes:"Sumber: SIGA, data 15 Des 2026 (Desember masih berjalan) · hadir dari anggota: Sejangko I 21/24 = 87,5%, Ketapang II 22/24 = 91,7%, Arisan Deras 24/25 = 96%; Sungai Rotan 29 hadir · 4/12 desa lapor, desa lain belum lapor",
+     monthLabels:{des:[null,null,null,null,null,"21 · 87,5%",null,"29 hadir",null,"22 · 91,7%",null,"24 · 96%"]},
+     monthTitles:{des:[null,null,null,null,null,"Sejangko I: 21 hadir dari 24 anggota",null,"Sungai Rotan: 29 hadir",null,"Ketapang II: 22 hadir dari 24 anggota",null,"Arisan Deras: 24 hadir dari 25 anggota"]},
      months:{jan:[25,8,3,6,19,23,29,24,24,19,22,16],
              feb:[25,25,23,6,16,20,28,24,24,20,21,17],
              mar:[17,21,19,19,17,18,28,24,24,16,22,17],
@@ -1529,7 +1533,7 @@
              sep:[24,15,18,16,19,20,25,29,26,21,19,19],
              okt:[25,15,16,14,22,24,25,29,26,22,22,25],
              nov:[14,52,39,48,19,24,25,29,26,24,19,25],
-             des:[null,null,null,null,null,21,null,null,null,22,null,24]}},
+             des:[null,null,null,null,null,21,null,29,null,22,null,24]}},
     {id:"12.3", name:"12.3 Pertemuan PIK Remaja", unit:"pertemuan",
      source:"Sumber: Tabel 7A kol. 8",
      months:sameMonths([1,1,1,1,1,1,1,1,1,1,1,1])},
@@ -1677,20 +1681,30 @@
     // pkb null = sekecamatan; selain itu hanya 3 desa binaan PKB itu.
     function attendanceSums(ind, pkb){
       var mi = MONTH_KEYS.indexOf(monthSelect.value);
-      var hadir = 0, anggota = 0;
+      var hadir = 0, anggota = 0, hadirSemua = 0, lapor = 0, counted = 0;
       DESA.forEach(function(d, i){
         if(pkb && d.pkb !== pkb) return;
         if(monthSelect.value === "des"){
           var pair = ind.desRaw && ind.desRaw[i];
           if(!pair) return; // belum lapor Desember
+          lapor++;
+          hadirSemua += pair[0];
+          // Anggota belum ada data (Sungai Rotan): hadirnya tetap
+          // tercatat, tapi tidak masuk hitungan persen.
+          if(pair[1] === null || pair[1] === undefined) return;
+          counted++;
           hadir += pair[0];
           anggota += pair[1];
         } else {
+          lapor++;
+          counted++;
+          hadirSemua += ind.raw.hadir[i][mi];
           hadir += ind.raw.hadir[i][mi];
           anggota += ind.raw.anggota[i][mi];
         }
       });
-      return {hadir:hadir, anggota:anggota,
+      return {hadir:hadir, anggota:anggota, hadirSemua:hadirSemua,
+              lapor:lapor, counted:counted,
               pct:hadirPctValue(hadir, anggota)};
     }
 
@@ -1802,16 +1816,19 @@
       if(ind.attendance){
         var kecSums = attendanceSums(ind, null);
         var isDes = mode === "month" && monthSelect.value === "des";
-        var laporCount = rows.filter(function(r){ return r.v !== null; }).length;
         summaryEl.innerHTML = "<span>" + (isDes
-            ? laporCount + "/" + rows.length + " desa lapor · kehadiran desa lapor "
+            ? kecSums.lapor + "/" + rows.length + " desa lapor · kehadiran "
+              + (kecSums.counted < kecSums.lapor
+                  ? kecSums.counted + " desa berdata anggota "
+                  : "desa lapor ")
             : "Sekecamatan ")
           + "<b>" + fmtPct1(kecSums.pct)
           + "</b> (" + fmtRibuan(kecSums.hadir) + "/" + fmtRibuan(kecSums.anggota)
           + ")</span>"
           + "<span>Target kehadiran <b>" + ind.targetPct + "%</b> · "
           + (kecSums.pct >= ind.targetPct ? "tercapai" : "belum tercapai")
-          + (isDes ? " (desa yang lapor)" : "") + "</span>";
+          + (isDes ? (kecSums.counted < kecSums.lapor
+              ? " (desa berdata anggota)" : " (desa yang lapor)") : "") + "</span>";
       } else if(ind.composite){
         var kecPct = mode === "accum"
           ? ind.kecMonths.nov : ind.kecMonths[monthSelect.value];
@@ -1903,7 +1920,9 @@
               var sums = attendanceSums(ind, pkb);
               big = fmtPct1(sums.pct);
               line = sums.pct === null
-                ? "belum lapor"
+                ? (sums.lapor > 0
+                    ? fmtRibuan(sums.hadirSemua) + " hadir · anggota belum ada data"
+                    : "belum lapor")
                 : fmtRibuan(sums.hadir) + " hadir dari "
                   + fmtRibuan(sums.anggota) + " anggota · "
                   + (sums.pct >= ind.targetPct
@@ -1948,8 +1967,15 @@
 
       if(sort === "besar"){
         rows.sort(function(a, b){
-          // Persen tidak terdefinisi (anggota 0) selalu di bawah.
-          if(a.v === null && b.v === null) return a.kode.localeCompare(b.kode);
+          // Persen tidak terdefinisi selalu di bawah; yang sudah
+          // lapor tapi anggotanya belum ada data di atas yang
+          // belum lapor.
+          if(a.v === null && b.v === null){
+            var aLapor = a.hadir !== null && a.hadir !== undefined;
+            var bLapor = b.hadir !== null && b.hadir !== undefined;
+            if(aLapor !== bLapor) return aLapor ? -1 : 1;
+            return a.kode.localeCompare(b.kode);
+          }
           if(a.v === null) return 1;
           if(b.v === null) return -1;
           return b.v - a.v || a.kode.localeCompare(b.kode);
@@ -1983,8 +2009,10 @@
                 && ind.monthTitles[monthSelect.value])
               ? ind.monthTitles[monthSelect.value][r.i] : null;
             var label = undef
-              ? (ind.attendance && r.anggota === null
+              ? (ind.attendance && r.hadir === null
                   ? "— belum lapor"
+                  : ind.attendance && r.anggota === null
+                  ? r.hadir + " hadir · anggota belum ada data"
                   : ind.attendance
                   ? "— belum ada data · hadir " + r.hadir + ", anggota 0"
                   : "— belum lapor")
@@ -1995,8 +2023,10 @@
             var trackTitle = monthTitle
               ? ' title="' + esc(monthTitle) + '"'
               : ind.attendance
-              ? ' title="' + esc(r.anggota === null
+              ? ' title="' + esc(r.hadir === null
                   ? r.desa + ": belum lapor " + period
+                  : r.anggota === null
+                  ? r.desa + ": " + r.hadir + " hadir, anggota belum ada data"
                   : r.desa + ": " + r.hadir + " hadir dari "
                     + r.anggota + " anggota") + '"'
               : (ind.dallap && r.frac)
@@ -2329,26 +2359,40 @@
       // Terbesar dulu: mengikuti nilai bulan yang dipilih (Bulanan)
       // atau nilai akumulasi (Tahunan); seri diurutkan kode SIGA.
       rows.sort(function(a, b){
-        if(a.v === null && b.v === null) return a.kode.localeCompare(b.kode);
+        if(a.v === null && b.v === null){
+          var aLapor = a.hadir !== null && a.hadir !== undefined;
+          var bLapor = b.hadir !== null && b.hadir !== undefined;
+          if(aLapor !== bLapor) return aLapor ? -1 : 1;
+          return a.kode.localeCompare(b.kode);
+        }
         if(a.v === null) return 1;
         if(b.v === null) return -1;
         return b.v - a.v || a.kode.localeCompare(b.kode);
       });
 
       if(entry.attendance){
-        var totHadir = rows.reduce(function(a, r){ return a + r.hadir; }, 0);
-        var totAnggota = rows.reduce(function(a, r){ return a + r.anggota; }, 0);
+        // Desa yang anggotanya belum ada data (Sungai Rotan
+        // Desember) tidak masuk hitungan persen.
+        var countedRows = rows.filter(function(r){
+          return r.hadir !== null && r.anggota !== null;
+        });
+        var totHadir = countedRows.reduce(function(a, r){ return a + r.hadir; }, 0);
+        var totAnggota = countedRows.reduce(function(a, r){ return a + r.anggota; }, 0);
         var kecPct = hadirPctValue(totHadir, totAnggota);
         var isDesKec = mode === "month" && month === "des";
-        var laporCountKec = rows.filter(function(r){ return r.v !== null; }).length;
+        var laporCountKec = rows.filter(function(r){ return r.hadir !== null; }).length;
         summaryEl.innerHTML = "<span>" + (isDesKec
-            ? laporCountKec + "/" + rows.length + " desa lapor · kehadiran desa lapor "
+            ? laporCountKec + "/" + rows.length + " desa lapor · kehadiran "
+              + (countedRows.length < laporCountKec
+                  ? countedRows.length + " desa berdata anggota "
+                  : "desa lapor ")
             : "Sekecamatan ")
           + "<b>" + fmtPct1(kecPct)
           + "</b> (" + fmtRibuan(totHadir) + "/" + fmtRibuan(totAnggota) + ")</span>"
           + "<span>Target kehadiran <b>" + entry.targetPct + "%</b> · "
           + (kecPct >= entry.targetPct ? "tercapai" : "belum tercapai")
-          + (isDesKec ? " (desa yang lapor)" : "") + "</span>";
+          + (isDesKec ? (countedRows.length < laporCountKec
+              ? " (desa berdata anggota)" : " (desa yang lapor)") : "") + "</span>";
         pkbSummaryEl.innerHTML = '<div class="pkb-summary-title">Tingkat kehadiran per PKB — target kehadiran '
           + entry.targetPct + "%"
           + "<small>Tertimbang Σhadir ÷ Σanggota 3 desa binaan"
@@ -2356,14 +2400,22 @@
           + '<div class="pkb-sum-grid">'
           + PKB_ORDER.map(function(pkb){
               var mine = rows.filter(function(r){ return r.pkb === pkb; });
-              var h = mine.reduce(function(a, r){ return a + r.hadir; }, 0);
-              var a2 = mine.reduce(function(a, r){ return a + r.anggota; }, 0);
+              var mineCounted = mine.filter(function(r){
+                return r.hadir !== null && r.anggota !== null;
+              });
+              var h = mineCounted.reduce(function(a, r){ return a + r.hadir; }, 0);
+              var a2 = mineCounted.reduce(function(a, r){ return a + r.anggota; }, 0);
+              var hadirSemua2 = mine.reduce(function(a, r){
+                return a + (r.hadir || 0);
+              }, 0);
               var pct2 = hadirPctValue(h, a2);
               return '<div class="pkb-sum"><div class="pkb-sum-head"><i style="background:'
                 + PKB_COLOR[pkb] + '"></i></div>'
                 + '<div class="pkb-sum-pct">' + fmtPct1(pct2) + "</div>"
                 + '<div class="pkb-sum-line">' + (pct2 === null
-                    ? "belum lapor"
+                    ? (hadirSemua2 > 0
+                        ? fmtRibuan(hadirSemua2) + " hadir · anggota belum ada data"
+                        : "belum lapor")
                     : fmtRibuan(h) + " hadir dari " + fmtRibuan(a2)
                       + " anggota · " + (pct2 >= entry.targetPct
                           ? "tercapai target " + entry.targetPct + "%"
@@ -2417,8 +2469,10 @@
                 && entry.monthLabels[month])
               ? entry.monthLabels[month][r.i] : null;
             var label = undef
-              ? (entry.attendance && r.anggota === null
+              ? (entry.attendance && r.hadir === null
                   ? "— belum lapor"
+                  : entry.attendance && r.anggota === null
+                  ? r.hadir + " hadir · anggota belum ada data"
                   : "— belum ada data · hadir " + r.hadir + ", anggota 0")
               : monthLabelKec ? monthLabelKec
               : entry.attendance ? fmtPct1(r.v)
@@ -2429,8 +2483,10 @@
               : entry.valueSuffix
               ? r.v + " · " + entry.valueSuffix : String(r.v);
             var trackTitle = entry.attendance
-              ? ' title="' + esc(r.anggota === null
+              ? ' title="' + esc(r.hadir === null
                   ? r.desa + ": belum lapor " + MONTHS[month]
+                  : r.anggota === null
+                  ? r.desa + ": " + r.hadir + " hadir, anggota belum ada data"
                   : r.desa + ": " + r.hadir + " hadir dari "
                     + r.anggota + " anggota") + '"'
               : r.frac
@@ -2850,18 +2906,24 @@
   // Snapshot SIGA per 15 Des 2026. Nilai: 1 = lapor, 0 = belum lapor,
   // null = belum ada data (tabel bulan itu belum tersedia).
   // Jan–Nov 2026 semua desa lapor di semua modul, kecuali PPKBD
-  // Jagalano di Januari. Desember (register kegiatan SIGA, entry
-  // 15 Des 2026): BKB, BKR, BKL & UPPKA lapor di 3 desa binaan
-  // (Arisan Deras, Sejangko I, Ketapang II) = 3/12 desa; PPKBD &
-  // PIK R tetap 0/12, desa lain belum lapor.
+  // Jagalano di Januari. Desember (SIGA, cek 15 Des 2026): BKB,
+  // BKR & BKL lapor di 4 desa (Arisan Deras, Sejangko I,
+  // Ketapang II & Sungai Rotan); UPPKA di 3 desa (tanpa Sungai
+  // Rotan); PPKBD & PIK R tetap 0/12, desa lain belum lapor.
   var LAPOR_MODULES = [
     {id:"ppkbd", name:"PPKBD"}, {id:"bkb", name:"BKB"}, {id:"bkr", name:"BKR"},
     {id:"bkl", name:"BKL"}, {id:"uppka", name:"UPPKA"}, {id:"pikr", name:"PIK R"}
   ];
+  var DES_LAPOR = {
+    bkb:["Arisan Deras","Sejangko I","Ketapang II","Sungai Rotan"],
+    bkr:["Arisan Deras","Sejangko I","Ketapang II","Sungai Rotan"],
+    bkl:["Arisan Deras","Sejangko I","Ketapang II","Sungai Rotan"],
+    uppka:["Arisan Deras","Sejangko I","Ketapang II"]
+  };
   function laporStatus(month, moduleId, desa){
     if(month === "des"){
-      return (["bkb","bkr","bkl","uppka"].indexOf(moduleId) !== -1
-        && BINAAN.indexOf(desa) !== -1) ? 1 : 0;
+      return (DES_LAPOR[moduleId]
+        && DES_LAPOR[moduleId].indexOf(desa) !== -1) ? 1 : 0;
     }
     if(moduleId === "ppkbd" && month === "jan" && desa === "Jagalano") return 0;
     return 1;
@@ -2896,7 +2958,7 @@
         + lapor + "/" + DESA.length + " desa lapor</span>";
     }).join("");
     var belumHtml = month === "des"
-      ? '<p><span class="belum-head">Desember 2026:</span> laporan Desember mulai tercatat per 15 Des 2026 (BKB, BKR, BKL &amp; UPPKA di 3 desa binaan); jendela entri s.d. 10 Jan 2027.</p>'
+      ? '<p><span class="belum-head">Desember 2026:</span> laporan Desember mulai tercatat per 15 Des 2026 (BKB, BKR &amp; BKL di Arisan Deras, Sejangko I, Ketapang II &amp; Sungai Rotan; UPPKA di Arisan Deras, Sejangko I &amp; Ketapang II); jendela entri s.d. 10 Jan 2027.</p>'
         + belumLines.join("")
       : belumLines.length
       ? belumLines.join("")
