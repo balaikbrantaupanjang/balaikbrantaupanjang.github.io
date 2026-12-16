@@ -405,7 +405,7 @@
   .yankb-grid .y-lbl{display:block;margin-top:2px;font-size:12px;font-weight:700;color:var(--muted)}
   /* ---------- Panel Status Lapor Desa ---------- */
   .lapor-card{padding:12px 16px 13px}
-  .lapor-inner{max-width:840px;margin:0 auto}
+  .lapor-inner{max-width:none;margin:0 auto}
   .lapor-controls{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:flex-end;justify-content:space-between}
   .lapor-controls label{display:grid;gap:4px;font-size:11.5px;font-weight:700;color:var(--muted);flex:0 1 230px}
   .lapor-controls select{
@@ -421,16 +421,47 @@
   .lapor-legend i.ok{background:var(--green-soft);color:var(--green)}
   .lapor-legend i.bad{background:var(--red-soft);color:var(--red)}
   .lapor-legend i.none{background:var(--grey-soft);color:var(--muted)}
-  .lapor-summary{display:flex;flex-wrap:wrap;gap:6px;margin-top:11px}
-  .lapor-chip{
-    border:1px solid var(--line);border-radius:999px;padding:5px 11px;
-    font-size:12.5px;font-weight:600;color:var(--muted);white-space:nowrap;
+  /* Kartu besar per modul ala video capaian Desember */
+  .lapor-snapshot{
+    display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin-top:13px;
+    font-size:12.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);
   }
-  .lapor-chip b{color:var(--ink);font-weight:800}
-  .lapor-chip.ok{background:var(--green-soft)}
-  .lapor-chip.warn{background:var(--amber-soft)}
-  .lapor-chip.bad{background:var(--red-soft)}
-  .lapor-chip.none{background:var(--grey-soft)}
+  .lapor-snapshot::before{content:"";width:26px;height:3px;border-radius:999px;background:var(--teal)}
+  .lapor-pb{
+    margin-top:9px;border-radius:18px;padding:18px 20px;color:#fff;
+    background:linear-gradient(120deg,var(--navy2),var(--navy) 58%,#0b5e63);
+    display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 22px;align-items:center;
+  }
+  .lapor-pb .pb-name{font-size:15px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:#9fd8d2}
+  .lapor-pb .pb-note{margin-top:3px;font-size:13px;line-height:1.45;color:#cfe0ea}
+  .lapor-pb .pb-big{font-size:clamp(44px,7vw,64px);font-weight:800;line-height:1;white-space:nowrap;text-align:right}
+  .lapor-pb .pb-big small{font-size:.42em;font-weight:700;color:#cfe0ea}
+  .lapor-pb .pb-sisa{
+    grid-column:1/-1;justify-self:end;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.3);
+    border-radius:999px;padding:4px 12px;font-size:13px;font-weight:800;white-space:nowrap;
+  }
+  .lapor-pb .pb-bar{grid-column:1/-1;height:12px;background:rgba(255,255,255,.22);border-radius:999px;overflow:hidden}
+  .lapor-pb .pb-bar i{display:block;height:100%;border-radius:999px;background:#2dd4bf}
+  .lapor-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:10px}
+  .lapor-mod{
+    position:relative;overflow:hidden;background:var(--surface2);
+    border:1px solid var(--line);border-radius:18px;padding:16px 18px 15px;
+  }
+  .lapor-mod::before{content:"";position:absolute;inset:0 0 auto;height:5px;background:var(--tone,var(--teal))}
+  .lapor-mod.ok{--tone:var(--green)}
+  .lapor-mod.warn{--tone:var(--amber)}
+  .lapor-mod.bad{--tone:var(--red)}
+  .lapor-mod.none{--tone:var(--muted)}
+  .lapor-mod .mod-name{font-size:15px;font-weight:800;letter-spacing:.05em}
+  .lapor-mod .mod-big{margin-top:4px;font-size:clamp(40px,5.4vw,54px);font-weight:800;line-height:1.05}
+  .lapor-mod .mod-big small{font-size:.44em;font-weight:700;color:var(--muted)}
+  .lapor-mod .mod-sub{margin-top:2px;font-size:12.5px;font-weight:600;color:var(--muted);line-height:1.4}
+  .lapor-mod .mod-bar{height:10px;background:var(--track);border-radius:999px;overflow:hidden;margin-top:11px}
+  .lapor-mod .mod-bar i{display:block;height:100%;border-radius:999px;background:var(--tone,var(--teal))}
+  .lapor-detail-head{
+    margin:16px 0 0;font-size:13px;font-weight:800;letter-spacing:.04em;
+    text-transform:uppercase;color:var(--muted);
+  }
   .lapor-belum{
     margin-top:9px;background:var(--surface2);border:1px solid var(--line);
     border-radius:12px;padding:9px 12px;font-size:13px;line-height:1.5;
@@ -468,7 +499,12 @@
     .lapor-desa{gap:5px}
     .lapor-desa .dname{font-size:11.5px}
     .lapor-cell{height:27px;font-size:14px;border-radius:7px}
-    .lapor-chip{font-size:12px;padding:4px 9px}
+    .lapor-cards{grid-template-columns:1fr 1fr;gap:8px}
+    .lapor-mod{padding:13px 13px 12px;border-radius:15px}
+    .lapor-mod .mod-big{font-size:36px}
+    .lapor-pb{padding:15px 16px;grid-template-columns:minmax(0,1fr)}
+    .lapor-pb .pb-big{text-align:left;font-size:46px}
+    .lapor-pb .pb-sisa{justify-self:start}
   }
   footer{
     border-top:1px solid var(--line);padding-top:12px;color:var(--muted);
@@ -812,13 +848,12 @@
         <p class="detail">127 / 180 kegiatan · Jan–Agu, tanpa April <span class="pill warn">Kurang 53</span></p>
       </article>
     </div>
-    <p class="count-line">Status lapor Desember: BKB 5/12 desa lapor; BKR &amp; BKL 4/12; UPPKA 3/12; PPKBD 3/12 menurut register (DALLAP Tabel 2 masih 0/12, belum teragregasi); PIK R 0/12 (16 Des 2026).</p>
   </section>
 
   <section aria-labelledby="status-lapor-title" id="status-lapor">
     <div class="sec-head">
       <h2 id="status-lapor-title">Status Lapor Desa</h2>
-      <p>Desa yang sudah/belum lapor per modul · pilih bulan untuk memantau yang belum lapor</p>
+      <p>Kartu capaian lapor per modul · pilih bulan untuk memantau yang belum lapor</p>
     </div>
     <div class="chart-card lapor-card">
       <div class="lapor-inner">
@@ -839,14 +874,25 @@
               <option value="des" selected>Desember 2026</option>
             </select>
           </label>
-          <div class="lapor-legend" aria-label="Keterangan tanda status lapor">
-            <span><i class="ok" aria-hidden="true">✓</i> Sudah lapor</span>
-            <span><i class="bad" aria-hidden="true">✕</i> Belum lapor</span>
-            <span><i class="none" aria-hidden="true">–</i> Belum ada data</span>
-          </div>
         </div>
-        <div class="lapor-summary" id="laporSummary" aria-label="Ringkasan desa lapor per modul"></div>
+        <p class="lapor-snapshot" id="laporSnapshot">Snapshot SIGA 16 Desember 2026</p>
+        <article class="lapor-pb" aria-label="PB total 218 dari 223, sisa 5">
+          <div>
+            <div class="pb-name">PB Total</div>
+            <p class="pb-note">Peserta KB Baru · proyeksi register Pelayanan KB SIGA · target Rencana Kerja 2026 · snapshot 16 Desember 2026</p>
+          </div>
+          <div class="pb-big">218<small>/223</small></div>
+          <div class="pb-bar" role="img" aria-label="Kemajuan PB 98 persen"><i style="width:98%"></i></div>
+          <span class="pb-sisa">Sisa 5 lagi · 98%</span>
+        </article>
+        <div class="lapor-cards" id="laporSummary" aria-label="Kartu desa lapor per modul"></div>
+        <h3 class="lapor-detail-head">Rincian per desa</h3>
         <div class="lapor-belum" id="laporBelum" aria-live="polite"></div>
+        <div class="lapor-legend" style="margin-top:10px;padding-bottom:0" aria-label="Keterangan tanda status lapor">
+          <span><i class="ok" aria-hidden="true">✓</i> Sudah lapor</span>
+          <span><i class="bad" aria-hidden="true">✕</i> Belum lapor</span>
+          <span><i class="none" aria-hidden="true">–</i> Belum ada data</span>
+        </div>
         <div class="lapor-table-wrap">
           <table class="lapor-table" id="laporTable" aria-label="Matriks status lapor 12 desa per modul"></table>
         </div>
@@ -2938,8 +2984,8 @@
   // (entry 16 Des; DALLAP Tabel 2 masih 0/12, belum teragregasi);
   // PIK R 0/12, desa lain belum lapor.
   var LAPOR_MODULES = [
-    {id:"ppkbd", name:"PPKBD"}, {id:"bkb", name:"BKB"}, {id:"bkr", name:"BKR"},
-    {id:"bkl", name:"BKL"}, {id:"uppka", name:"UPPKA"}, {id:"pikr", name:"PIK R"}
+    {id:"bkb", name:"BKB"}, {id:"bkr", name:"BKR"}, {id:"bkl", name:"BKL"},
+    {id:"uppka", name:"UPPKA"}, {id:"ppkbd", name:"PPKBD"}, {id:"pikr", name:"PIK R"}
   ];
   var DES_LAPOR = {
     ppkbd:["Arisan Deras","Sejangko I","Ketapang II"],
@@ -2960,9 +3006,13 @@
   var laporSummaryEl = document.getElementById("laporSummary");
   var laporBelumEl = document.getElementById("laporBelum");
   var laporTableEl = document.getElementById("laporTable");
+  var laporSnapshotEl = document.getElementById("laporSnapshot");
   function renderLapor(){
     var month = laporMonthEl.value;
     var monthName = MONTHS[month];
+    laporSnapshotEl.textContent = month === "des"
+      ? "Snapshot SIGA 16 Desember 2026"
+      : "Status lapor " + monthName;
     var belumLines = [], nodataModules = [];
     laporSummaryEl.innerHTML = LAPOR_MODULES.map(function(mod){
       var lapor = 0, belum = [], nodata = false;
@@ -2974,16 +3024,27 @@
       });
       if(nodata){
         nodataModules.push(mod.name);
-        return '<span class="lapor-chip none"><b>' + esc(mod.name)
-          + '</b> belum ada data</span>';
+        return '<article class="lapor-mod none"><div class="mod-name">' + esc(mod.name)
+          + '</div><div class="mod-big">–<small>/' + DESA.length + '</small></div>'
+          + '<p class="mod-sub">belum ada data</p>'
+          + '<div class="mod-bar"><i style="width:0%"></i></div></article>';
       }
       if(belum.length){
         belumLines.push("<p><span class=\"belum-head\">Belum lapor " + esc(mod.name)
           + ":</span> " + belum.map(esc).join(", ") + "</p>");
       }
       var tone = lapor === DESA.length ? "ok" : (lapor === 0 ? "bad" : "warn");
-      return '<span class="lapor-chip ' + tone + '"><b>' + esc(mod.name) + "</b> "
-        + lapor + "/" + DESA.length + " desa lapor</span>";
+      var pct = Math.round(lapor / DESA.length * 100);
+      var sub = lapor === DESA.length
+        ? "semua sudah lapor · 100%"
+        : belum.length + " belum lapor · " + pct + "%";
+      return '<article class="lapor-mod ' + tone + '" aria-label="'
+        + esc(mod.name + " " + lapor + " dari " + DESA.length + " desa lapor, " + monthName) + '">'
+        + '<div class="mod-name">' + esc(mod.name) + "</div>"
+        + '<div class="mod-big">' + lapor + "<small>/" + DESA.length + "</small></div>"
+        + '<p class="mod-sub">desa lapor · ' + sub + "</p>"
+        + '<div class="mod-bar" role="img" aria-label="Kemajuan lapor ' + esc(mod.name)
+        + " " + pct + ' persen"><i style="width:' + pct + '%"></i></div></article>';
     }).join("");
     var belumHtml = month === "des"
       ? '<p><span class="belum-head">Desember 2026:</span> per 16 Des 2026 BKB lapor 5/12 (terbaru Rantau Panjang Ulu, kegiatan 9 Des), BKR &amp; BKL 4/12, UPPKA 3/12, PIK R 0/12. PPKBD 3/12 menurut register Desember (Ketapang II, Sejangko I &amp; Arisan Deras, entry 16 Des); DALLAP Tabel 2 masih 0/12 karena belum teragregasi. Jendela entri s.d. 10 Jan 2027.</p>'
